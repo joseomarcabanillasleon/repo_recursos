@@ -16,6 +16,7 @@ data/recursos.js      → ⭐ EL CATÁLOGO: aquí añades tus recursos
 archivos/             → los PDF/ZIP que se descargan
 escuela-sabatica/     → apartado Escuela Sabática (página propia, lecciones, misioneros y juegos)
   trimestre.js        → ⭐ datos semana a semana del trimestre
+  maestros/           → guía para maestros (enfoque PACTOS): hoja de cada sábado, fases, reloj de la sesión, microcambios
 gym/                  → guía interactiva «Gimnasia para todos» (ejercicios, sesión guiada, cartel)
   gym.js              → ejercicios, filtros, sesión guiada, cartel
   figura.js           → personaje articulado (esqueleto, cinemática inversa, cuerpo y animación)
@@ -49,7 +50,7 @@ Haz commit y push: GitHub Pages actualiza la web en ~1 minuto.
 
 1. Sube el PDF de lecciones a `escuela-sabatica/lecciones/` y el de misión a `escuela-sabatica/misioneros/`.
 2. Sube los juegos nuevos a `escuela-sabatica/juegos/`.
-3. Edita `escuela-sabatica/trimestre.js`: título, fechas, descargas y la lista de semanas.
+3. Edita `escuela-sabatica/trimestre.js`: título, fechas, descargas y la lista de semanas (con el `pasaje` y tres `preguntas` de asombro de cada lección, que usa la guía para maestros).
 4. Actualiza las fichas correspondientes en `data/recursos.js`.
 
 ## Gimnasia para todos (`/gym/`)

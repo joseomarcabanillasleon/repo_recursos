@@ -72,3 +72,8 @@
 @media (max-width: 760px) { .games-intro { grid-template-columns: 1fr; } }
 
 .source-note { font-size: 13px; color: var(--muted); margin: -12px 0 22px; max-width: 760px; }
+
+/* Enlaces a la guía para maestros */
+.week__pasaje { display: block; color: var(--muted); font-size: 13px; font-weight: 600; margin-top: 2px; }
+.today__prep { display: block; margin-top: 10px; font-weight: 800; font-size: 14px; color: var(--accent-text); }
+.maestros-intro { grid-template-columns: 1fr; }

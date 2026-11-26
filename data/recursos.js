@@ -36,6 +36,21 @@ window.CATEGORIAS = {
 
 window.RECURSOS = [
   {
+    id: "guia-maestros-escuela-sabatica",
+    titulo: "Una hora con sentido: guía para maestros de menores",
+    descripcion: "Cómo preparar y vivir la clase de Escuela Sabática de 9 a 12 años con el enfoque PACTOS: la hora fase a fase, preguntas de asombro para cada lección, dinámicas LIBI y una hoja imprimible para cada sábado.",
+    categoria: "escuela",
+    formato: "Enlace",
+    tipo: "gratis",
+    destacado: true,
+    peso: "",
+    detalles: "Hoja de cada sábado · reloj de la sesión",
+    etiquetas: ["escuela sabática", "maestros", "pactos", "godly play", "libi", "preguntas", "menores", "niños"],
+    portada: "",
+    archivo: "escuela-sabatica/maestros/",
+    fecha: "2026-11-26"
+  },
+  {
     id: "sermones-con-ia",
     titulo: "Sermones con IA para niños y adultos",
     descripcion: "Prepara sermones, historias bíblicas para niños, devocionales, estudios y cultos familiares con IA gratuita. El borrador se basa en el texto bíblico real y en palabras del hebreo o griego, y cada cita se comprueba automáticamente.",

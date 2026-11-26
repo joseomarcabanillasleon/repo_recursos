@@ -61,6 +61,7 @@
             <h3>${esc(actual.leccion.titulo)}</h3>
             <p>Juego: «${esc(actual.leccion.juegoTitulo)}». ${esc(actual.leccion.juegoDesc)}.</p>
             <a class="btn btn--primary" href="juegos/${esc(actual.leccion.juego)}/">Jugar la lección</a>
+            <a class="today__prep" href="maestros/#este-sabado">Preparar la clase: preguntas y plan de la hora →</a>
           </div>
         </div>
       </div>`;
@@ -88,7 +89,7 @@
   $("#list-lecciones").innerHTML = W.map((w) => `
     <li class="week ${estado(w)}">
       ${fecha(w)}
-      <div class="week__main"><span class="tag">Lección ${w.leccion.numero}</span>${marca(w)}<h3>${esc(w.leccion.titulo)}</h3></div>
+      <div class="week__main"><span class="tag">Lección ${w.leccion.numero}</span>${marca(w)}<h3>${esc(w.leccion.titulo)}</h3>${w.leccion.pasaje ? `<small class="week__pasaje">${esc(w.leccion.pasaje)}</small>` : ""}</div>
       <a class="btn btn--ghost" href="juegos/${esc(w.leccion.juego)}/">Juego ▶</a>
     </li>`).join("");
   $("#list-misioneros").innerHTML = W.map((w) => `

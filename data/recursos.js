@@ -38,7 +38,7 @@ window.RECURSOS = [
   {
     id: "guia-maestros-escuela-sabatica",
     titulo: "Una hora con sentido: guía para maestros de menores",
-    descripcion: "Cómo preparar y vivir la clase de Escuela Sabática de 9 a 12 años con el enfoque PACTOS: la hora fase a fase, preguntas de asombro para cada lección, dinámicas LIBI y una hoja imprimible para cada sábado.",
+    descripcion: "Cómo preparar y vivir la clase de Escuela Sabática de 9 a 12 años con el enfoque PACTOS, adaptado con criterio adventista: la hora fase a fase, preguntas de asombro para cada lección, dinámicas LIBI y una hoja imprimible para cada sábado.",
     categoria: "escuela",
     formato: "Enlace",
     tipo: "gratis",

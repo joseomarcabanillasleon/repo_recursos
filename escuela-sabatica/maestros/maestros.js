@@ -26,11 +26,11 @@
   /* Las siete fases de la hora */
   const FASES = [
     { n: "Umbral", min: 5, quien: "Portero y chico de bienvenida", que: "Saludo personal a cada uno en la puerta. Quien llega alterado se queda junto al portero hasta calmarse, sin que sea castigo." },
-    { n: "Círculo y preparación", min: 5, quien: "Narrador", que: "Charla breve sobre su semana, una señal de inicio, pedir la presencia de Dios y un momento de silencio." },
-    { n: "Historia misionera", min: 10, quien: "Narrador", que: "Relato corto, con pocas palabras y gestos, y una o dos preguntas de asombro." },
-    { n: "Historia de la lección", min: 15, quien: "Narrador", que: "Contar la historia y abrir las preguntas «me pregunto…», con silencio entre respuesta y respuesta." },
+    { n: "Círculo y preparación", min: 5, quien: "Narrador", que: "Charla breve sobre su semana, una oración con palabras pidiendo la presencia de Dios y el versículo para memorizar de la lección." },
+    { n: "Historia misionera y ofrenda", min: 10, quien: "Narrador", que: "Relato corto, con pocas palabras y gestos, una o dos preguntas de asombro y la ofrenda para las misiones." },
+    { n: "Historia de la lección", min: 15, quien: "Narrador", que: "Contar la historia de la lección, abrir las preguntas «me pregunto…» con silencio entre respuestas y, al final, resumir en una o dos frases lo que enseña el texto." },
     { n: "Tiempo de respuesta", min: 12, quien: "Cada chico elige", que: "Leer el pasaje, recontar, escribir, dibujar, una manualidad, una dinámica LIBI o el juego de detectives como reto." },
-    { n: "Fiesta", min: 8, quien: "Tres chicos sirven por turno", que: "Comida sencilla (con alergias confirmadas por las familias), oración de gracias y conversación. Cada uno recoge lo suyo." },
+    { n: "Fiesta", min: 8, quien: "Tres chicos sirven por turno", que: "Comida sencilla preparada el viernes (con alergias confirmadas por las familias), oración de gracias y conversación. Es para todos. Cada uno recoge lo suyo." },
     { n: "Despedida y bendición", min: 5, quien: "Narrador y portero", que: "Gracias y una bendición para cada chico. El aula queda como la encontramos." }
   ];
   $("#fases").innerHTML = FASES.map((f, i) => `
@@ -55,8 +55,9 @@
     const L = w.leccion, M = w.mision, preg = L.preguntas || [];
     const plan = FASES.map((f) => {
       let extra = "";
-      if (f.n === "Historia misionera") extra = `${esc(M.pais)} · «${esc(M.titulo)}»`;
-      if (f.n === "Historia de la lección") extra = `«${esc(L.titulo)}»${L.pasaje ? ` · ${esc(L.pasaje)}` : ""}`;
+      if (f.n.startsWith("Historia misionera")) extra = `${esc(M.pais)} · «${esc(M.titulo)}» · ofrenda`;
+      if (f.n === "Historia de la lección") extra = `«${esc(L.titulo)}»${L.pasaje ? ` · ${esc(L.pasaje)}` : ""} · resumen final`;
+      if (f.n === "Círculo y preparación") extra = "Oración y versículo para memorizar";
       if (f.n === "Tiempo de respuesta") extra = `Reto opcional: «${esc(L.juegoTitulo)}»`;
       return `<tr><td>${esc(f.n)}</td><td class="num">${f.min}′</td><td>${extra || `<span class="muted">${esc(f.quien)}</span>`}</td><td class="notas" aria-label="Notas"></td></tr>`;
     }).join("");

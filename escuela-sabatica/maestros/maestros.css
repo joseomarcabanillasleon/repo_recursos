@@ -84,6 +84,16 @@
 .micro small { color: var(--muted); font-size: 14px; }
 .micro input:checked + span strong { text-decoration: line-through; text-decoration-color: var(--orange); }
 
+.niveles { list-style: none; counter-reset: n; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.niveles li { counter-increment: n; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 16px 16px 58px; position: relative; }
+.niveles li::before { content: counter(n); position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--slate); color: #fff; font-weight: 800; }
+.niveles strong { display: block; color: var(--ink); }
+.niveles span { color: var(--muted); font-size: 15px; }
+@media (max-width: 860px) { .niveles { grid-template-columns: 1fr; } }
+.criterio { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.criterio article { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--sky); border-radius: 16px; padding: 18px; }
+.criterio h3 { margin: 0 0 6px; font-size: 18px; }
+.criterio p { margin: 0; font-size: 15px; color: var(--text); }
 .fuentes { padding-left: 20px; }
 .fuentes li { margin-bottom: 6px; }
 

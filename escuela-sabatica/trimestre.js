@@ -166,11 +166,11 @@ window.SEMANAS = [
     "semana": 9,
     "fecha": "2026-11-28",
     "leccion": {
-      "numero": 9,
-      "titulo": "Pablo en Roma",
-      "juego": "leccion-9",
-      "juegoTitulo": "Pablo en Roma",
-      "juegoDesc": "El barco perdido · Hechos 27–28"
+      "numero": 8,
+      "titulo": "Predicando a gobernantes",
+      "juego": "leccion-8",
+      "juegoTitulo": "El preso inocente",
+      "juegoDesc": "Predicando a gobernantes"
     },
     "mision": {
       "pais": "Polonia",

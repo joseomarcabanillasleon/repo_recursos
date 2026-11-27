@@ -215,17 +215,17 @@ window.SEMANAS = [
     "semana": 9,
     "fecha": "2026-11-28",
     "leccion": {
-      "numero": 9,
-      "titulo": "Pablo en Roma",
-      "pasaje": "Hechos 27 y 28",
+      "numero": 8,
+      "titulo": "Predicando a gobernantes",
+      "pasaje": "Hechos 24 a 26",
       "preguntas": [
-        "Me pregunto cómo se sentían los que iban en el barco durante la tormenta.",
-        "Me pregunto por qué Pablo podía estar tranquilo cuando todos tenían miedo.",
-        "Me pregunto qué hizo Pablo en Roma mientras esperaba."
+        "Me pregunto por qué Félix y Agripa escuchaban a Pablo y no terminaban de decidirse.",
+        "Me pregunto qué le dirías tú sobre Jesús a un gobernante.",
+        "Me pregunto qué parte de lo que contó Pablo es la más importante."
       ],
-      "juego": "leccion-9",
-      "juegoTitulo": "Pablo en Roma",
-      "juegoDesc": "El barco perdido · Hechos 27–28"
+      "juego": "leccion-8",
+      "juegoTitulo": "El preso inocente",
+      "juegoDesc": "Predicando a gobernantes"
     },
     "mision": {
       "pais": "Polonia",

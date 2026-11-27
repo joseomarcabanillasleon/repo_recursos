@@ -83,7 +83,7 @@ window.RECURSOS = [
   {
     id: "vivir-con-equilibrio",
     titulo: "Vivir con equilibrio: pantallas, tabaco y alcohol",
-    descripcion: "Pantallas según la edad (AEP y OMS), plan digital familiar para imprimir, alternativas a la pantalla, beneficios de dejar de fumar con calculadora de ahorro y qué es una unidad de alcohol.",
+    descripcion: "Templanza según la Iglesia Adventista: cero alcohol, cero tabaco y pantallas con discernimiento. Pantallas por edad, plan digital familiar imprimible y ayuda para dejar de fumar.",
     categoria: "salud",
     formato: "Enlace",
     tipo: "gratis",

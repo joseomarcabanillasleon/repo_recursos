@@ -18,13 +18,30 @@ window.TRIMESTRE = {
   }
 };
 
-/* Numeración del libro «Mi Biblia, mi tesoro» (14 lecciones; la 1, «Misioneros de Jesús», no tiene juego).
-   Desde el 28 de noviembre la clase sigue el orden real: lección 8 ese sábado.
-   Una semana sin lección lleva leccion: null. Las lecciones 13 y 14 quedan pendientes de fecha. */
+/* Numeración del libro «Mi Biblia, mi tesoro»: 14 lecciones; el sábado N del trimestre toca la lección N.
+   La lección 1, «Misioneros de Jesús», no tiene juego (juego: null). La 14 queda pendiente de fecha. */
 window.SEMANAS = [
   {
     "semana": 1,
     "fecha": "2026-10-03",
+    "leccion": {
+      "numero": 1,
+      "titulo": "Misioneros de Jesús",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Finlandia",
+      "titulo": "Solo un amigo",
+      "juego": "mision-3-oct",
+      "juegoTitulo": "Solo un amigo",
+      "juegoDesc": "Con la linterna por el invierno de Helsinki · Katarina"
+    }
+  },
+  {
+    "semana": 2,
+    "fecha": "2026-10-10",
     "leccion": {
       "numero": 2,
       "titulo": "Debate en Jerusalén",
@@ -39,16 +56,16 @@ window.SEMANAS = [
       "juegoDesc": "La balanza del concilio y una carta sellada para Antioquía"
     },
     "mision": {
-      "pais": "Finlandia",
-      "titulo": "Solo un amigo",
-      "juego": "mision-3-oct",
-      "juegoTitulo": "Solo un amigo",
-      "juegoDesc": "Con la linterna por el invierno de Helsinki · Katarina"
+      "pais": "Croacia",
+      "titulo": "Valiente por Jesús",
+      "juego": "mision-10-oct",
+      "juegoTitulo": "Valiente por Jesús",
+      "juegoDesc": "Lucjica y el rosco de letras: la única adventista de su clase"
     }
   },
   {
-    "semana": 2,
-    "fecha": "2026-10-10",
+    "semana": 3,
+    "fecha": "2026-10-17",
     "leccion": {
       "numero": 3,
       "titulo": "El evangelio en Europa",
@@ -64,15 +81,15 @@ window.SEMANAS = [
     },
     "mision": {
       "pais": "Croacia",
-      "titulo": "Valiente por Jesús",
-      "juego": "mision-10-oct",
-      "juegoTitulo": "Valiente por Jesús",
-      "juegoDesc": "Lucjica y el rosco de letras: la única adventista de su clase"
+      "titulo": "Una maleta llena de biblias",
+      "juego": "mision-17-oct",
+      "juegoTitulo": "Una maleta llena de biblias",
+      "juegoDesc": "Nana: encajad las biblias en la maleta"
     }
   },
   {
-    "semana": 3,
-    "fecha": "2026-10-17",
+    "semana": 4,
+    "fecha": "2026-10-24",
     "leccion": {
       "numero": 4,
       "titulo": "En Macedonia y Grecia",
@@ -88,15 +105,15 @@ window.SEMANAS = [
     },
     "mision": {
       "pais": "Croacia",
-      "titulo": "Una maleta llena de biblias",
-      "juego": "mision-17-oct",
-      "juegoTitulo": "Una maleta llena de biblias",
-      "juegoDesc": "Nana: encajad las biblias en la maleta"
+      "titulo": "Milagro en medio de la calle",
+      "juego": "mision-24-oct",
+      "juegoTitulo": "Milagro en medio de la calle",
+      "juegoDesc": "El dominó de la historia de Teodor"
     }
   },
   {
-    "semana": 4,
-    "fecha": "2026-10-24",
+    "semana": 5,
+    "fecha": "2026-10-31",
     "leccion": {
       "numero": 5,
       "titulo": "Pablo en Corinto y Éfeso",
@@ -112,15 +129,15 @@ window.SEMANAS = [
     },
     "mision": {
       "pais": "Croacia",
-      "titulo": "Milagro en medio de la calle",
-      "juego": "mision-24-oct",
-      "juegoTitulo": "Milagro en medio de la calle",
-      "juegoDesc": "El dominó de la historia de Teodor"
+      "titulo": "La vida de un hijo de pastor",
+      "juego": "croacia",
+      "juegoTitulo": "El misterio de los planos perdidos",
+      "juegoDesc": "Teodor y Anastasia"
     }
   },
   {
-    "semana": 5,
-    "fecha": "2026-10-31",
+    "semana": 6,
+    "fecha": "2026-11-07",
     "leccion": {
       "numero": 6,
       "titulo": "Alboroto en Éfeso",
@@ -135,16 +152,16 @@ window.SEMANAS = [
       "juegoDesc": "La caja del platero"
     },
     "mision": {
-      "pais": "Croacia",
-      "titulo": "La vida de un hijo de pastor",
-      "juego": "croacia",
-      "juegoTitulo": "El misterio de los planos perdidos",
-      "juegoDesc": "Teodor y Anastasia"
+      "pais": "Polonia",
+      "titulo": "Cinco años orando",
+      "juego": "mision-kompas",
+      "juegoTitulo": "Cinco años orando",
+      "juegoDesc": "El árbol de oración de Filip"
     }
   },
   {
-    "semana": 6,
-    "fecha": "2026-11-07",
+    "semana": 7,
+    "fecha": "2026-11-14",
     "leccion": {
       "numero": 7,
       "titulo": "De vuelta a Jerusalén",
@@ -160,18 +177,6 @@ window.SEMANAS = [
     },
     "mision": {
       "pais": "Polonia",
-      "titulo": "Cinco años orando",
-      "juego": "mision-kompas",
-      "juegoTitulo": "Cinco años orando",
-      "juegoDesc": "El árbol de oración de Filip"
-    }
-  },
-  {
-    "semana": 7,
-    "fecha": "2026-11-14",
-    "leccion": null,
-    "mision": {
-      "pais": "Polonia",
       "titulo": "Cómo multiplicar el dinero",
       "juego": "mision-14-nov",
       "juegoTitulo": "Cómo multiplicar el dinero",
@@ -181,18 +186,6 @@ window.SEMANAS = [
   {
     "semana": 8,
     "fecha": "2026-11-21",
-    "leccion": null,
-    "mision": {
-      "pais": "Polonia",
-      "titulo": "La oración pidiendo una amiga",
-      "juego": "mision-21-nov",
-      "juegoTitulo": "La amiga misteriosa",
-      "juegoDesc": "La oración de Miriam"
-    }
-  },
-  {
-    "semana": 9,
-    "fecha": "2026-11-28",
     "leccion": {
       "numero": 8,
       "titulo": "Prisionero",
@@ -208,15 +201,15 @@ window.SEMANAS = [
     },
     "mision": {
       "pais": "Polonia",
-      "titulo": "La oración de Natan",
-      "juego": "mision-28-nov",
-      "juegoTitulo": "La oración de Natan",
-      "juegoDesc": "La plaza misteriosa · De Ucrania a Kompas"
+      "titulo": "La oración pidiendo una amiga",
+      "juego": "mision-21-nov",
+      "juegoTitulo": "La amiga misteriosa",
+      "juegoDesc": "La oración de Miriam"
     }
   },
   {
-    "semana": 10,
-    "fecha": "2026-12-05",
+    "semana": 9,
+    "fecha": "2026-11-28",
     "leccion": {
       "numero": 9,
       "titulo": "Predicando a gobernantes",
@@ -232,15 +225,15 @@ window.SEMANAS = [
     },
     "mision": {
       "pais": "Polonia",
-      "titulo": "Una mejor amiga",
-      "juego": "mision-5-dic",
-      "juegoTitulo": "Una mejor amiga",
-      "juegoDesc": "Recompón las fotos rotas de Hanna y Polianna"
+      "titulo": "La oración de Natan",
+      "juego": "mision-28-nov",
+      "juegoTitulo": "La oración de Natan",
+      "juegoDesc": "La plaza misteriosa · De Ucrania a Kompas"
     }
   },
   {
-    "semana": 11,
-    "fecha": "2026-12-12",
+    "semana": 10,
+    "fecha": "2026-12-05",
     "leccion": {
       "numero": 10,
       "titulo": "Pablo en Roma",
@@ -256,15 +249,15 @@ window.SEMANAS = [
     },
     "mision": {
       "pais": "Polonia",
-      "titulo": "La «Biblia grande»",
-      "juego": "mision-12-dic",
-      "juegoTitulo": "La «Biblia grande»",
-      "juegoDesc": "Estantería bíblica 3D y carrera de búsqueda en la Biblia"
+      "titulo": "Una mejor amiga",
+      "juego": "mision-5-dic",
+      "juegoTitulo": "Una mejor amiga",
+      "juegoDesc": "Recompón las fotos rotas de Hanna y Polianna"
     }
   },
   {
-    "semana": 12,
-    "fecha": "2026-12-19",
+    "semana": 11,
+    "fecha": "2026-12-12",
     "leccion": {
       "numero": 11,
       "titulo": "El día que esperamos",
@@ -279,16 +272,16 @@ window.SEMANAS = [
       "juegoDesc": "Vigías del horizonte: ¿cómo volverá Jesús?"
     },
     "mision": {
-      "pais": "Reino Unido",
-      "titulo": "Cómo funciona la música",
-      "juego": "mision-19-dic",
-      "juegoTitulo": "La melodía misteriosa",
-      "juegoDesc": "Amarissa y la música"
+      "pais": "Polonia",
+      "titulo": "La «Biblia grande»",
+      "juego": "mision-12-dic",
+      "juegoTitulo": "La «Biblia grande»",
+      "juegoDesc": "Estantería bíblica 3D y carrera de búsqueda en la Biblia"
     }
   },
   {
-    "semana": 13,
-    "fecha": "2026-12-26",
+    "semana": 12,
+    "fecha": "2026-12-19",
     "leccion": {
       "numero": 12,
       "titulo": "¿Quién vivirá eternamente?",
@@ -303,6 +296,30 @@ window.SEMANAS = [
       "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
     },
     "mision": {
+      "pais": "Reino Unido",
+      "titulo": "Cómo funciona la música",
+      "juego": "mision-19-dic",
+      "juegoTitulo": "La melodía misteriosa",
+      "juegoDesc": "Amarissa y la música"
+    }
+  },
+  {
+    "semana": 13,
+    "fecha": "2026-12-26",
+    "leccion": {
+      "numero": 13,
+      "titulo": "Un hermoso nuevo mundo",
+      "pasaje": "Isaías 11:6-9; Apocalipsis 21:1-4",
+      "preguntas": [
+        "Me pregunto qué será lo primero que quieras ver en la tierra nueva.",
+        "Me pregunto cómo será un lugar donde ya no haya lágrimas.",
+        "Me pregunto qué cosa de este mundo te gustaría que Dios hiciera nueva."
+      ],
+      "juego": "leccion-12",
+      "juegoTitulo": "Un hermoso nuevo mundo",
+      "juegoDesc": "El lugar que nadie ha imaginado"
+    },
+    "mision": {
       "pais": "13.er sábado",
       "titulo": "Tocar música para Jesús",
       "juego": "mision-26-dic",
@@ -313,19 +330,6 @@ window.SEMANAS = [
 ];
 
 window.LECCIONES_PENDIENTES = [
-  {
-    "numero": 13,
-    "titulo": "Un hermoso nuevo mundo",
-    "pasaje": "Isaías 11:6-9; Apocalipsis 21:1-4",
-    "preguntas": [
-      "Me pregunto qué será lo primero que quieras ver en la tierra nueva.",
-      "Me pregunto cómo será un lugar donde ya no haya lágrimas.",
-      "Me pregunto qué cosa de este mundo te gustaría que Dios hiciera nueva."
-    ],
-    "juego": "leccion-12",
-    "juegoTitulo": "Un hermoso nuevo mundo",
-    "juegoDesc": "El lugar que nadie ha imaginado"
-  },
   {
     "numero": 14,
     "titulo": "Y mientras esperamos… amor",

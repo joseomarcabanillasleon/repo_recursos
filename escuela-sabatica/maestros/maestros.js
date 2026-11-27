@@ -58,7 +58,7 @@
       if (f.n.startsWith("Historia misionera")) extra = `${esc(M.pais)} · «${esc(M.titulo)}» · ofrenda`;
       if (f.n === "Historia de la lección") extra = `«${esc(L.titulo)}»${L.pasaje ? ` · ${esc(L.pasaje)}` : ""} · resumen final`;
       if (f.n === "Círculo y preparación") extra = "Oración y versículo para memorizar";
-      if (f.n === "Tiempo de respuesta") extra = `Reto opcional: «${esc(L.juegoTitulo)}»`;
+      if (f.n === "Tiempo de respuesta" && L.juego) extra = `Reto opcional: «${esc(L.juegoTitulo)}»`;
       return `<tr><td>${esc(f.n)}</td><td class="num">${f.min}′</td><td>${extra || `<span class="muted">${esc(f.quien)}</span>`}</td><td class="notas" aria-label="Notas"></td></tr>`;
     }).join("");
     $("#hoja-cuerpo").innerHTML = `

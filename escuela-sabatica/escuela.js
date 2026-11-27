@@ -89,7 +89,7 @@
     <li class="week ${estado(w)}">
       ${fecha(w)}
       <div class="week__main"><span class="tag">Lección ${w.leccion.numero}</span>${marca(w)}<h3>${esc(w.leccion.titulo)}</h3></div>
-      <a class="btn btn--ghost" href="juegos/${esc(w.leccion.juego)}/">Juego ▶</a>
+      ${w.leccion.juego ? `<a class="btn btn--ghost" href="juegos/${esc(w.leccion.juego)}/">Juego ▶</a>` : ""}
     </li>`).join("");
   $("#list-misioneros").innerHTML = W.map((w) => `
     <li class="week ${estado(w)}">
@@ -106,7 +106,7 @@
     <li class="week ${estado(w)}">
       ${fecha(w)}
       ${celda(w.mision, `Misión · ${w.mision.pais}`)}
-      ${w.leccion ? celda(w.leccion, `Lección ${w.leccion.numero}`) : ""}
+      ${w.leccion && w.leccion.juego ? celda(w.leccion, `Lección ${w.leccion.numero}`) : ""}
     </li>`).join("");
 
   /* Pestañas accesibles (flechas izquierda/derecha) */

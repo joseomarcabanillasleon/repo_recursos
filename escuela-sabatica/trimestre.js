@@ -17,19 +17,18 @@ window.TRIMESTRE = {
   }
 };
 
-/* Numeración del libro «Mi Biblia, mi tesoro» (14 lecciones; la 1, «Misioneros de Jesús», no tiene juego).
-   Desde el 28 de noviembre la clase sigue el orden real: lección 8 ese sábado.
-   Una semana sin lección lleva leccion: null. Las lecciones 13 y 14 quedan pendientes de fecha. */
+/* Numeración del libro «Mi Biblia, mi tesoro»: 14 lecciones; el sábado N del trimestre toca la lección N.
+   La lección 1, «Misioneros de Jesús», no tiene juego (juego: null). La 14 queda pendiente de fecha. */
 window.SEMANAS = [
   {
     "semana": 1,
     "fecha": "2026-10-03",
     "leccion": {
-      "numero": 2,
-      "titulo": "Debate en Jerusalén",
-      "juego": "leccion-1",
-      "juegoTitulo": "Debate en Jerusalén",
-      "juegoDesc": "La balanza del concilio y una carta sellada para Antioquía"
+      "numero": 1,
+      "titulo": "Misioneros de Jesús",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
     },
     "mision": {
       "pais": "Finlandia",
@@ -43,11 +42,11 @@ window.SEMANAS = [
     "semana": 2,
     "fecha": "2026-10-10",
     "leccion": {
-      "numero": 3,
-      "titulo": "El evangelio en Europa",
-      "juego": "leccion-2",
-      "juegoTitulo": "El evangelio en Europa",
-      "juegoDesc": "El canto de medianoche: la visión, Lidia y la cárcel que se abrió"
+      "numero": 2,
+      "titulo": "Debate en Jerusalén",
+      "juego": "leccion-1",
+      "juegoTitulo": "Debate en Jerusalén",
+      "juegoDesc": "La balanza del concilio y una carta sellada para Antioquía"
     },
     "mision": {
       "pais": "Croacia",
@@ -61,11 +60,11 @@ window.SEMANAS = [
     "semana": 3,
     "fecha": "2026-10-17",
     "leccion": {
-      "numero": 4,
-      "titulo": "En Macedonia y Grecia",
-      "juego": "leccion-3",
-      "juegoTitulo": "Los detectives de Berea",
-      "juegoDesc": "La lupa de Berea compara lo que dice la Escritura con lo que alguien cuenta"
+      "numero": 3,
+      "titulo": "El evangelio en Europa",
+      "juego": "leccion-2",
+      "juegoTitulo": "El evangelio en Europa",
+      "juegoDesc": "El canto de medianoche: la visión, Lidia y la cárcel que se abrió"
     },
     "mision": {
       "pais": "Croacia",
@@ -79,11 +78,11 @@ window.SEMANAS = [
     "semana": 4,
     "fecha": "2026-10-24",
     "leccion": {
-      "numero": 5,
-      "titulo": "Pablo en Corinto y Éfeso",
-      "juego": "leccion-4",
-      "juegoTitulo": "Pablo en Corinto y Éfeso",
-      "juegoDesc": "Cose la historia puntada a puntada y levanta la tienda en 3D"
+      "numero": 4,
+      "titulo": "En Macedonia y Grecia",
+      "juego": "leccion-3",
+      "juegoTitulo": "Los detectives de Berea",
+      "juegoDesc": "La lupa de Berea compara lo que dice la Escritura con lo que alguien cuenta"
     },
     "mision": {
       "pais": "Croacia",
@@ -97,11 +96,11 @@ window.SEMANAS = [
     "semana": 5,
     "fecha": "2026-10-31",
     "leccion": {
-      "numero": 6,
-      "titulo": "Alboroto en Éfeso",
-      "juego": "leccion-5",
-      "juegoTitulo": "Alboroto en Éfeso",
-      "juegoDesc": "La caja del platero"
+      "numero": 5,
+      "titulo": "Pablo en Corinto y Éfeso",
+      "juego": "leccion-4",
+      "juegoTitulo": "Pablo en Corinto y Éfeso",
+      "juegoDesc": "Cose la historia puntada a puntada y levanta la tienda en 3D"
     },
     "mision": {
       "pais": "Croacia",
@@ -115,11 +114,11 @@ window.SEMANAS = [
     "semana": 6,
     "fecha": "2026-11-07",
     "leccion": {
-      "numero": 7,
-      "titulo": "De vuelta a Jerusalén",
-      "juego": "leccion-6",
-      "juegoTitulo": "La bitácora del Egeo",
-      "juegoDesc": "Viaje en 3D: de Filipos a Jerusalén"
+      "numero": 6,
+      "titulo": "Alboroto en Éfeso",
+      "juego": "leccion-5",
+      "juegoTitulo": "Alboroto en Éfeso",
+      "juegoDesc": "La caja del platero"
     },
     "mision": {
       "pais": "Polonia",
@@ -132,7 +131,13 @@ window.SEMANAS = [
   {
     "semana": 7,
     "fecha": "2026-11-14",
-    "leccion": null,
+    "leccion": {
+      "numero": 7,
+      "titulo": "De vuelta a Jerusalén",
+      "juego": "leccion-6",
+      "juegoTitulo": "La bitácora del Egeo",
+      "juegoDesc": "Viaje en 3D: de Filipos a Jerusalén"
+    },
     "mision": {
       "pais": "Polonia",
       "titulo": "Cómo multiplicar el dinero",
@@ -144,7 +149,13 @@ window.SEMANAS = [
   {
     "semana": 8,
     "fecha": "2026-11-21",
-    "leccion": null,
+    "leccion": {
+      "numero": 8,
+      "titulo": "Prisionero",
+      "juego": "leccion-7",
+      "juegoTitulo": "Prisionero",
+      "juegoDesc": "El mensaje de la noche"
+    },
     "mision": {
       "pais": "Polonia",
       "titulo": "La oración pidiendo una amiga",
@@ -157,11 +168,11 @@ window.SEMANAS = [
     "semana": 9,
     "fecha": "2026-11-28",
     "leccion": {
-      "numero": 8,
-      "titulo": "Prisionero",
-      "juego": "leccion-7",
-      "juegoTitulo": "Prisionero",
-      "juegoDesc": "El mensaje de la noche"
+      "numero": 9,
+      "titulo": "Predicando a gobernantes",
+      "juego": "leccion-8",
+      "juegoTitulo": "El preso inocente",
+      "juegoDesc": "Predicando a gobernantes"
     },
     "mision": {
       "pais": "Polonia",
@@ -175,11 +186,11 @@ window.SEMANAS = [
     "semana": 10,
     "fecha": "2026-12-05",
     "leccion": {
-      "numero": 9,
-      "titulo": "Predicando a gobernantes",
-      "juego": "leccion-8",
-      "juegoTitulo": "El preso inocente",
-      "juegoDesc": "Predicando a gobernantes"
+      "numero": 10,
+      "titulo": "Pablo en Roma",
+      "juego": "leccion-9",
+      "juegoTitulo": "Pablo en Roma",
+      "juegoDesc": "El barco perdido · Hechos 27–28"
     },
     "mision": {
       "pais": "Polonia",
@@ -193,11 +204,11 @@ window.SEMANAS = [
     "semana": 11,
     "fecha": "2026-12-12",
     "leccion": {
-      "numero": 10,
-      "titulo": "Pablo en Roma",
-      "juego": "leccion-9",
-      "juegoTitulo": "Pablo en Roma",
-      "juegoDesc": "El barco perdido · Hechos 27–28"
+      "numero": 11,
+      "titulo": "El día que esperamos",
+      "juego": "leccion-10",
+      "juegoTitulo": "El día que esperamos",
+      "juegoDesc": "Vigías del horizonte: ¿cómo volverá Jesús?"
     },
     "mision": {
       "pais": "Polonia",
@@ -211,11 +222,11 @@ window.SEMANAS = [
     "semana": 12,
     "fecha": "2026-12-19",
     "leccion": {
-      "numero": 11,
-      "titulo": "El día que esperamos",
-      "juego": "leccion-10",
-      "juegoTitulo": "El día que esperamos",
-      "juegoDesc": "Vigías del horizonte: ¿cómo volverá Jesús?"
+      "numero": 12,
+      "titulo": "¿Quién vivirá eternamente?",
+      "juego": "leccion-11",
+      "juegoTitulo": "¿Quién vivirá eternamente?",
+      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
     },
     "mision": {
       "pais": "Reino Unido",
@@ -229,11 +240,11 @@ window.SEMANAS = [
     "semana": 13,
     "fecha": "2026-12-26",
     "leccion": {
-      "numero": 12,
-      "titulo": "¿Quién vivirá eternamente?",
-      "juego": "leccion-11",
-      "juegoTitulo": "¿Quién vivirá eternamente?",
-      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
+      "numero": 13,
+      "titulo": "Un hermoso nuevo mundo",
+      "juego": "leccion-12",
+      "juegoTitulo": "Un hermoso nuevo mundo",
+      "juegoDesc": "El lugar que nadie ha imaginado"
     },
     "mision": {
       "pais": "13.er sábado",
@@ -246,13 +257,6 @@ window.SEMANAS = [
 ];
 
 window.LECCIONES_PENDIENTES = [
-  {
-    "numero": 13,
-    "titulo": "Un hermoso nuevo mundo",
-    "juego": "leccion-12",
-    "juegoTitulo": "Un hermoso nuevo mundo",
-    "juegoDesc": "El lugar que nadie ha imaginado"
-  },
   {
     "numero": 14,
     "titulo": "Y mientras esperamos… amor",

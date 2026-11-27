@@ -131,6 +131,15 @@ button{font:inherit;color:inherit}
 @keyframes folderAway{to{opacity:0;transform:scale(1.15)}}
 .mag{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Ccircle cx='16' cy='16' r='11' fill='rgba(255,255,255,.25)' stroke='%233A2E26' stroke-width='3'/%3E%3Cpath d='M24 24l12 12' stroke='%233A2E26' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") 16 16,pointer}
 </style>
+<style id="tema-tribunal">
+/* Tema «Tribunal de Cesarea»: mármol, púrpura romano y oro (la versión de detectives queda en detective.html) */
+:root{--ink:#2B2540;--sepia:#5A5370;--paper:#F3F0EA;--card:#FFFFFF;--kraft:#DCD3C2;--red:#6B2A6E;--red-d:#431646;--gold:#E8C36A;--acc:#6B2A6E;--type:Georgia,'Noto Serif','Times New Roman',serif}
+html,body{background:#1C1730}
+#wrap{background:#1C1730 radial-gradient(circle at 50% 35%,#3B2F5C,#15112A 78%)}
+.paper{background-image:radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.75),rgba(255,255,255,0) 45%),radial-gradient(ellipse at 86% 92%,rgba(175,165,195,.4),rgba(175,165,195,0) 42%),repeating-linear-gradient(104deg,rgba(140,130,160,.08) 0 2px,transparent 2px 52px),repeating-linear-gradient(72deg,rgba(140,130,160,.05) 0 1px,transparent 1px 87px);background-size:auto;box-shadow:inset 0 0 0 6px #E8C36A,inset 0 0 0 9px #2B2540,inset 0 0 90px rgba(60,40,90,.22)}
+.label{background:#2B2540;color:#F4E3B1;transform:none;border-radius:4px;letter-spacing:3px;border-bottom:3px solid #E8C36A}
+.tape{display:none}
+</style>
 </head>
 <body>
 <div id="wrap" class="mag" style="position:fixed;inset:0;overflow:hidden"><div id="stage"><div class="paper" id="paper">
@@ -275,7 +284,7 @@ function bad(el,msg){tone("bad");if(el){el.classList.remove("shake");void el.off
 function stamp3d(text,opts={}){const d=document.createElement("div");d.className="stamp3d";d.style.left=(opts.x||50)+"%";d.style.top=(opts.y||45)+"%";d.style.fontSize=(opts.size||64)+"px";d.style.marginLeft=`-${opts.w||300}px`;d.style.width=(opts.w?opts.w*2:600)+"px";d.style.marginTop="-60px";if(opts.color){d.style.color=opts.color;d.style.borderColor=opts.color;}
  d.innerHTML=text;$("#paper").appendChild(d);tone("stamp");if(opts.keep)return d;setTimeout(()=>{d.style.transition="opacity .5s";d.style.opacity=0;setTimeout(()=>d.remove(),500);},opts.ms||1600);return d;}
 function folderOpen(title,sub){return new Promise(res=>{const f=document.createElement("div");f.className="folder3d";
- f.innerHTML=`<div class="back"><div class="tab"></div></div><div class="front"><div style="font-family:var(--type);font-size:22px;letter-spacing:4px;color:#6E2A1A">CONFIDENCIAL · EXPEDIENTE</div><div style="font-family:var(--type);font-size:58px;color:#3A2E26;text-align:center;line-height:1.05;padding:0 30px">${esc(title)}</div>${sub?`<div style="font-family:var(--hand);font-size:36px;color:#6B5444">${esc(sub)}</div>`:""}<div style="margin-top:10px;width:120px;height:120px;border-radius:50%;border:6px double #B5352A;color:#B5352A;display:flex;align-items:center;justify-content:center;font-family:var(--type);font-size:22px;transform:rotate(-14deg)">ABIERTO</div></div>`;
+ f.innerHTML=`<div class="back"><div class="tab"></div></div><div class="front"><div style="font-family:var(--type);font-size:22px;letter-spacing:4px;color:#6E2A1A">TRIBUNAL DE CESAREA · AUDIENCIA</div><div style="font-family:var(--type);font-size:58px;color:#3A2E26;text-align:center;line-height:1.05;padding:0 30px">${esc(title)}</div>${sub?`<div style="font-family:var(--hand);font-size:36px;color:#6B5444">${esc(sub)}</div>`:""}<div style="margin-top:10px;width:120px;height:120px;border-radius:50%;border:6px double #B5352A;color:#B5352A;display:flex;align-items:center;justify-content:center;font-family:var(--type);font-size:22px;transform:rotate(-14deg)">ABIERTO</div></div>`;
  $("#paper").appendChild(f);tone("stamp");setTimeout(()=>tone("tick"),500);setTimeout(()=>{f.classList.add("out");setTimeout(()=>{f.remove();res();},450);},2300);});}
 
 /* ---------- timer ---------- */
@@ -316,7 +325,7 @@ function tapMap(svg,cb){let st=null,dk=null,moved=false;
 
 /* ---------- game flow ---------- */
 let G={i:0,r:0,got:0,stamps:[]};
-function hud(pop){const cb=$("#caseBadge");if(cb)cb.textContent=GAME.caseNo?`CASO Nº ${GAME.caseNo}`:"EXPEDIENTE";
+function hud(pop){const cb=$("#caseBadge");if(cb)cb.textContent="JUICIO DE PABLO";
  $("#stops").innerHTML=GAME.steps.map((s,i)=>`<div class="st ${G.stamps.includes(i)?"got":""} ${i===G.i&&!G.stamps.includes(i)?"cur":""} ${pop===i?"pop":""}">${G.stamps.includes(i)||i===G.i?esc(s.short):"?"}</div>`).join("");
  $("#col").innerHTML=`${icon(GAME.collect.icon,40)}<span>${G.got} / ${GAME.steps.length}</span>`;
 }
@@ -337,7 +346,7 @@ const teamPickHTML=`<div><div style="font-family:var(--type);font-size:20px;marg
  <button class="tm" data-n="3"><span class="dot" style="background:#C8892B"></span><span class="dot" style="background:#2F4C7A"></span><span class="dot" style="background:#5E7A4C"></span>3</button>
  <button class="tm" data-n="4"><span class="dot" style="background:#C8892B"></span><span class="dot" style="background:#2F4C7A"></span><span class="dot" style="background:#5E7A4C"></span><span class="dot" style="background:#9E2F28"></span>4</button></div>${kidsCtl()}</div>`;
 let introStep=0;
-async function intro(){if(!G._opened){G._opened=1;await folderOpen(GAME.caseTitle||document.title.split("·")[0].trim(),GAME.caseNo?`Caso nº ${GAME.caseNo}`:"");}introStep=0;const s=$("#s-intro");
+async function intro(){if(!G._opened){G._opened=1;await folderOpen(GAME.caseTitle||document.title.split("·")[0].trim(),"Tribunal de Cesarea");}introStep=0;const s=$("#s-intro");
  s.innerHTML=GAME.intro.map((p,i)=>`<div class="panel ${i?"hidden":""}" id="ip${i}" style="left:${i*400}px;top:${[20,50,10][i]}px;transform:rotate(${[-3,2,-2][i]}deg)"><div class="art">${p.art}</div><div class="cap">${esc(p.cap)}</div></div>`).join("")+
   `<div style="position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center"><button class="btn main big pulse" id="introNext">Seguir ${ARROW}</button></div>`;
  show("s-intro",false);tone("tick");
@@ -362,7 +371,7 @@ function arrive(){
 }
 function runReto(){
  const st=GAME.steps[G.i],r=st.retos[G.r];nextTurn();show("s-reto",true);hud();
- $("#s-reto").innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:20px"><h2 style="font-size:${r.title.length>40?32:38}px;line-height:1.1">${esc(r.title)}</h2><div class="row" style="flex-wrap:nowrap;gap:10px">${r.ref?`<span class="ref">${UI.book} ${esc(r.ref)}</span>`:""}${st.retos.length>1?`<span style="font-family:var(--type);font-size:20px;color:var(--sepia)">${G.r+1}/${st.retos.length}</span>`:""}<button class="ib" id="hintBtn" aria-label="Pedir pista" style="width:64px;height:64px;font-family:var(--type);font-size:32px">?</button></div></div><div id="rb" style="position:absolute;left:0;right:0;top:84px;bottom:0"></div>`;
+ $("#s-reto").innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:20px"><h2 style="font-size:${r.title.length>40?32:38}px;line-height:1.1">${esc(r.title)}</h2><div class="row" style="flex-wrap:nowrap;gap:10px">${r.ref?`<span class="ref">${UI.book} ${esc(r.ref)}</span>`:""}${st.retos.length>1?`<span style="font-family:var(--type);font-size:20px;color:var(--sepia)">${G.r+1}/${st.retos.length}</span>`:""}<button class="ib" id="hintBtn" aria-label="Pedir ayuda" style="width:64px;height:64px;font-family:var(--type);font-size:32px">?</button></div></div><div id="rb" style="position:absolute;left:0;right:0;top:84px;bottom:0"></div>`;
  $("#hintBtn").onclick=()=>hint(r.hint);
  let _done=false;RET[r.type](r,()=>{if(_done)return;_done=true;retoOK();});
 }
@@ -382,7 +391,7 @@ function nextPick(){
  const st=GAME.steps[G.i],n=st.next,OP=shuffle(n.options);nextTurn();show("s-next",true);hud();
  $("#s-next").innerHTML=`<div class="mapbox" style="position:absolute;left:0;top:0;width:640px;bottom:0"><svg id="nMap" aria-label="Mapa con opciones"></svg></div>
   <div style="position:absolute;left:670px;right:0;top:0;bottom:0;display:flex;flex-direction:column;gap:14px">
-   <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="font-size:32px">${esc(n.title||"¿Adónde vamos ahora?")}</h2><button class="ib" id="hintBtn" aria-label="Pedir pista" style="width:60px;height:60px;font-family:var(--type);font-size:30px">?</button></div>
+   <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="font-size:32px">${esc(n.title||"¿Adónde vamos ahora?")}</h2><button class="ib" id="hintBtn" aria-label="Pedir ayuda" style="width:60px;height:60px;font-family:var(--type);font-size:30px">?</button></div>
    <div class="clue">${icon(n.icon||"scroll",80)}<div class="t">${esc(n.q)}</div></div>
    ${n.ref?`<div><span class="ref">${UI.book} ${esc(n.ref)}</span></div>`:""}
    <div class="opts">${OP.map((k,i)=>`<button class="opt" data-k="${k}"><span class="let">${L[i]}</span>${esc(DATA.map.c[k].n)}</button>`).join("")}</div>
@@ -565,13 +574,13 @@ Object.assign(RET,{
   $$("#rb .gd").forEach(b=>b.onclick=()=>{v=Math.max(r.min||0,Math.min(r.max||9999,v+ +b.dataset.d));$("#gV").textContent=v;tone("tick");});
   let tries=0;$("#gOk").onclick=()=>{tries++;const d=r.answer-v;
    if(Math.abs(d)<=(r.tol||0)){$("#gFb").textContent=`¡Sí! ${r.answer} ${r.unit}. ${r.why||""}`;tone("win");confetti();$("#gOk").style.display="none";setTimeout(ok,2600);}
-   else{tone("bad");$("#gFb").textContent=(d>0?r.more:r.less)+(tries>=4?` (pista: entre ${r.answer-15} y ${r.answer+15})`:"");$("#gArrow").textContent=d>0?"▲":"▼";}};}
+   else{tone("bad");$("#gFb").textContent=(d>0?r.more:r.less)+(tries>=4?` (ayuda: entre ${r.answer-15} y ${r.answer+15})`:"");$("#gArrow").textContent=d>0?"▲":"▼";}};}
 });
 
 /* ---------- final ---------- */
 function finale(){show("s-final",false);const f=$("#s-final");f.innerHTML=GAME.final();
  f.insertAdjacentHTML("beforeend",`<div style="position:absolute;right:0;top:0;display:flex;gap:8px;z-index:3"><a class="ib" href="../" aria-label="Todos los juegos" style="text-decoration:none"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3A2E26" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></a><button class="ib fsBtn" aria-label="Pantalla completa">${UI.fs}</button><button class="ib sndBtn" aria-label="Sonido">${UI.snd}</button></div>`);
- bindTools(f);confetti();tone("win");setTimeout(()=>stamp3d("¡CASO RESUELTO!",{x:50,y:46,size:72,w:330,ms:2600}),300);if(GAME.afterFinal)GAME.afterFinal();
+ bindTools(f);confetti();tone("win");setTimeout(()=>stamp3d("¡INOCENTE!",{x:50,y:46,size:72,w:330,ms:2600}),300);if(GAME.afterFinal)GAME.afterFinal();
  const a=$("#again");if(a)a.onclick=()=>{show("s-inicio",false);};}
 
 $("#homeBtn").onclick=()=>{overlay(`<div class="ovcard"><h2 style="font-size:40px">¿Volver al inicio?</h2><div class="row"><button class="btn" id="ovNo">No</button><button class="btn main" id="ovYes">Sí</button></div></div>`);$("#ovNo").onclick=closeOv;$("#ovYes").onclick=()=>{closeOv();show("s-inicio",false);};};
@@ -654,7 +663,7 @@ document.head.insertAdjacentHTML("beforeend",`<style>
 </style>`);
 
 Object.assign(ICON,{
- lupa:`<g ${S}><circle cx="26" cy="26" r="17" fill="#CFE0E3"/><path d="M39 39l17 17" stroke-width="8"/><path d="M17 22a10 10 0 0 1 9-8" stroke="#fff" stroke-width="3"/></g>`,
+ lupa:`<g ${S}><path d="M32 9v43M18 54h28" stroke-width="4"/><path d="M12 18h40" stroke-width="3.5"/><path d="M12 18l-8 18h16zM52 18l-8 18h16z" fill="#FBF3DC" stroke-width="2.2"/><path d="M4 36a8 6 0 0 0 16 0zM44 36a8 6 0 0 0 16 0z" fill="#E8C36A"/><circle cx="32" cy="9" r="3.5" fill="#E8C36A"/></g>`,
  nota:`<g ${S}><path d="M10 10h36l8 8v36H10z" fill="#FDFBF5"/><path d="M46 10v8h8" /><path d="M18 26h26M18 34h26M18 42h16" stroke-width="2.5"/><path d="M42 44l6 6" stroke="#B5352A" stroke-width="4"/><circle cx="46" cy="48" r="0"/><text x="42" y="47" font-family="Special Elite, monospace" font-size="16" fill="#B5352A" stroke="none">!</text></g>`,
  carta:`<g ${S}><rect x="6" y="14" width="52" height="36" rx="3" fill="#F7E9C8"/><path d="M6 14l26 21 26-21"/><circle cx="32" cy="35" r="7" fill="#B5352A"/></g>`,
  acta:`<g ${S}><path d="M14 8h30v44H14z" fill="#F7E9C8"/><path d="M14 8c-4 0-6 3-6 6h6M44 52c4 0 6-3 6-6h-6"/><path d="M20 18h18M20 26h18M20 34h12" stroke-width="2.5"/></g><g ${S}><g transform="rotate(-35 44 40)"><rect x="34" y="34" width="22" height="10" rx="2" fill="#8E5A3A"/><path d="M45 44v16" stroke-width="4"/></g></g>`,
@@ -744,7 +753,7 @@ Object.assign(RET,{
    $("#rb").innerHTML=`<div style="display:flex;gap:40px;align-items:center;height:100%;padding-bottom:20px">
     <div style="position:relative;width:420px;height:400px;flex:none;perspective:900px">
      <div style="position:absolute;inset:30px 10px 0;background:#FDFBF5;border:4px solid var(--ink);border-radius:10px;transform:rotateX(28deg) rotateZ(-4deg);box-shadow:0 26px 30px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
-      <div style="font-family:var(--type);font-size:22px;letter-spacing:3px">CASO: PABLO DE TARSO</div>${por("pablo",150)}</div>
+      <div style="font-family:var(--type);font-size:22px;letter-spacing:3px">ACUSADO: PABLO DE TARSO</div>${por("pablo",150)}</div>
      <div id="jVs" style="position:absolute;inset:0"></div><div class="j-gavel" id="jVg" style="right:-40px;top:-30px">${icon("gavel",200)}</div></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:18px"><span class="label" style="align-self:flex-start">VEREDICTO DEL JURADO</span>
      <div class="hand" style="font-size:46px;line-height:1.05">${esc(r.final)}</div>
@@ -824,11 +833,11 @@ const GAME={
  caseNo:16,caseTitle:"El preso inocente",
  cover:()=>`
   <div style="position:absolute;left:0;top:10px;width:620px;display:flex;flex-direction:column;gap:14px">
-   <span class="label" style="align-self:flex-start">CASO Nº 16 · LECCIÓN 9 · HECHOS 23–27</span>
+   <span class="label" style="align-self:flex-start">TRIBUNAL DE CESAREA · HECHOS 23–27</span>
    <h1 style="font-size:62px;line-height:1.02">El preso inocente</h1>
    <div class="hand" style="font-size:42px;line-height:1;color:#8E3B2B">¿Por qué acabó Pablo navegando hacia Roma?</div>
    <div style="margin-top:4px">${teamPickHTML}</div>
-   <div class="row" style="margin-top:8px"><button class="btn main big pulse" id="play">${icon("lupa",50)} Abrir el expediente</button></div>
+   <div class="row" style="margin-top:8px"><button class="btn main big pulse" id="play">${icon("lupa",50)} ¡Se abre la sesión!</button></div>
   </div>
   <div style="position:absolute;left:660px;top:80px;width:520px;height:560px">
    <div class="j-folder" style="left:20px;top:60px;width:470px;height:380px">
@@ -836,7 +845,7 @@ const GAME={
     <div style="position:absolute;inset:0;background:linear-gradient(#E3C792,#D9B46A);border:3px solid #9E7B4F;border-radius:6px;box-shadow:0 40px 50px rgba(0,0,0,.4)"></div>
     <div style="position:absolute;left:30px;top:30px;width:200px;height:240px;background:#FDFBF5;padding:10px;transform:rotate(-5deg) translateZ(20px);box-shadow:0 8px 14px rgba(0,0,0,.3);text-align:center">${por("pablo",170)}<div class="hand" style="font-size:28px">Pablo de Tarso</div></div>
     <div style="position:absolute;left:250px;top:40px;width:190px;height:150px;background:#FDFBF5;padding:12px;transform:rotate(4deg) translateZ(30px);box-shadow:0 8px 14px rgba(0,0,0,.3);font-family:var(--type);font-size:17px;line-height:1.5">PRESO EN: Cesarea<br>ACUSADO DE: ¿?<br>PRUEBAS: <b style="color:#B5352A">ninguna</b></div>
-    <div style="position:absolute;left:40px;top:300px;font-family:var(--type);font-size:30px;color:#B5352A;border:6px double #B5352A;padding:4px 14px;transform:rotate(-10deg) translateZ(40px);letter-spacing:3px">CONFIDENCIAL</div>
+    <div style="position:absolute;left:40px;top:300px;font-family:var(--type);font-size:30px;color:#B5352A;border:6px double #B5352A;padding:4px 14px;transform:rotate(-10deg) translateZ(40px);letter-spacing:3px">TRIBUNAL</div>
    </div>
    <div class="j-mag" style="position:absolute;left:300px;top:250px">${icon("lupa",200)}</div>
    <div style="position:absolute;left:-40px;top:330px;transform:rotate(-8deg)">${icon("gavel",150)}</div>
@@ -844,12 +853,13 @@ const GAME={
  intro:[
   {art:por("pablo",200),cap:"Pablo está preso en Jerusalén… ¡y es inocente!"},
   {art:icon("nota",220),cap:"Alguien prepara un plan secreto contra él…"},
-  {art:icon("lupa",220),cap:"Detectives: seguid las pistas hasta Roma."}],
- collect:{icon:"lupa",won:n=>`¡Pista ${n} de 6: ${PISTAS[n-1].t}!`,art:n=>board(n,true)},
+  {art:icon("thumb",220),cap:"Hoy sois el jurado: pulgar arriba si es verdad, pulgar abajo si es falso."},
+  {art:icon("lupa",220),cap:"Jurado: escuchad a los testigos y examinad las 6 pruebas hasta el veredicto."}],
+ collect:{icon:"lupa",won:n=>`¡Prueba ${n} de 6: ${PISTAS[n-1].t}!`,art:n=>board(n,true)},
  steps:[
   {short:"Plan",place:"Jerusalén",
    arrive:{art:icon("nota",220),sub:"Un plan secreto",face:face("sobrino"),color:"#B9C6A1",who:"El sobrino de Pablo",say:"¡Tío Pablo! He oído a unos hombres preparar un plan secreto contra ti…",ref:"Hechos 23:16"},
-   retos:[{type:"quiz",title:"Interrogatorio: el plan secreto",hint:"Lee Hechos 23:13, 23:16 y 23:23. ¡Suma con cuidado los tres grupos!",qs:[
+   retos:[{type:"quiz",title:"Audiencia: el plan secreto",hint:"Lee Hechos 23:13, 23:16 y 23:23. ¡Suma con cuidado los tres grupos!",qs:[
      {q:"¿Cuántos hombres se pusieron de acuerdo contra Pablo?",i:"family",o:["Más de 40","12","7","Más de 400"],a:0,ref:"Hechos 23:13"},
      {q:"¿Quién oyó el plan y corrió a avisar a Pablo?",i:"nota",o:["El hijo de su hermana","Un soldado romano","Lucas, el médico","El sumo sacerdote"],a:0,ref:"Hechos 23:16",why:"¡Su sobrino! Era valiente y fue sin perder un instante."},
      {q:"El tribuno preparó una escolta: 200 soldados + 70 jinetes + 200 lanceros. ¿Cuántos son?",i:"torch",o:["470","270","400","570"],a:0,ref:"Hechos 23:23",why:"¡470 hombres para cuidar a Pablo!"}]}],
@@ -880,10 +890,10 @@ const GAME={
   {short:"Félix",place:"Dos años con Félix",
    arrive:{art:icon("calendar",220),sub:"Félix y Drusila",face:face("drusila"),color:"#BFD7EA",who:"Drusila, esposa de Félix",say:"Pablo, queremos que nos hables de Jesús.",ref:"Hechos 24:24"},
    retos:[
-    {type:"quiz",title:"Interrogatorio: el gobernador Félix",hint:"Hechos 24:24 y 24:27.",qs:[
+    {type:"quiz",title:"Audiencia: el gobernador Félix",hint:"Hechos 24:24 y 24:27.",qs:[
      {q:"¿Con quién llamó Félix a Pablo para oírle hablar de Jesús?",i:"heart",o:["Con Drusila, su esposa","Con Berenice","Con Festo","Con Tértulo"],a:0,ref:"Hechos 24:24"},
      {q:"¿Cuánto tiempo siguió Pablo preso en Cesarea con Félix?",i:"calendar",o:["Dos años","Dos semanas","Cinco días","Diez años"],a:0,ref:"Hechos 24:27",why:"Dos años en los que Félix pudo decidir seguir a Jesús."}]},
-    {type:"descarta",title:"Detectives: descartad las sospechas falsas",prompt:"¿Qué hizo Félix en esos dos años? Tocad las 4 FALSAS",done:"¡Solo quedan las pruebas verdaderas!",hint:"Lee Hechos 24:23-27. Félix escuchaba a Pablo, pero no quiso cambiar.",
+    {type:"descarta",title:"Jurado: tachad los testimonios falsos",prompt:"¿Qué hizo Félix en esos dos años? Tocad las 4 FALSAS",done:"¡Solo quedan las pruebas verdaderas!",hint:"Lee Hechos 24:23-27. Félix escuchaba a Pablo, pero no quiso cambiar.",
      cards:[
       {t:"Habló muchas veces con Pablo",v:true,why:"¡Es verdad! Hechos 24:26"},
       {t:"Dejó que los amigos de Pablo lo visitaran",v:true,why:"¡Es verdad! Hechos 24:23"},
@@ -897,7 +907,7 @@ const GAME={
   {short:"Rey",place:"Festo y el rey",
    arrive:{art:icon("corona",220),sub:"Una visita real",face:face("agripa"),color:"#D3B2A6",who:"El rey Agripa",say:"Festo me ha hablado de ese preso. Quiero oírle yo mismo.",ref:"Hechos 25:13-22"},
    retos:[
-    {type:"quiz",title:"Interrogatorio: el nuevo gobernador",hint:"Hechos 25:9, 25:11 y 25:13.",qs:[
+    {type:"quiz",title:"Audiencia: el nuevo gobernador",hint:"Hechos 25:9, 25:11 y 25:13.",qs:[
      {q:"¿Qué propuso Festo?",i:"city",o:["Juzgar a Pablo en Jerusalén","Soltar a Pablo","Enviarlo a Éfeso","Hacerlo soldado"],a:0,ref:"Hechos 25:9"},
      {q:"¿Qué pidió Pablo, como ciudadano romano?",i:"crown",o:["Apelar a César, el emperador","Volver a Tarso","Un barco propio","Otro abogado"],a:0,ref:"Hechos 25:11",why:"«Apelar a César»: que le juzgara la máxima autoridad del Imperio."},
      {q:"¿Quiénes fueron a Cesarea a saludar a Festo?",i:"corona",o:["El rey Agripa y Berenice","Félix y Drusila","Lucas y Aristarco","Pedro y Juan"],a:0,ref:"Hechos 25:13"}]},
@@ -924,7 +934,7 @@ const GAME={
    lesson:"Aunque todo parecía perdido, Pablo sabía que Dios lo guardaría."}
  ],
  final:()=>`<div style="position:absolute;left:0;top:30px;width:660px;bottom:0;display:flex;flex-direction:column;gap:18px;align-items:center">
-   <span class="label">LAS 6 PISTAS DEL CASO</span>${board(6,false)}
+   <span class="label">LAS 6 PRUEBAS DEL JUICIO</span>${board(6,false)}
    <div style="background:var(--blue);color:#F5F0E4;padding:14px 22px;border-radius:6px;align-self:stretch;text-align:center;margin-top:12px"><div class="hand" style="font-size:34px;line-height:1.05">«Me invocará, y yo le responderé; con él estaré yo en la angustia; lo libraré y le glorificaré.»</div><div style="font-family:var(--type);font-size:18px;color:var(--gold);margin-top:4px">SALMOS 91:15 · RVR1960</div></div></div>
   <div style="position:absolute;left:700px;right:0;top:60px;bottom:0;display:flex;flex-direction:column;gap:14px">
    <h2 style="font-size:32px;line-height:1.1;margin-top:-10px">¿Por qué un preso inocente viajaba a Roma?</h2>

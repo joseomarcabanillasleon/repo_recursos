@@ -18,12 +18,15 @@ window.TRIMESTRE = {
   }
 };
 
+/* Numeración del libro «Mi Biblia, mi tesoro» (14 lecciones; la 1, «Misioneros de Jesús», no tiene juego).
+   Desde el 28 de noviembre la clase sigue el orden real: lección 8 ese sábado.
+   Una semana sin lección lleva leccion: null. Las lecciones 13 y 14 quedan pendientes de fecha. */
 window.SEMANAS = [
   {
     "semana": 1,
     "fecha": "2026-10-03",
     "leccion": {
-      "numero": 1,
+      "numero": 2,
       "titulo": "Debate en Jerusalén",
       "pasaje": "Hechos 15",
       "preguntas": [
@@ -47,7 +50,7 @@ window.SEMANAS = [
     "semana": 2,
     "fecha": "2026-10-10",
     "leccion": {
-      "numero": 2,
+      "numero": 3,
       "titulo": "El evangelio en Europa",
       "pasaje": "Hechos 16",
       "preguntas": [
@@ -71,7 +74,7 @@ window.SEMANAS = [
     "semana": 3,
     "fecha": "2026-10-17",
     "leccion": {
-      "numero": 3,
+      "numero": 4,
       "titulo": "En Macedonia y Grecia",
       "pasaje": "Hechos 17",
       "preguntas": [
@@ -95,7 +98,7 @@ window.SEMANAS = [
     "semana": 4,
     "fecha": "2026-10-24",
     "leccion": {
-      "numero": 4,
+      "numero": 5,
       "titulo": "Pablo en Corinto y Éfeso",
       "pasaje": "Hechos 18 y 19",
       "preguntas": [
@@ -119,7 +122,7 @@ window.SEMANAS = [
     "semana": 5,
     "fecha": "2026-10-31",
     "leccion": {
-      "numero": 5,
+      "numero": 6,
       "titulo": "Alboroto en Éfeso",
       "pasaje": "Hechos 19",
       "preguntas": [
@@ -143,7 +146,7 @@ window.SEMANAS = [
     "semana": 6,
     "fecha": "2026-11-07",
     "leccion": {
-      "numero": 6,
+      "numero": 7,
       "titulo": "De vuelta a Jerusalén",
       "pasaje": "Hechos 20 y 21",
       "preguntas": [
@@ -166,19 +169,7 @@ window.SEMANAS = [
   {
     "semana": 7,
     "fecha": "2026-11-14",
-    "leccion": {
-      "numero": 7,
-      "titulo": "Prisionero",
-      "pasaje": "Hechos 21 a 23",
-      "preguntas": [
-        "Me pregunto qué pensaba Pablo mientras se lo llevaban preso.",
-        "Me pregunto cómo pudo contar su historia delante de gente tan enfadada.",
-        "Me pregunto quién ayudó a Pablo cuando estaba en peligro."
-      ],
-      "juego": "leccion-7",
-      "juegoTitulo": "Prisionero",
-      "juegoDesc": "El mensaje de la noche"
-    },
+    "leccion": null,
     "mision": {
       "pais": "Polonia",
       "titulo": "Cómo multiplicar el dinero",
@@ -190,19 +181,7 @@ window.SEMANAS = [
   {
     "semana": 8,
     "fecha": "2026-11-21",
-    "leccion": {
-      "numero": 8,
-      "titulo": "Predicando a gobernantes",
-      "pasaje": "Hechos 24 a 26",
-      "preguntas": [
-        "Me pregunto por qué Félix y Agripa escuchaban a Pablo y no terminaban de decidirse.",
-        "Me pregunto qué le dirías tú sobre Jesús a un gobernante.",
-        "Me pregunto qué parte de lo que contó Pablo es la más importante."
-      ],
-      "juego": "leccion-8",
-      "juegoTitulo": "El preso inocente",
-      "juegoDesc": "Predicando a gobernantes"
-    },
+    "leccion": null,
     "mision": {
       "pais": "Polonia",
       "titulo": "La oración pidiendo una amiga",
@@ -216,16 +195,16 @@ window.SEMANAS = [
     "fecha": "2026-11-28",
     "leccion": {
       "numero": 8,
-      "titulo": "Predicando a gobernantes",
-      "pasaje": "Hechos 24 a 26",
+      "titulo": "Prisionero",
+      "pasaje": "Hechos 21 a 23",
       "preguntas": [
-        "Me pregunto por qué Félix y Agripa escuchaban a Pablo y no terminaban de decidirse.",
-        "Me pregunto qué le dirías tú sobre Jesús a un gobernante.",
-        "Me pregunto qué parte de lo que contó Pablo es la más importante."
+        "Me pregunto qué pensaba Pablo mientras se lo llevaban preso.",
+        "Me pregunto cómo pudo contar su historia delante de gente tan enfadada.",
+        "Me pregunto quién ayudó a Pablo cuando estaba en peligro."
       ],
-      "juego": "leccion-8",
-      "juegoTitulo": "El preso inocente",
-      "juegoDesc": "Predicando a gobernantes"
+      "juego": "leccion-7",
+      "juegoTitulo": "Prisionero",
+      "juegoDesc": "El mensaje de la noche"
     },
     "mision": {
       "pais": "Polonia",
@@ -239,17 +218,17 @@ window.SEMANAS = [
     "semana": 10,
     "fecha": "2026-12-05",
     "leccion": {
-      "numero": 10,
-      "titulo": "El día que esperamos",
-      "pasaje": "Hechos 1:9-11; Juan 14:1-3; 1 Tesalonicenses 4:16-17",
+      "numero": 9,
+      "titulo": "Predicando a gobernantes",
+      "pasaje": "Hechos 24 a 26",
       "preguntas": [
-        "Me pregunto cómo será el día en que Jesús vuelva.",
-        "Me pregunto qué pensaban los discípulos mirando al cielo cuando Jesús se fue.",
-        "Me pregunto qué parte de la promesa de Jesús te gusta más."
+        "Me pregunto por qué Félix y Agripa escuchaban a Pablo y no terminaban de decidirse.",
+        "Me pregunto qué le dirías tú sobre Jesús a un gobernante.",
+        "Me pregunto qué parte de lo que contó Pablo es la más importante."
       ],
-      "juego": "leccion-10",
-      "juegoTitulo": "El día que esperamos",
-      "juegoDesc": "Vigías del horizonte: ¿cómo volverá Jesús?"
+      "juego": "leccion-8",
+      "juegoTitulo": "El preso inocente",
+      "juegoDesc": "Predicando a gobernantes"
     },
     "mision": {
       "pais": "Polonia",
@@ -263,17 +242,17 @@ window.SEMANAS = [
     "semana": 11,
     "fecha": "2026-12-12",
     "leccion": {
-      "numero": 11,
-      "titulo": "¿Quién vivirá eternamente?",
-      "pasaje": "Juan 3:16; Romanos 3:23; Juan 6:47",
+      "numero": 10,
+      "titulo": "Pablo en Roma",
+      "pasaje": "Hechos 27 y 28",
       "preguntas": [
-        "Me pregunto qué significa para ti que Dios amó tanto al mundo.",
-        "Me pregunto por qué la vida eterna es un regalo y no un premio.",
-        "Me pregunto en qué parte de Juan 3:16 estás tú."
+        "Me pregunto cómo se sentían los que iban en el barco durante la tormenta.",
+        "Me pregunto por qué Pablo podía estar tranquilo cuando todos tenían miedo.",
+        "Me pregunto qué hizo Pablo en Roma mientras esperaba."
       ],
-      "juego": "leccion-11",
-      "juegoTitulo": "¿Quién vivirá eternamente?",
-      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
+      "juego": "leccion-9",
+      "juegoTitulo": "Pablo en Roma",
+      "juegoDesc": "El barco perdido · Hechos 27–28"
     },
     "mision": {
       "pais": "Polonia",
@@ -287,17 +266,17 @@ window.SEMANAS = [
     "semana": 12,
     "fecha": "2026-12-19",
     "leccion": {
-      "numero": 12,
-      "titulo": "Un hermoso nuevo mundo",
-      "pasaje": "Isaías 11:6-9; Apocalipsis 21:1-4",
+      "numero": 11,
+      "titulo": "El día que esperamos",
+      "pasaje": "Hechos 1:9-11; Juan 14:1-3; 1 Tesalonicenses 4:16-17",
       "preguntas": [
-        "Me pregunto qué será lo primero que quieras ver en la tierra nueva.",
-        "Me pregunto cómo será un lugar donde ya no haya lágrimas.",
-        "Me pregunto qué cosa de este mundo te gustaría que Dios hiciera nueva."
+        "Me pregunto cómo será el día en que Jesús vuelva.",
+        "Me pregunto qué pensaban los discípulos mirando al cielo cuando Jesús se fue.",
+        "Me pregunto qué parte de la promesa de Jesús te gusta más."
       ],
-      "juego": "leccion-12",
-      "juegoTitulo": "Un hermoso nuevo mundo",
-      "juegoDesc": "El lugar que nadie ha imaginado"
+      "juego": "leccion-10",
+      "juegoTitulo": "El día que esperamos",
+      "juegoDesc": "Vigías del horizonte: ¿cómo volverá Jesús?"
     },
     "mision": {
       "pais": "Reino Unido",
@@ -311,17 +290,17 @@ window.SEMANAS = [
     "semana": 13,
     "fecha": "2026-12-26",
     "leccion": {
-      "numero": 13,
-      "titulo": "Y mientras esperamos… amor",
-      "pasaje": "1 Corintios 13:4-7; Juan 13:34-35",
+      "numero": 12,
+      "titulo": "¿Quién vivirá eternamente?",
+      "pasaje": "Juan 3:16; Romanos 3:23; Juan 6:47",
       "preguntas": [
-        "Me pregunto cuál de las formas del amor de 1 Corintios 13 es la más difícil.",
-        "Me pregunto cómo sabrá la gente que somos amigos de Jesús.",
-        "Me pregunto a quién podrías mostrar amor esta semana."
+        "Me pregunto qué significa para ti que Dios amó tanto al mundo.",
+        "Me pregunto por qué la vida eterna es un regalo y no un premio.",
+        "Me pregunto en qué parte de Juan 3:16 estás tú."
       ],
-      "juego": "leccion-13",
-      "juegoTitulo": "Y mientras esperamos… amor",
-      "juegoDesc": "El mensaje sin vocales: la ruleta del amor"
+      "juego": "leccion-11",
+      "juegoTitulo": "¿Quién vivirá eternamente?",
+      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
     },
     "mision": {
       "pais": "13.er sábado",
@@ -330,5 +309,34 @@ window.SEMANAS = [
       "juegoTitulo": "Tocar música para Jesús",
       "juegoDesc": "La partitura perdida: el gran concierto y el termómetro de la ofrenda"
     }
+  }
+];
+
+window.LECCIONES_PENDIENTES = [
+  {
+    "numero": 13,
+    "titulo": "Un hermoso nuevo mundo",
+    "pasaje": "Isaías 11:6-9; Apocalipsis 21:1-4",
+    "preguntas": [
+      "Me pregunto qué será lo primero que quieras ver en la tierra nueva.",
+      "Me pregunto cómo será un lugar donde ya no haya lágrimas.",
+      "Me pregunto qué cosa de este mundo te gustaría que Dios hiciera nueva."
+    ],
+    "juego": "leccion-12",
+    "juegoTitulo": "Un hermoso nuevo mundo",
+    "juegoDesc": "El lugar que nadie ha imaginado"
+  },
+  {
+    "numero": 14,
+    "titulo": "Y mientras esperamos… amor",
+    "pasaje": "1 Corintios 13:4-7; Juan 13:34-35",
+    "preguntas": [
+      "Me pregunto cuál de las formas del amor de 1 Corintios 13 es la más difícil.",
+      "Me pregunto cómo sabrá la gente que somos amigos de Jesús.",
+      "Me pregunto a quién podrías mostrar amor esta semana."
+    ],
+    "juego": "leccion-13",
+    "juegoTitulo": "Y mientras esperamos… amor",
+    "juegoDesc": "El mensaje sin vocales: la ruleta del amor"
   }
 ];

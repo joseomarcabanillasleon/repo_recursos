@@ -86,7 +86,7 @@
 
   /* Listas */
   const fecha = (w) => { const c = corta(w.fecha); return `<div class="week__date"><strong>${c.d} ${c.m}</strong>Semana ${w.semana}</div>`; };
-  $("#list-lecciones").innerHTML = W.map((w) => `
+  $("#list-lecciones").innerHTML = W.filter((w) => w.leccion).map((w) => `
     <li class="week ${estado(w)}">
       ${fecha(w)}
       <div class="week__main"><span class="tag">Lección ${w.leccion.numero}</span>${marca(w)}<h3>${esc(w.leccion.titulo)}</h3>${w.leccion.pasaje ? `<small class="week__pasaje">${esc(w.leccion.pasaje)}</small>` : ""}</div>
@@ -107,7 +107,7 @@
     <li class="week ${estado(w)}">
       ${fecha(w)}
       ${celda(w.mision, `Misión · ${w.mision.pais}`)}
-      ${celda(w.leccion, `Lección ${w.leccion.numero}`)}
+      ${w.leccion ? celda(w.leccion, `Lección ${w.leccion.numero}`) : ""}
     </li>`).join("");
 
   /* Pestañas accesibles (flechas izquierda/derecha) */

@@ -2,7 +2,7 @@
    Los datos de cada sábado vienen de ../trimestre.js (pasaje y preguntas de cada lección). */
 (() => {
   "use strict";
-  const T = window.TRIMESTRE, W = window.SEMANAS || [];
+  const T = window.TRIMESTRE, W = (window.SEMANAS || []).filter((w) => w.leccion);
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const MESES_L = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];

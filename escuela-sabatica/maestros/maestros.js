@@ -62,7 +62,7 @@
       return `<tr><td>${esc(f.n)}</td><td class="num">${f.min}′</td><td>${extra || `<span class="muted">${esc(f.quien)}</span>`}</td><td class="notas" aria-label="Notas"></td></tr>`;
     }).join("");
     $("#hoja-cuerpo").innerHTML = `
-      <p class="today__date">${esc(larga(w.fecha))} · Semana ${w.semana} de ${W.length}${w === actual ? " · este sábado" : ""}</p>
+      <p class="today__date">${esc(larga(w.fecha))} · Semana ${w.semana} de ${(window.SEMANAS || []).length}${w === actual ? " · este sábado" : ""}</p>
       <div class="hoja__grid">
         <div class="today__item today__item--mision">
           <div>

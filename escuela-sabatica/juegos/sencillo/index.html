@@ -135,7 +135,7 @@ document.title = C ? `${C.titulo} · Reto sencillo` : "Reto sencillo";
 function beep(ok) { try { const a = beep.a || (beep.a = new (window.AudioContext || window.webkitAudioContext)()); const o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination);
   o.frequency.value = ok ? 880 : 220; g.gain.setValueAtTime(.0001, a.currentTime); g.gain.exponentialRampToValueAtTime(.2, a.currentTime + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + (ok ? .35 : .5)); o.start(); o.stop(a.currentTime + .6); } catch {} }
 const scores = () => `<div class="scores">${teams.map((t, k) => `<span class="sc ${k === turn && state === "q" ? "turn" : ""}"><i style="background:${t.c}">${t.i}</i>${esc(t.n)} ${t.p}</span>`).join("")}</div>`;
-const topBar = () => `<div class="top"><span class="tag">⭐ ${esc(C.titulo)}</span>${teams.length ? scores() : ""}</div>`;
+const topBar = () => `<div class="top"><span style="display:flex;gap:8px;flex-wrap:wrap"><a class="tag" href="../../" style="color:inherit;text-decoration:none">🏠 Escuela Sabática</a><span class="tag">⭐ ${esc(C.titulo)}</span></span>${teams.length ? scores() : ""}</div>`;
 const bar = (next = "Siguiente ▶", dis = false) => `<div class="bar"><a class="btn ghost" href="../${id}/">↩ Juego completo</a>
   <div class="prog"><span style="width:${Math.max(0, (i + 1) / C.pasos.length) * 100}%"></span></div><button class="btn" id="next" ${dis ? "disabled" : ""}>${next}</button></div>`;
 

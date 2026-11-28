@@ -901,8 +901,7 @@ const GAME={
  intro:[
   {art:por("pablo",200),cap:"Pablo está preso en Jerusalén… ¡y es inocente!"},
   {art:icon("nota",220),cap:"Alguien prepara un plan secreto contra él…"},
-  {art:icon("thumb",220),cap:"Hoy sois el jurado: pulgar arriba si es verdad, pulgar abajo si es falso."},
-  {art:icon("lupa",220),cap:"Jurado: escuchad a los testigos y examinad las 6 pruebas hasta el veredicto."}],
+  {art:icon("lupa",220),cap:"Sois el jurado: 6 pruebas hasta el veredicto. Pulgar arriba, verdad; abajo, falso."}],
  collect:{icon:"lupa",won:n=>`¡Prueba ${n} de 6: ${PISTAS[n-1].t}!`,art:n=>board(n,true)},
  steps:[
   {short:"Plan",place:"Jerusalén",

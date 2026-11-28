@@ -54,6 +54,18 @@
   .podium .sc { font-size: clamp(20px, 3vw, 34px); padding: 6px 18px 6px 6px; }
   .stage.answered .emoji, .stage.answered .ref { display: none; }
   .stage.answered { gap: clamp(6px, 1.2vw, 12px); }
+  /* Tiempo: unos segundos para leer y cuenta atrás sin prisas */
+  .tm { display: inline-flex; align-items: center; gap: 12px; border: 0; border-radius: 44px; padding: 5px 24px 5px 5px; background: rgba(127,127,127,.16); color: inherit; font: inherit; font-weight: 800; font-size: clamp(18px, 2.4vw, 28px); cursor: pointer; }
+  .tm .ring { position: relative; width: clamp(54px, 6vw, 76px); aspect-ratio: 1; flex: none; }
+  .tm svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+  .tm .bg { fill: #fff; stroke: rgba(0,0,0,.12); stroke-width: 6; }
+  .tm .fg { fill: none; stroke: var(--acc); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 169.65; transition: stroke-dashoffset 1s linear; }
+  .tm .c { position: absolute; inset: 0; display: grid; place-items: center; color: #1d2433; font-size: clamp(20px, 2.6vw, 32px); font-variant-numeric: tabular-nums; }
+  .tm.soon .fg { stroke: #f5b301; } .tm.soon .ring { animation: tmp 1s ease-in-out infinite; } @keyframes tmp { 50% { transform: scale(1.08); } }
+  .tm.end { background: #f5b301; color: #1d2433; }
+  .op { transition: opacity .45s, filter .45s; }
+  .stage.reading .op { opacity: .12; filter: blur(5px); pointer-events: none; }
+  .stage.answered .tm { display: none; }
   .stage.answered .q { font-size: clamp(20px, 3vw, 38px); }
   .stage.answered .op { min-height: 0; padding: 8px 14px; font-size: clamp(16px, 2vw, 24px); }
   .stage.answered .op b { width: 32px; height: 32px; }
@@ -127,6 +139,32 @@ const topBar = () => `<div class="top"><span class="tag">⭐ ${esc(C.titulo)}</s
 const bar = (next = "Siguiente ▶", dis = false) => `<div class="bar"><a class="btn ghost" href="../${id}/">↩ Juego completo</a>
   <div class="prog"><span style="width:${Math.max(0, (i + 1) / C.pasos.length) * 100}%"></span></div><button class="btn" id="next" ${dis ? "disabled" : ""}>${next}</button></div>`;
 
+/* Tiempo: lectura con las respuestas ocultas y después cuenta atrás; al acabar no se pierde nada */
+let TM = null, tmId = 0;
+function tmStop() { clearInterval(tmId); tmId = 0; TM = null; }
+function tmPaint() {
+  const el = $("#tm"); if (!el || !TM) return; const f = TM.left / TM.total, read = TM.ph === "read", end = TM.ph === "end";
+  el.className = "tm" + (TM.ph === "run" && TM.left <= 5 ? " soon" : "") + (end ? " end" : "");
+  el.querySelector(".fg").style.strokeDashoffset = (169.65 * (1 - (read ? 1 - f : end ? 1 : f))).toFixed(1);
+  el.querySelector(".c").textContent = read ? "📖" : end ? "🔔" : TM.left;
+  el.querySelector(".l").textContent = read ? "Leemos…" : TM.ph === "pause" ? "En pausa" : end ? "¡Tiempo!" : TM.left === 1 ? "segundo" : "segundos";
+}
+function tmRun() { const st = app.querySelector(".stage"); if (st) st.classList.remove("reading"); TM.ph = "run"; TM.left = TM.total = TM.ans; }
+function tmStart(p, skip) {
+  tmStop(); const w = (t) => String(t).trim().split(/\s+/).length, ow = p.ops.reduce((n, o) => n + w(o), 0), rd = Math.min(14, Math.max(5, Math.round(3 + w(p.q) / 2.5)));
+  TM = { ph: "read", left: rd, total: rd, ans: Math.min(45, Math.max(25, Math.round(18 + ow / 1.5 + p.ops.length * 2))) };
+  if (skip) tmRun(); else app.querySelector(".stage").classList.add("reading");
+  tmPaint();
+  tmId = setInterval(() => {
+    if (!TM || !$("#tm")) return tmStop();
+    if (TM.ph === "pause" || TM.ph === "end") return;
+    TM.left--;
+    if (TM.left <= 0) { if (TM.ph === "read") tmRun(); else TM.ph = "end"; }
+    tmPaint();
+  }, 1000);
+}
+function tmTap() { if (!TM) return; if (TM.ph === "read") tmRun(); else if (TM.ph === "run") TM.ph = "pause"; else if (TM.ph === "pause") TM.ph = "run"; else return tmStart(C.pasos[i], true); tmPaint(); }
+
 function cover() {
   state = "cover";
   app.innerHTML = `${topBar()}<div class="stage"><div class="tag">Versión sencilla del reto · unos 15 minutos</div><h1>${esc(C.titulo)}</h1><div class="sub">${esc(C.sub)}</div>
@@ -136,15 +174,16 @@ function cover() {
     <div class="help">Una pregunta por pantalla. Responde el equipo que tiene el turno; si falla, puede contestar el siguiente. Teclas: 1–3 para responder, Enter para seguir.</div></div>`;
 }
 function step() {
-  const p = C.pasos[i];
+  const p = C.pasos[i]; tmStop();
   if (!p) return fin();
   if (p.t === "q") {
     state = "q"; const t = teams[turn];
     app.innerHTML = `${topBar()}<div class="stage"><div class="emoji">${p.e || "❓"}</div><div class="who">Turno: ${t.i} ${esc(t.n)}</div>
       <div class="q">${esc(p.q)}</div>${p.ref ? `<span class="ref">📖 ${esc(p.ref)}</span>` : ""}
       <div class="ops n${p.ops.length}">${p.ops.map((o, k) => `<button class="op" data-k="${k}"><b>${"ABCD"[k]}</b>${esc(o)}</button>`).join("")}</div>
+      <button class="tm" id="tm" type="button" aria-label="Tiempo para responder"><span class="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="27"/><circle class="fg" cx="32" cy="32" r="27"/></svg><span class="c"></span></span><span class="l"></span></button>
       <div id="fb" style="min-height:1em"></div></div>${bar("Siguiente ▶", true)}`;
-    p._tries = 0;
+    p._tries = 0; tmStart(p);
   } else if (p.t === "todos") {
     state = "todos";
     app.innerHTML = `${topBar()}<div class="stage"><div class="emoji">${p.e || "💬"}</div><div class="who">Para toda la clase</div><div class="q">${esc(p.q)}</div>
@@ -161,11 +200,11 @@ function step() {
   }
 }
 function answer(k) {
-  const p = C.pasos[i]; if (state !== "q" || p._done) return;
+  const p = C.pasos[i]; if (state !== "q" || p._done || (TM && TM.ph === "read")) return;
   const btn = document.querySelector(`.op[data-k="${k}"]`); if (!btn || btn.classList.contains("wrong")) return;
   const t = teams[turn];
   if (k === p.ok) {
-    p._done = true; const pts = p._tries ? 1 : 2; t.p += pts; beep(true); app.querySelector(".stage").classList.add("answered");
+    p._done = true; tmStop(); const pts = p._tries ? 1 : 2; t.p += pts; beep(true); app.querySelector(".stage").classList.add("answered");
     document.querySelectorAll(".op").forEach((b) => { b.classList.toggle("right", +b.dataset.k === p.ok); if (+b.dataset.k !== p.ok) b.classList.add("dim"); });
     $("#fb").innerHTML = `<div class="fb ok">¡Correcto! +${pts} para ${t.i} ${esc(t.n)}</div>${p.exp ? `<div class="exp">${esc(p.exp)}</div>` : ""}`;
     $("#next").disabled = false; turn = (turn + 1) % teams.length; app.querySelector(".scores").outerHTML = scores();
@@ -173,13 +212,13 @@ function answer(k) {
     beep(false); btn.classList.add("wrong"); p._tries++;
     const left = p.ops.length - 1 - p._tries;
     if (left <= 0 || p._tries >= teams.length) {
-      p._done = true; app.querySelector(".stage").classList.add("answered"); document.querySelectorAll(".op").forEach((b) => { if (+b.dataset.k === p.ok) b.classList.add("right"); else b.classList.add("dim"); });
+      p._done = true; tmStop(); app.querySelector(".stage").classList.add("answered"); document.querySelectorAll(".op").forEach((b) => { if (+b.dataset.k === p.ok) b.classList.add("right"); else b.classList.add("dim"); });
       $("#fb").innerHTML = `<div class="fb bad">La respuesta era la ${"ABCD"[p.ok]}.</div>${p.exp ? `<div class="exp">${esc(p.exp)}</div>` : ""}`;
       $("#next").disabled = false; turn = (turn + 1) % teams.length; app.querySelector(".scores").outerHTML = scores();
     } else {
       turn = (turn + 1) % teams.length; const nt = teams[turn];
       $("#fb").innerHTML = `<div class="fb bad">¡Casi! ${p.ref ? `Mirad ${esc(p.ref)}. ` : ""}Rebote para ${nt.i} ${esc(nt.n)} (+1)</div>`;
-      app.querySelector(".who").textContent = `Turno: ${nt.i} ${nt.n}`; app.querySelector(".scores").outerHTML = scores();
+      app.querySelector(".who").textContent = `Turno: ${nt.i} ${nt.n}`; tmStart(p, true); app.querySelector(".scores").outerHTML = scores();
     }
   }
 }
@@ -202,6 +241,7 @@ app.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.n) { nT = +b.dataset.n; document.querySelectorAll(".pick").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.n === nT))); return; }
   if (b.id === "go") return start();
+  if (b.id === "tm") return tmTap();
   if (b.dataset.k != null) return answer(+b.dataset.k);
   if (b.id === "next") return next();
   if (b.id === "show") { const p = C.pasos[i]; $("#fb").innerHTML = `<div class="exp">${esc(p.resp)}</div>`; return; }

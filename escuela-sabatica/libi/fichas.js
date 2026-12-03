@@ -8,11 +8,11 @@
  *   pasaje    lo que se lee en clase
  *   tema      "tormenta" o "amanecer" (el decorado de fondo)
  *   escenas   trozos para leer por turnos: versículos, título, en qué fijarse y un resumen corto
- *   clave     versículo clave (texto de dominio público: Reina-Valera 1909)
+ *   clave     texto de un versículo para mostrarlo en pantalla si la clase lo elige (dominio público: Reina-Valera 1909)
  *   reserva   pregunta por si al grupo no se le ocurre ninguna
- *   pistas    preguntas que devuelven al texto mientras investigan
- *   ensena    lo que el texto enseña, para cerrar la investigación
- *   vida      dos tableros para llevarlo a su semana
+ *   pistas    preguntas que devuelven al texto mientras responden
+ *   ensena    lo que el texto enseña, para que el moderador cierre
+ *   vida      los dos cuadros finales: primero «nosotros», después «yo»
  *   reto      comienzo de la frase del compromiso
  */
 window.LIBI_FICHAS = [
@@ -46,8 +46,8 @@ window.LIBI_FICHAS = [
     ],
     ensena: "Pablo era un preso, no mandaba en el barco y la tormenta no paró. Aun así, Dios lo usó para cuidar de todos. Pablo creyó lo que Dios le dijo y lo compartió con palabras y con hechos: animó, avisó, dio gracias y repartió pan.",
     vida: [
-      { titulo: "Nuestras tormentas", pregunta: "¿Qué situaciones difíciles vive un chico de vuestra edad?", ejemplo: "Un examen, una pelea con un amigo, mudarse…" },
-      { titulo: "Alguien fue de bendición para mí", pregunta: "¿Cuándo alguien os ayudó en un mal momento? ¿Qué hizo?", ejemplo: "Me escuchó, me animó, oró conmigo…" }
+      { titulo: "¿En qué situaciones somos una bendición?", pregunta: "Nosotros, como grupo, como familia, como iglesia.", ejemplo: "En el cole, en casa, con un vecino…" },
+      { titulo: "¿En qué momentos soy yo una bendición?", pregunta: "Cada uno habla de sí mismo: «Cuando yo…».", ejemplo: "Cuando escucho, cuando animo, cuando comparto…" }
     ],
     reto: "Esta semana quiero ser de bendición para…"
   }
@@ -71,8 +71,8 @@ window.LIBI_LIBRE = {
   ],
   ensena: "",
   vida: [
-    { titulo: "Esto pasa hoy", pregunta: "¿Dónde veis algo parecido en vuestra vida?", ejemplo: "En el cole, en casa, con los amigos…" },
-    { titulo: "Lo que me dice a mí", pregunta: "¿Qué os llama la atención para vosotros?", ejemplo: "Una idea, una promesa, un aviso…" }
+    { titulo: "¿En qué situaciones pasa esto?", pregunta: "Nosotros, como grupo, como familia, como iglesia.", ejemplo: "En el cole, en casa, con los amigos…" },
+    { titulo: "¿En qué momentos lo vivo yo?", pregunta: "Cada uno habla de sí mismo: «Cuando yo…».", ejemplo: "Cuando yo…" }
   ],
   reto: "Esta semana voy a…"
 };

@@ -97,7 +97,9 @@ button.chip:hover{background:rgba(244,239,227,.16)}
 .eyebrow{overflow-wrap:anywhere}
 .grid2{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(14px,2.4vw,30px);align-items:start}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
-@media (max-width:820px){.grid2,.cols{grid-template-columns:1fr}.steps button span{display:none}.steps button{padding:7px}.brand span{display:none}}
+@media (max-width:820px){.grid2,.cols{grid-template-columns:1fr}.steps button span{display:none}.steps button{padding:4px}.steps{gap:3px}.brand span{display:none}.ic{width:42px;height:42px}}
+.foot .btn{white-space:nowrap}
+@media (max-width:480px){.brand{display:none}.foot{gap:6px}.foot .btn{padding:12px;font-size:15px;gap:6px}.hint{padding:8px 10px}.hint b{font-size:11px;letter-spacing:0}}
 
 /* escenas */
 .scene{border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.2vw,28px);background:rgba(244,239,227,.06)}
@@ -145,6 +147,49 @@ details li b{color:var(--foam)}
 .poster h2{color:#12283A}.poster .eyebrow{color:#9A5B00}
 .poster ul{margin:.2em 0 .8em;padding-left:1.2em}.poster li{font-size:clamp(16px,1.7vw,21px);margin:.25em 0;font-weight:600}
 .poster h3{margin-top:.7em;color:#12283A}
+
+/* respuestas con frases para marcar */
+.ans{background:#F4EFE3;color:#17212F;border-radius:16px;padding:14px 18px;font-weight:700;font-size:clamp(18px,2vw,26px);line-height:1.7;box-shadow:0 8px 18px rgba(0,0,0,.3);margin-bottom:10px}
+.w{cursor:pointer;border-radius:6px;padding:2px 1px}
+.w:hover{background:rgba(255,212,90,.35)}
+.w.pend{background:#17212F;color:#FFD45A}
+.w.hl{background:var(--bolt);box-shadow:0 0 0 2px var(--bolt)}
+.w.sug{border-bottom:3px dotted #B07A00}
+.star{outline:5px solid var(--bolt)}
+/* ayudante */
+.coach{margin-top:16px;border:1px solid rgba(159,211,230,.45);background:rgba(159,211,230,.1);border-radius:18px;padding:12px 16px}
+.coach h4{margin:0 0 4px;font-size:clamp(13px,1.3vw,16px);letter-spacing:.1em;text-transform:uppercase;color:var(--foam);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.coach p,.coach li{font-size:clamp(15px,1.55vw,20px);line-height:1.35;margin:.25em 0}
+.coach ul{margin:.2em 0;padding-left:1.1em}
+.coach .say{font-weight:800}
+.coach button{border:0;border-radius:10px;background:var(--foam);color:#06202B;font-weight:800;padding:4px 12px;margin-left:6px;font-size:.9em}
+.hint{flex:1;min-width:0;max-width:720px;display:flex;align-items:center;gap:10px;border:1px solid rgba(159,211,230,.5);background:rgba(7,13,24,.78);border-radius:16px;padding:8px 16px;min-height:54px;text-align:left}
+.hint b{color:var(--foam);white-space:nowrap;font-size:clamp(13px,1.3vw,16px);letter-spacing:.06em;text-transform:uppercase}
+.hint span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(14px,1.5vw,18px);font-weight:700}
+.hint.late{border-color:var(--no)}.hint.late b{color:var(--no)}
+@media (max-width:820px){.hint span{display:none}.hint{flex:0 1 auto;padding:8px 12px}}
+.lumibar{flex:1;min-width:0;max-width:820px;display:flex;align-items:center;gap:10px}
+.lumibtn{flex:none;width:64px;height:64px;border:0;background:transparent;padding:0;margin:-8px 0}
+.lumi{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,212,90,.55))}
+.lumi .glow{animation:flick 2.4s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes flick{0%,100%{opacity:.85}50%{opacity:1}}
+.lumi .eye{animation:blink 4.6s infinite;transform-origin:50% 54%}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.lumi .mouth{transform-origin:50px 70px}
+.lumi.talk .mouth{animation:yap .28s ease-in-out infinite}
+@keyframes yap{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1.5)}}
+.lumi.talk{animation:bob .5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-2deg)}}
+.bubble{flex:1;min-width:0;position:relative;background:#F4EFE3;color:#17212F;border-radius:16px;padding:9px 14px;font-weight:800;font-size:clamp(14px,1.5vw,19px);line-height:1.2;max-height:58px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tipbtn{flex:none;border:1px solid rgba(159,211,230,.5);background:rgba(7,13,24,.78);color:var(--foam);border-radius:14px;padding:8px 12px;min-height:50px;font-weight:800;font-size:clamp(12px,1.2vw,15px);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.tipbtn.late{border-color:var(--no);color:var(--no)}
+.hello{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.hello .lumi{width:clamp(84px,11vw,130px);height:clamp(84px,11vw,130px);flex:none}
+.hello .bubble{max-height:none;display:block;font-size:clamp(16px,1.8vw,22px);padding:14px 18px}
+@media (max-width:820px){.lumibar .bubble{display:none}.lumibar{flex:0 1 auto;gap:4px}.lumibtn{width:52px;height:52px}}
+.vchips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.vchips button{min-width:48px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(244,239,227,.08);font-weight:800;font-size:18px}
+.vchips button.in{background:var(--foam);color:#06202B}
 #ov{position:fixed;inset:0;background:rgba(3,7,14,.72);display:none;place-items:center;padding:18px;z-index:5}
 #ov.on{display:grid}
 .sel{width:100%;background:rgba(244,239,227,.96);color:#14202E;border:0;border-radius:14px;padding:12px 14px;font-weight:700;font-size:18px;margin:6px 0 12px}
@@ -191,13 +236,12 @@ const BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 /* ---------- qué lección toca ---------- */
 const W=window.SEMANAS||[], F=window.LIBI_FICHAS||[], LIBRE=window.LIBI_LIBRE;
 const P=new URLSearchParams(location.search);
-const pad=n=>String(n).padStart(2,"0"), d=new Date(), hoy=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pad=n=>String(n).padStart(2,"0"), d0=new Date(), hoy=`${d0.getFullYear()}-${pad(d0.getMonth()+1)}-${pad(d0.getDate())}`;
 let fecha=P.get("fecha"), libre=P.has("libre");
 if(!fecha&&!libre){const w=W.find(w=>w.fecha>=hoy);fecha=w?w.fecha:null;if(!w)libre=true;}
 const semana=libre?null:W.find(w=>w.fecha===fecha)||null;
 const ficha=(!libre&&F.find(f=>f.fecha===fecha))||null;
 const L=Object.assign({},LIBRE,ficha||{});
-const conFicha=!!ficha;
 const titulo=semana&&semana.leccion?semana.leccion.titulo:"Laboratorio bíblico";
 const numero=semana&&semana.leccion?semana.leccion.numero:null;
 const juego=semana&&semana.leccion?semana.leccion.juego:null;
@@ -205,13 +249,20 @@ document.body.className=L.tema==="tormenta"?"tormenta":"amanecer";
 if(semana)document.title=`LIBI · ${titulo}`;
 
 /* ---------- estado (solo en este dispositivo) ---------- */
-const KEY="libi-"+(libre?"libre":fecha);
-const S0={step:0,sc:0,pasaje:"",qs:[],pick:null,ans:[],vida:[[],[]],retos:[],rev:{}};
-let S;try{S=Object.assign({},S0,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=Object.assign({},S0);}
+const KEY="libi2-"+(libre?"libre":fecha);
+const S0={step:0,sc:0,pasaje:"",vs:[],vpick:null,vtext:"",qs:[],qpick:null,ans:[],fr:[],fpick:null,vida:[[],[]],retos:[],rev:{},t0:0,ts:0};
+let S;try{S=Object.assign({},S0,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=JSON.parse(JSON.stringify(S0));}
 if(!Array.isArray(S.vida)||S.vida.length<2)S.vida=[[],[]];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const pasaje=()=>L.pasaje||S.pasaje||"";
-let uid=Date.now();
+let uid=Date.now(), pend=null;
+const item=t=>({id:++uid,t});
+const byId=(a,id)=>a.find(x=>x.id===id)||null;
+const verso=()=>byId(S.vs,S.vpick), pregunta=()=>byId(S.qs,S.qpick), frase=()=>byId(S.fr,S.fpick);
+function rango(){const m=/(\d+)\s*[:.,]\s*(\d+)\s*[-–a]+\s*(\d+)/.exec(pasaje());if(!m)return [];const a=+m[2],b=+m[3];if(b<a||b-a>60)return [];return Array.from({length:b-a+1},(_,i)=>a+i);}
+function textoVerso(){const v=verso();if(!v)return "";if(L.clave){const m=/:(\d+)\s*$/.exec(L.clave.ref);if(m&&String(v.t).replace(/\D/g,"")===m[1])return L.clave.texto;}return S.vtext||"";}
+const refEl=()=>{const v=verso();if(!v)return "";return /^\d+$/.test(v.t)?"el versículo "+v.t:v.t;};
+const refVerso=()=>{const v=verso();if(!v)return "";return /^\d+$/.test(v.t)?"versículo "+v.t:v.t;};
 
 /* ---------- sonido ---------- */
 let actx=null,master=null,wind=null,sndOn=true;
@@ -230,13 +281,24 @@ function thunder(){if(!actx||!sndOn)return;const s=actx.createBufferSource();s.b
 function tone(kind){if(!actx||!sndOn)return;const seq={add:[660,880],tick:[520],vote:[440,554],win:[523,659,784,1047],done:[392,523,659,784],end:[880,660]}[kind]||[520];const t=actx.currentTime;
   seq.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.11);g.gain.linearRampToValueAtTime(.16,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.11+.34);o.connect(g);g.connect(master);o.start(t+i*.11);o.stop(t+i*.11+.36);});}
 function paintSnd(){$("#sndBtn").innerHTML=sndOn?SND_ON:SND_OFF;}
-$("#sndBtn").onclick=()=>{sndOn=!sndOn;try{localStorage.setItem("libi-snd",sndOn?"1":"0");}catch(e){}paintSnd();if(sndOn){audio();if(actx&&actx.state==="suspended")actx.resume();}mood();};
+$("#sndBtn").onclick=()=>{sndOn=!sndOn;if(!sndOn&&"speechSynthesis" in window){try{speechSynthesis.cancel();}catch(e){}}try{localStorage.setItem("libi-snd",sndOn?"1":"0");}catch(e){}paintSnd();if(sndOn){audio();if(actx&&actx.state==="suspended")actx.resume();}mood();};
 paintSnd();
 
+/* ---------- Lumi, el farol del laboratorio: habla con la clase ---------- */
+const LUMI='<svg class="lumi" viewBox="0 0 100 110" aria-hidden="true"><path d="M34 22a16 16 0 0 1 32 0" fill="none" stroke="#3B2A18" stroke-width="5" stroke-linecap="round"/><rect x="30" y="20" width="40" height="12" rx="5" fill="#8A5A2B" stroke="#3B2A18" stroke-width="4"/><rect class="glow" x="22" y="30" width="56" height="60" rx="20" fill="#FFD45A" stroke="#3B2A18" stroke-width="4"/><path d="M33 40q-5 16 0 34" fill="none" stroke="#FFF6C9" stroke-width="5" stroke-linecap="round" opacity=".8"/><g class="eye" fill="#2A1B10"><ellipse cx="40" cy="54" rx="5" ry="6.5"/><ellipse cx="60" cy="54" rx="5" ry="6.5"/></g><circle cx="42" cy="51.5" r="1.8" fill="#fff"/><circle cx="62" cy="51.5" r="1.8" fill="#fff"/><ellipse cx="32" cy="65" rx="5" ry="3" fill="#F29A6B" opacity=".7"/><ellipse cx="68" cy="65" rx="5" ry="3" fill="#F29A6B" opacity=".7"/><path class="mouth" d="M41 67q9 9 18 0q-9 5-18 0z" fill="#7A2E1E" stroke="#2A1B10" stroke-width="2.5" stroke-linejoin="round"/><rect x="26" y="88" width="48" height="12" rx="5" fill="#8A5A2B" stroke="#3B2A18" stroke-width="4"/></svg>';
+let voz=null,lastKid="";
+function eligeVoz(){try{const vs=speechSynthesis.getVoices();voz=vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null;}catch(e){}}
+const HABLA="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+if(HABLA){eligeVoz();try{speechSynthesis.onvoiceschanged=eligeVoz;}catch(e){}}
+function gesto(on){document.querySelectorAll(".lumi").forEach(e=>e.classList.toggle("talk",on));if(wind&&actx){if(on)wind.gain.setTargetAtTime(.012,actx.currentTime,.2);else mood();}}
+function di(t){if(!t||!sndOn||!HABLA)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[«»*]/g,"").replace(/…/g,"..."));u.lang=voz?voz.lang:"es-ES";if(voz)u.voice=voz;u.rate=.96;u.pitch=1.25;u.onstart=()=>gesto(true);u.onend=u.onerror=()=>gesto(false);speechSynthesis.speak(u);}catch(e){}}
+const ELOGIO=["¡Buena aportación!","Interesante. Apuntado.","Gracias por compartirlo.","Eso da que pensar.","¡Anotado!"];
+
 /* ---------- decorado: el cielo se despeja al avanzar ---------- */
+const NSTEP=7;
 const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return "#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("");};
 const NIGHT={sky1:"#070C16",sky2:"#152238",sky3:"#26384E",sea1:"#12283A",sea2:"#0A1826"},DAWN={sky1:"#27406B",sky2:"#D9825A",sky3:"#F6D7A0",sea1:"#2B6C8C",sea2:"#174A66"};
-function sky(){const p=Math.max(0,Math.min(1,S.step/6)),r=document.documentElement.style;
+function sky(){const p=Math.max(0,Math.min(1,S.step/NSTEP)),r=document.documentElement.style;
   for(const k in NIGHT)r.setProperty("--"+k,mix(NIGHT[k],DAWN[k],p*p));
   r.setProperty("--sun",String(Math.max(0,(p-.45)/.55)));r.setProperty("--rain",String(Math.max(0,1-p*1.35)));mood();}
 function lightning(){if(L.tema!=="tormenta")return;["#flash","#bolt"].forEach(s=>{const e=$(s);e.classList.remove("go");void e.offsetWidth;e.classList.add("go");});$("#bolt").style.left=(10+Math.random()*60)+"%";thunder();}
@@ -250,17 +312,119 @@ function tmBind(id,secs,label){const b=$("#"+id);if(!b)return;b.onclick=()=>{aud
   tmI=setInterval(()=>{left--;fg.style.strokeDashoffset=113.1*(1-left/secs);sp.textContent=left>0?left+" s":"¡Tiempo!";if(left<=0){tmStop();b.classList.remove("run");tone("end");setTimeout(()=>{if(!tmI&&document.body.contains(sp)){sp.textContent=label;fg.style.strokeDashoffset=0;}},2500);}},1000);};}
 
 /* ---------- utilidades de tablero ---------- */
-function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800);}
-function addBox(id,ph){return `<form class="add" id="${id}" autocomplete="off"><input type="text" maxlength="160" placeholder="${esc(ph)}" aria-label="${esc(ph)}" enterkeyhint="done"><button class="btn main" type="submit">Añadir</button></form>`;}
-function bindAdd(id,fn){const f=$("#"+id);if(!f)return;f.onsubmit=e=>{e.preventDefault();const i=f.querySelector("input"),v=i.value.trim();if(!v)return;audio();fn(v);i.value="";save();tone("add");render(true);const n=$("#"+id+" input");if(n)n.focus();};}
-const item=t=>({id:++uid,t});
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200);}
+function addBox(id,ph){return `<form class="add" id="${id}" autocomplete="off"><input type="text" maxlength="220" placeholder="${esc(ph)}" aria-label="${esc(ph)}" enterkeyhint="done"><button class="btn main" type="submit">Añadir</button></form>`;}
+function bindAdd(id,fn){const f=$("#"+id);if(!f)return;f.onsubmit=e=>{e.preventDefault();const i=f.querySelector("input"),v=i.value.trim();if(!v)return;audio();fn(v);i.value="";save();tone("add");const antes=lastKid;render(true);if(antes===lastKid&&[3,4,6].includes(S.step))di(ELOGIO[Math.floor(Math.random()*ELOGIO.length)]);const n=$("#"+id+" input");if(n)n.focus();};}
+function voteCards(arr,pick,kind,label){return `<div class="board" style="margin-top:12px">${arr.map(q=>`<div class="card ${q.id===pick?"win":""}">${esc(label?label(q):q.t)}<button class="x" data-del="${q.id}" data-k="${kind}" aria-label="Quitar">×</button>
+  <div class="vote"><button data-v="-1" data-k="${kind}" data-id="${q.id}" aria-label="Quitar voto">−</button><b>${q.v||0}</b><button data-v="1" data-k="${kind}" data-id="${q.id}" aria-label="Sumar voto">+</button><button class="pick" data-pick="${q.id}" data-k="${kind}">${q.id===pick?"Elegido":"Elegir"}</button></div></div>`).join("")}</div>`;}
+function topVoted(arr){if(!arr.length)return null;const m=Math.max(...arr.map(q=>q.v||0)),tops=arr.filter(q=>(q.v||0)===m);if(tops.length>1){toast(m?"Hay empate: votad otra vez entre esos o tocad «Elegir»":"Sumad los votos con + o tocad «Elegir»");return null;}return tops[0].id;}
+
+/* ---------- ayudante del moderador: analiza lo escrito, sin enviar nada fuera ---------- */
+const STOP=new Set("a al algo ante asi aun aunque cada como con cual cuando de del desde donde dos el ella ellos en entre era eres es esa ese eso esta estan estar este esto fue ha hace hacer han hay la las le les lo los mas me mi mis mucho muy nada ni no nos nuestra nuestro o otra otro otras otros para pero poco por porque puede pueden puedo que quien se sea ser si sin sobre solo somos son soy su sus tambien te tener tengo ti tiene tienen todo toda todos todas tu tus un una uno unas unos va vez y ya yo podemos podria debemos deberiamos seria habria".split(" "));
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ñ\s]/g," ");
+const cw=t=>norm(t).split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));
+function parecidas(a,b){const A=new Set(cw(a)),B=new Set(cw(b));if(A.size<2||B.size<2)return false;let n=0;A.forEach(w=>{if(B.has(w))n++;});return n/(A.size+B.size-n)>=.5;}
+function pares(arr){for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++)if(parecidas(arr[i].t,arr[j].t))return [arr[i],arr[j]];return null;}
+const abierta=t=>/^\s*¿?\s*(por que|para que|como|que |cual|quien|donde|cuando|de donde)/.test(norm(t).replace(/^\s+/,""));
+function claves(textos,n){const c={};textos.forEach(t=>new Set(cw(t)).forEach(w=>{c[w]=(c[w]||0)+1;}));return Object.keys(c).filter(w=>c[w]>1).sort((a,b)=>c[b]-c[a]).slice(0,n);}
+const BUD=[0,6,2,5,6,3,4,1];
+const coach=()=>"";
+let COACH={say:"",tips:[]};
+function analiza(){
+  const st=S.step,tips=[];let say="";
+  if(st===1){say="«Leemos despacio, un versículo cada uno. Quien no quiera leer, pasa.»";
+    tips.push("Al terminar cada parte, pide que la cuenten sin mirar. Si falta algo, que lo busquen en el texto.");}
+  if(st===2){say="«¿Qué versículo os ha llamado más la atención? Decidme el número y por qué.»";
+    if(!S.vs.length)tips.push("Toca los números que propongan. Con dos o tres propuestas ya se puede votar.");
+    else if(S.vs.length===1&&!S.vpick)tips.push("Solo hay una propuesta. Pide otra antes de votar: «¿Alguien se queda con otro versículo?»");
+    else if(!S.vpick){const tot=S.vs.reduce((n,v)=>n+(v.v||0),0);tips.push(tot?`Van ${tot} votos. Cuando hayan votado todos, toca «Elegir el más votado».`:"Cada uno vota una vez, a mano alzada. Suma los votos con +.");}
+    else {tips.push("Leed el versículo elegido dos veces en voz alta: una vez un chico, otra todos juntos.");if(!textoVerso())tips.push("Si quieres verlo en pantalla, escríbelo en el recuadro.");}}
+  if(st===3){say=`«¿Qué os preguntáis al leer ${refEl()||"este texto"}? Vale cualquier pregunta.»`;
+    const n=S.qs.length,ab=S.qs.filter(q=>abierta(q.t)).length,par=pares(S.qs);
+    if(!n)tips.push("Dales un minuto en silencio para pensar antes de hablar. Usa el cronómetro.");
+    else{ if(n<3)tips.push(`Hay ${n} pregunta${n>1?"s":""}. Intenta llegar a cuatro o cinco antes de votar.`);
+      if(par)tips.push(`Estas dos se parecen: «${esc(par[0].t)}» y «${esc(par[1].t)}».<button data-merge="${par[0].id},${par[1].id}">Juntarlas</button>`);
+      if(n>=2&&ab===0)tips.push("Todas se responden con sí o no. Pide una que empiece por «¿Por qué…?» o «¿Cómo…?»: dan más conversación.");
+      else if(n>=3)tips.push(`${ab} abierta${ab!==1?"s":""} y ${n-ab} de sí o no. Las abiertas suelen dar más para investigar.`);
+      if(n>=3&&!S.qpick)tips.push("Leedlas todas en voz alta y votad la más significativa.");
+      if(S.qpick&&!abierta(pregunta().t))tips.push("La elegida es de sí o no: en el siguiente paso pide siempre «¿por qué?» a cada respuesta.");}}
+  if(st===4){say="«Vamos a intentar responder. No hay respuesta mala, pero decid por qué lo pensáis.»";
+    const A=S.ans.map(a=>a.t),n=A.length;
+    if(!n)tips.push("Escribe las respuestas tal como las dicen, con sus palabras. No las corrijas todavía.");
+    else{const si=A.filter(t=>/^\s*(si\b|claro|podemos|se puede|siempre)/.test(norm(t))).length,no=A.filter(t=>/^\s*(no\b|nunca|radicalmente no|no siempre|a veces no)/.test(norm(t))).length;
+      const sinPq=S.ans.filter(a=>cw(a.t).length<4&&!/porque|por que|ya que|pues/.test(norm(a.t)));
+      const biblia=A.some(t=>/dios|senor|jesus|pablo|biblia|versiculo|texto|angel|promesa|espiritu|oracion|orar|fe\b/.test(norm(t)));
+      if(n<4)tips.push(`Hay ${n} respuesta${n>1?"s":""}. Pregunta a quien aún no ha hablado: «¿Tú qué piensas?»`);
+      if(si&&no)tips.push(`Hay opiniones distintas: ${si} hacia el sí y ${no} hacia el no. Eso es bueno: pide a cada lado su razón.`);
+      else if(n>=4&&!no)tips.push("Todos van en la misma dirección. Prueba: «¿Y alguna vez no ha sido así?»");
+      if(sinPq.length)tips.push(`Respuesta corta sin razón: «${esc(sinPq[0].t)}». Pregunta: «¿Por qué lo dices?»`);
+      if(n>=3&&!biblia)tips.push(`Nadie ha nombrado todavía el texto. Volved a leer ${refEl()||"el versículo"}: «¿Qué dice aquí sobre esto?»`);
+      const k=claves(A,4);if(k.length>=2)tips.push(`Ideas que se repiten: ${k.join(", ")}.`);}}
+  if(st===5){say="«De todo lo que hemos dicho, ¿qué frases son las más importantes?»";
+    if(!S.fr.length)tips.push("Toca la primera y la última palabra de una frase para marcarla. Toca dos veces la misma palabra para marcar solo esa.");
+    const sg=sugeridas();if(sg.length&&S.fr.length<2)tips.push("Subrayadas con puntos: frases donde aparecen las ideas que más se repiten. Son solo una sugerencia.");
+    if(S.fr.length>4)tips.push("Hay muchas frases marcadas. Quedaos con dos o tres antes de elegir una.");
+    if(S.fr.length&&!S.fpick)tips.push("Ahora elegid una: la que resume mejor lo descubierto. Será la base del último paso.");
+    if(S.fpick&&cw(frase().t).length>14)tips.push("La frase elegida es larga. Si podéis, acortadla a lo esencial.");}
+  if(st===6){say=`«Partimos de nuestra frase. Primero hablamos de nosotros como grupo; después, cada uno de sí mismo.»`;
+    const a=S.vida[0].length,b=S.vida[1].length;
+    if(!a)tips.push("Empieza por el primer cuadro. Pide situaciones concretas: lugar y momento.");
+    else if(a<4)tips.push(`Van ${a} en el primer cuadro. Busca variedad: casa, cole, iglesia, amigos, barrio.`);
+    if(a>=3&&!b)tips.push("Pasad al segundo cuadro. Que cada uno empiece por «Cuando yo…».");
+    if(b){const yo=S.vida[1].filter(x=>/\b(yo|me|mi|mis|soy|estoy|ayudo|escucho|comparto|animo|oro)\b|^cuando\s+\w+o\b/.test(norm(x.t))).length;
+      if(yo<b)tips.push("Algunas respuestas del segundo cuadro hablan en general. Pide que las digan en primera persona.");}
+    if(a>=3&&b>=3)tips.push("Ya hay material. Cerrad con un compromiso pequeño para esta semana.");}
+  if(st===7){say="«Leemos nuestro cartel y damos gracias a Dios por lo que hemos descubierto.»";
+    tips.push("Quien dirige resume en una frase lo que enseña el texto: la Biblia tiene la última palabra.");
+    if(L.ensena)tips.push(esc(L.ensena));}
+  COACH={say,tips:tips.slice(0,4),kid:kid()};
+}
+function kid(){
+  const st=S.step,nq=S.qs.length,na=S.ans.length,A=S.ans.map(a=>a.t);
+  if(st===1){const E=L.escenas,i=Math.min(S.sc,E.length-1),e=E[i];
+    if(S.rev["e"+i])return i<E.length-1?"¡Bien contado! Vamos a la siguiente parte.":"Ya conocemos la historia. Ahora viene lo mejor: elegir un versículo.";
+    return (i===0?`¡Hola, investigadores! Soy Lumi, el farol del laboratorio. Abrid la Biblia en ${pasaje()||"el pasaje de hoy"}. `:"")+`Leemos despacio y os fijáis: ${e.mira}`;}
+  if(st===2){if(!S.vs.length)return "¿Qué versículo os ha llamado más la atención? Decidme el número y por qué.";
+    if(!S.vpick)return S.vs.length<2?"Ya tenemos una propuesta. ¿Alguien se queda con otro versículo?":`Tenemos ${S.vs.length} propuestas. Votamos a mano alzada: cada uno, una vez.`;
+    return `Nuestro texto de hoy es ${refEl()}. Lo leemos juntos en voz alta.`;}
+  if(st===3){if(!nq)return "Pensad un minuto en silencio. ¿Qué os preguntáis al leer este texto?";
+    if(S.qpick)return "¡Pregunta elegida! Vamos a intentar responderla entre todos.";
+    if(pares(S.qs))return "Veo dos preguntas que se parecen mucho. ¿Las juntamos?";
+    if(nq>=2&&!S.qs.some(q=>abierta(q.t)))return "¿Alguien tiene una pregunta que empiece por «por qué» o por «cómo»?";
+    if(nq<3)return "¡Buena pregunta! ¿Quién tiene otra?";
+    return "Tenemos varias preguntas. Las leemos en voz alta y votamos la más significativa.";}
+  if(st===4){if(!na)return "¿Quién se anima a responder primero? Aquí no hay respuestas malas.";
+    const last=S.ans[na-1].t,si=A.some(t=>/^\s*(si\b|claro|podemos|se puede|siempre)/.test(norm(t))),no=A.some(t=>/^\s*(no\b|nunca|radicalmente no|no siempre|a veces no)/.test(norm(t)));
+    if(cw(last).length<4&&!/porque|por que|ya que|pues/.test(norm(last)))return "Me interesa esa respuesta. ¿Por qué lo piensas?";
+    if(si&&no&&na<6)return "Tenemos opiniones distintas. ¡Qué bien! Que cada uno explique su razón.";
+    if(na>=3&&!A.some(t=>/dios|senor|jesus|pablo|biblia|versiculo|texto|angel|promesa|espiritu|oracion|orar/.test(norm(t))))return `Volvamos al texto. ¿Qué dice ${refEl()||"el versículo"} sobre esto?`;
+    if(na<4)return "¿Qué piensa alguien que todavía no ha hablado?";
+    return "¡Cuántas ideas! Cuando queráis, marcamos las frases más importantes.";}
+  if(st===5){if(!S.fr.length)return "De todo lo que habéis dicho, ¿qué frase os parece la más importante?";
+    if(!S.fpick)return "Ahora elegimos una sola frase: la que mejor resume lo descubierto.";
+    return `Nuestra frase es: ${frase().t}. ¿La llevamos a nuestra vida?`;}
+  if(st===6){const a=S.vida[0].length,b=S.vida[1].length;
+    if(!a)return `Con nuestra frase en mente: ${L.vida[0].titulo}`;
+    if(a<3&&!b)return "¿Y en qué otro lugar? Pensad en casa, en el cole, con los amigos.";
+    if(!b)return `Ahora cada uno habla de sí mismo. ${L.vida[1].titulo} Empezad con «cuando yo».`;
+    if(b<3)return "Gracias por contarlo. ¿Quién más? Empezad con «cuando yo».";
+    return "¿Qué cosa pequeña haremos esta semana para vivirlo?";}
+  if(st===7)return "¡Buen trabajo, investigadores! Leemos nuestro cartel y damos gracias a Dios por lo que hemos descubierto.";
+  return "";
+}
+function coachHTML(){return `<div class="hello" style="margin-bottom:12px">${LUMI}<div class="bubble">${esc(COACH.kid)}</div></div><aside class="coach" style="margin-top:0"><h4><span>Ayudante del moderador</span><span id="clock"></span></h4><p class="say">${COACH.say}</p>${COACH.tips.length?`<ul>${COACH.tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}</aside><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn main" id="hOk">Entendido</button></div>`;}
+const plano=h=>h.replace(/<button[\s\S]*?<\/button>/g,"").replace(/<[^>]+>/g,"").replace(/&quot;/g,'"').replace(/&amp;/g,"&").replace(/&#39;/g,"'");
+function sugeridas(){const k=claves(S.ans.map(a=>a.t),3);if(k.length<2)return [];return S.ans.filter(a=>{const w=new Set(cw(a.t));return k.filter(x=>w.has(x)).length>=2;}).map(a=>a.id);}
+const mmss=s=>Math.floor(s/60)+":"+pad(Math.floor(s%60));
+setInterval(()=>{const c=$("#clock");if(!c||!S.t0)return;const now=Date.now(),st=(now-(S.ts||now))/1000,tot=(now-S.t0)/1000,b=BUD[S.step]*60;
+  c.textContent=`Este paso ${mmss(st)} de ${BUD[S.step]} min · Total ${Math.round(tot/60)} min`;c.style.color=st>b?"var(--no)":"";},1000);
+setInterval(()=>{const h=$("#hintBtn");if(h&&S.t0&&S.ts)h.classList.toggle("late",(Date.now()-S.ts)/1000>BUD[S.step]*60);},5000);
 
 /* ---------- pasos ---------- */
-const STEPS=["Leemos","Preguntamos","Elegimos","Investigamos","Vivimos","Cierre"];
-const chosen=()=>S.qs.find(q=>q.id===S.pick)||null;
-
+const STEPS=["Leemos","Texto","Preguntas","Respuestas","Frases","Vida","Cierre"];
 function vPortada(){
   const otros=W.filter(w=>w.leccion).map(w=>`<option value="${w.fecha}" ${w.fecha===fecha?"selected":""}>${w.fecha.slice(8)}/${w.fecha.slice(5,7)} · L${w.leccion.numero} ${esc(w.leccion.titulo)}</option>`).join("");
+  const hay=S.vs.length||S.qs.length||S.ans.length;
   return `<div class="grid2">
    <div>
     <div class="eyebrow">Laboratorio de Investigación Bíblica Infantil${numero?` · Lección ${numero}`:""}</div>
@@ -268,19 +432,18 @@ function vPortada(){
     ${pasaje()?`<div class="ref">${BOOK} ${esc(pasaje())}</div>`:""}
     <p class="lead" style="margin-top:.7em">${esc(L.lema)}</p>
     ${!L.pasaje?`<form class="add" id="fPas" autocomplete="off"><input type="text" maxlength="60" value="${esc(S.pasaje)}" placeholder="Pasaje de hoy (ej.: Lucas 15:11-24)" aria-label="Pasaje de hoy"><button class="btn" type="submit">Guardar</button></form>`:""}
-    <div class="row" style="margin-top:18px"><button class="btn main big" id="go">Empezar ${ARROW}</button>${S.qs.length||S.ans.length?`<button class="btn ghost" id="wipe">Empezar de cero</button>`:""}</div>
+    <div class="row" style="margin-top:18px"><button class="btn main big" id="go">${hay?"Continuar":"Empezar"} ${ARROW}</button>${hay?`<button class="btn ghost" id="wipe">Empezar de cero</button>`:""}</div>
    </div>
    <div>
-    <h3>Hoy las preguntas las hacéis vosotros</h3>
+    <div class="hello">${LUMI}<div class="bubble">¡Hola! Soy Lumi, el farol del laboratorio. Hoy las preguntas las hacéis vosotros, y yo os acompaño.</div></div>
     <div class="chips" style="margin-bottom:14px"><span class="chip">Levanto la mano</span><span class="chip">Escucho sin interrumpir</span><span class="chip">Respeto a quien piensa distinto</span><span class="chip">Volvemos siempre al texto</span></div>
-    <p style="color:var(--dim);font-size:clamp(15px,1.5vw,19px)">Leer despacio → preguntar → elegir una pregunta → investigarla juntos → llevarlo a la semana. Unos 25 minutos.</p>
+    <p style="color:var(--dim);font-size:clamp(15px,1.5vw,19px)">Leemos → votamos un versículo → preguntamos y votamos una pregunta → respondemos → marcamos las frases importantes → lo llevamos a nuestra vida. Unos 25 minutos.</p>
     <label class="noprint" style="display:block;margin-top:14px;color:var(--dim);font-weight:700;font-size:15px">Otra lección
      <select class="sel" id="otra"><option value="">Sábado que toca</option>${otros}<option value="libre" ${libre?"selected":""}>Modo libre: cualquier pasaje</option></select></label>
    </div></div>`;
 }
 function vLeer(){
   const E=L.escenas,i=Math.min(S.sc,E.length-1),e=E[i],ref=e.ref||pasaje()||"El pasaje de hoy",open=S.rev["e"+i];
-  const clave=L.clave&&i===E.length-1;
   return `<div class="eyebrow">Paso 1 · Leemos despacio${E.length>1?` · Parte ${i+1} de ${E.length}`:""}</div>
    <div class="scene" style="margin-top:10px">
     <div class="row"><span class="ref">${BOOK} ${esc(ref)}</span><span class="chip">Cada uno en su Biblia, un versículo por turno</span></div>
@@ -288,135 +451,158 @@ function vLeer(){
     <div class="mira">Mientras leemos, fijaos: ${esc(e.mira)}</div>
     ${open?`<div class="recap"><p>${esc(e.resumen)}</p></div>`:`<button class="btn" id="rev">Ya lo hemos leído: lo contamos</button>`}
    </div>
-   ${clave&&open?`<div class="scene" style="margin-top:12px"><div class="eyebrow">Versículo clave</div><div class="verse">«${esc(L.clave.texto)}»<small>${esc(L.clave.ref)} · ${esc(L.clave.version)}</small></div></div>`:""}
-   ${E.length>1?`<div class="dots">${E.map((_,k)=>`<span class="${k===i?"on":""}"></span>`).join("")}</div>`:""}`;
+   ${E.length>1?`<div class="dots">${E.map((_,k)=>`<span class="${k===i?"on":""}"></span>`).join("")}</div>`:""}`+coach();
 }
-function vPreguntar(){
-  return `<div class="eyebrow">Paso 2 · Preguntamos</div>
-   <h2>¿Qué os preguntáis de esta historia?</h2>
-   <p class="lead">No hay preguntas tontas. Vale todo lo que os haga pensar.</p>
+function vTexto(){
+  const R=rango(),v=verso(),tx=textoVerso();
+  return `<div class="eyebrow">Paso 2 · Elegimos un versículo${pasaje()?` · ${esc(pasaje())}`:""}</div>
+   <h2>¿Qué versículo os ha llamado más la atención?</h2>
+   ${R.length?`<div class="vchips">${R.map(n=>`<button type="button" data-vn="${n}" class="${S.vs.some(x=>x.t===String(n))?"in":""}" aria-label="Versículo ${n}">${n}</button>`).join("")}</div>`:addBox("fVs","Escribe el versículo propuesto (ej.: 24)")}
+   ${S.vs.length?voteCards(S.vs,S.vpick,"vs",q=>/^\d+$/.test(q.t)?"Versículo "+q.t:q.t)+`<div class="row" style="margin-top:14px"><button class="btn main" id="topV">Elegir el más votado</button></div>`:`<div class="empty">Tocad los números que propongáis. Después votamos.</div>`}
+   ${v?`<div class="scene" style="margin-top:14px"><div class="eyebrow">Nuestro texto de hoy · ${esc(refVerso())}</div>${tx?`<div class="verse">«${esc(tx)}»${L.clave&&tx===L.clave.texto?`<small>${esc(L.clave.ref)} · ${esc(L.clave.version)}</small>`:""}</div>`:`<p>Leedlo en voz alta en vuestra Biblia.</p>`}
+     ${!(L.clave&&tx===L.clave.texto)?`<form class="add" id="fVt" autocomplete="off"><input type="text" maxlength="400" value="${esc(S.vtext)}" placeholder="Opcional: escribe aquí el versículo para verlo en pantalla"><button class="btn" type="submit">Guardar</button></form>`:""}</div>`:""}`+coach();
+}
+function vPreguntas(){
+  const v=verso(),tx=textoVerso();
+  return `<div class="eyebrow">Paso 3 · Preguntamos y votamos</div>
+   ${v?`<p class="verse" style="font-size:clamp(17px,1.9vw,24px);color:var(--foam)">${tx?`«${esc(tx)}» · `:""}${esc(refVerso())}</p>`:""}
+   <h2>¿Qué os preguntáis al leer este texto?</h2>
    <div class="row" style="margin:10px 0">${tmHTML("t1","Pienso solo · 1 min")}${tmHTML("t2","En pareja · 2 min")}</div>
    ${addBox("fQ","Escribe la pregunta de un chico o de una pareja")}
-   <div class="chips noprint">${["¿Por qué…","¿Cómo se sintió…","¿Qué habría pasado si…","¿Qué significa…","¿Por qué Dios…"].map(s=>`<button class="chip seed" type="button">${s}</button>`).join("")}${L.reserva&&!S.qs.some(q=>q.t===L.reserva)?`<button class="chip" type="button" id="resv" style="border-style:dashed">Pregunta de reserva</button>`:""}</div>
-   <div class="board" style="margin-top:14px">${S.qs.length?S.qs.map(q=>`<div class="card">${esc(q.t)}<button class="x" data-del="${q.id}" aria-label="Quitar">×</button></div>`).join(""):`<div class="empty">Aquí irán apareciendo vuestras preguntas. Con tres o cuatro ya se puede elegir.</div>`}</div>`;
+   <div class="chips noprint">${["¿Por qué…","¿Cómo…","¿Qué habría pasado si…","¿Qué significa…","¿Para qué…"].map(s=>`<button class="chip seed" type="button">${s}</button>`).join("")}${L.reserva&&!S.qs.some(q=>q.t===L.reserva)?`<button class="chip" type="button" id="resv" style="border-style:dashed">Pregunta de reserva</button>`:""}</div>
+   ${S.qs.length?voteCards(S.qs,S.qpick,"qs")+`<div class="row" style="margin-top:14px"><button class="btn main" id="topQ">Elegir la más votada</button><span style="color:var(--dim);font-weight:700">Las demás se guardan para otro día.</span></div>`:`<div class="empty" style="margin-top:14px">Aquí irán apareciendo vuestras preguntas.</div>`}`+coach();
 }
-function vElegir(){
-  if(!S.qs.length)return `<div class="eyebrow">Paso 3 · Elegimos</div><h2>Todavía no hay preguntas</h2><p class="lead">Volved al paso anterior y escribid al menos una.</p>`;
-  return `<div class="eyebrow">Paso 3 · Elegimos</div>
-   <h2>¿Cuál investigamos hoy?</h2>
-   <p class="lead">Leedlas en voz alta. Cada uno vota una sola vez, a mano alzada. Si dos se parecen, juntadlas.</p>
-   <div class="board" style="margin-top:12px">${S.qs.map(q=>`<div class="card ${q.id===S.pick?"win":""}">${esc(q.t)}
-     <div class="vote"><button data-v="-1" data-id="${q.id}" aria-label="Quitar voto">−</button><b>${q.v||0}</b><button data-v="1" data-id="${q.id}" aria-label="Sumar voto">+</button><button class="pick" data-pick="${q.id}">${q.id===S.pick?"Elegida":"Elegir"}</button></div></div>`).join("")}</div>
-   <div class="row" style="margin-top:16px"><button class="btn main" id="top">Elegir la más votada</button><span style="color:var(--dim);font-weight:700">Las demás no se pierden: quedan para otro sábado o para casa.</span></div>`;
+function vRespuestas(){
+  const q=pregunta();
+  return `<div class="eyebrow">Paso 4 · Intentamos responder</div>
+   <div class="q">${esc(q?q.t:"")}</div>
+   ${addBox("fA","Escribe la respuesta tal como la dicen")}
+   <div class="board" style="margin-top:8px">${S.ans.length?S.ans.map(a=>`<div class="card">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="ans" aria-label="Quitar">×</button></div>`).join(""):`<div class="empty">Quien dirige no da su opinión todavía: pregunta, escucha y apunta.</div>`}</div>
+   <details><summary>Pistas para volver al texto</summary><ul>${L.pistas.map(p=>`<li><b>${esc(p.ref)}</b> · ${esc(p.texto)}</li>`).join("")}</ul></details>`+coach();
 }
-function vInvestigar(){
-  const q=chosen();
-  if(!q)return `<div class="eyebrow">Paso 4 · Investigamos</div><h2>Falta elegir la pregunta</h2><p class="lead">Volved al paso 3 y elegid una.</p>`;
-  return `<div class="eyebrow">Paso 4 · Investigamos${pasaje()?` · ${esc(pasaje())}`:""}</div>
-   <div class="q">${esc(q.t)}</div>
-   <p class="lead">Cada respuesta, con su porqué. Y si podéis, con su versículo.</p>
-   ${addBox("fA","Escribe lo que responde el grupo")}
-   <div class="legend"><span>Tocad una respuesta para marcarla:</span><span><i style="background:var(--ok)"></i>Seguros</span><span><i style="background:var(--mid)"></i>A medias</span><span><i style="background:var(--no)"></i>Con dudas: a investigar en casa</span></div>
-   <div class="board" style="margin-top:12px">${S.ans.length?S.ans.map(a=>`<button type="button" class="card s${a.s||0}" data-sem="${a.id}">${esc(a.t)}<span class="x" data-del="${a.id}" role="button" aria-label="Quitar">×</span></button>`).join(""):`<div class="empty">Quien dirige no da su opinión todavía: pregunta, escucha y apunta.</div>`}</div>
-   <details><summary>Pistas para volver al texto</summary><ul>${L.pistas.map(p=>`<li><b>${esc(p.ref)}</b> · ${esc(p.texto)}</li>`).join("")}</ul></details>
-   ${L.ensena?`<details><summary>Para cerrar: lo que enseña el texto</summary><p>${esc(L.ensena)}</p>${L.clave?`<p class="verse" style="font-size:clamp(18px,2vw,26px)">«${esc(L.clave.texto)}»<small>${esc(L.clave.ref)} · ${esc(L.clave.version)}</small></p>`:""}</details>`:`<details><summary>Para cerrar</summary><p>Volved al pasaje y resumid entre todos, en una frase, qué enseña. La Biblia tiene la última palabra.</p></details>`}`;
+function vFrases(){
+  const sg=new Set(sugeridas());
+  const ans=S.ans.map(a=>{const ws=a.t.split(/\s+/);return `<div class="ans">${ws.map((w,i)=>{const f=S.fr.find(x=>x.a===a.id&&i>=x.from&&i<=x.to);const pd=pend&&pend.a===a.id&&pend.i===i;
+    return `<span class="w ${f?"hl":""} ${pd?"pend":""} ${!f&&sg.has(a.id)?"sug":""}" data-a="${a.id}" data-i="${i}">${esc(w)}</span>`;}).join(" ")}</div>`;}).join("");
+  return `<div class="eyebrow">Paso 5 · Marcamos las frases importantes</div>
+   <div class="q" style="font-size:clamp(20px,2.6vw,34px)">${esc(pregunta()?pregunta().t:"")}</div>
+   <p class="lead">Quien modera toca la primera y la última palabra de cada frase que el grupo considere importante.</p>
+   ${ans||`<div class="empty">No hay respuestas todavía. Volved al paso 4.</div>`}
+   ${S.fr.length?`<h3 style="margin-top:16px">Frases marcadas: elegid una</h3><div class="board">${S.fr.map(f=>`<div class="card ${f.id===S.fpick?"win":""}">«${esc(f.t)}»<button class="x" data-del="${f.id}" data-k="fr" aria-label="Quitar">×</button><div class="vote"><button class="pick" data-pick="${f.id}" data-k="fr" style="margin-left:0">${f.id===S.fpick?"Elegida":"Elegir esta"}</button></div></div>`).join("")}</div>`:""}`+coach();
 }
-function vVivir(){
-  return `<div class="eyebrow">Paso 5 · Lo llevamos a la vida</div>
-   <h2>¿Y esto qué tiene que ver conmigo?</h2>
-   <div class="cols">${L.vida.map((b,k)=>`<div><h3>${esc(b.titulo)}</h3><p style="font-size:clamp(16px,1.7vw,21px);color:var(--dim)">${esc(b.pregunta)}</p>${addBox("fV"+k,b.ejemplo)}
-     <div class="board" style="grid-template-columns:1fr">${S.vida[k].map(a=>`<div class="card">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="${k}" aria-label="Quitar">×</button></div>`).join("")}</div></div>`).join("")}</div>
-   <div class="scene" style="margin-top:16px"><h3>${esc(L.reto)}</h3><p style="font-size:clamp(15px,1.5vw,19px);color:var(--dim)">Algo pequeño y concreto. Sin nombres: «un compañero», «mi hermana», «un vecino».</p>${addBox("fR","…y lo haré así")}
-     <div class="board">${S.retos.map(a=>`<div class="card s1">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="r" aria-label="Quitar">×</button></div>`).join("")}</div></div>`;
+function tituloVida(k){const b=L.vida[k];return b.titulo;}
+function vVida(){
+  const f=frase();
+  return `<div class="eyebrow">Paso 6 · Lo llevamos a nuestra vida</div>
+   ${f?`<div class="q">«${esc(f.t)}»</div>`:""}
+   <div class="cols">${L.vida.map((b,k)=>`<div><h3>${esc(tituloVida(k))}</h3>${b.pregunta?`<p style="font-size:clamp(15px,1.5vw,19px);color:var(--dim)">${esc(b.pregunta)}</p>`:""}${addBox("fV"+k,b.ejemplo)}
+     <div class="board" style="grid-template-columns:1fr">${S.vida[k].map(a=>`<div class="card">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="v${k}" aria-label="Quitar">×</button></div>`).join("")}</div></div>`).join("")}</div>
+   <details ${S.retos.length?"open":""}><summary>${esc(L.reto)} (compromiso de la semana)</summary><p style="font-size:clamp(15px,1.5vw,19px);color:var(--dim)">Algo pequeño y concreto. Sin nombres: «un compañero», «mi hermana», «un vecino».</p>${addBox("fR","…y lo haré así")}
+     <div class="board">${S.retos.map(a=>`<div class="card s1">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="retos" aria-label="Quitar">×</button></div>`).join("")}</div></details>`+coach();
 }
 function resumen(){
-  const q=chosen(),by=s=>S.ans.filter(a=>(a.s||0)===s).map(a=>a.t),ok=by(1).concat(by(0)),mid=by(2),no=by(3);
-  return {q:q?q.t:"",ok,mid,no,otras:S.qs.filter(x=>x.id!==S.pick).map(x=>x.t),vida:S.vida.map(v=>v.map(a=>a.t)),retos:S.retos.map(a=>a.t)};
+  return {v:refVerso(),vt:textoVerso(),q:pregunta()?pregunta().t:"",f:frase()?frase().t:"",fr:S.fr.filter(x=>x.id!==S.fpick).map(x=>x.t),ans:S.ans.map(a=>a.t),
+    otras:S.qs.filter(x=>x.id!==S.qpick).map(x=>x.t),vida:S.vida.map(v=>v.map(a=>a.t)),retos:S.retos.map(a=>a.t)};
 }
 function vCierre(){
   const R=resumen(),ul=a=>a.length?`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"";
   return `<div class="poster">
     <div class="eyebrow">Nuestro LIBI${numero?` · Lección ${numero}`:""}${pasaje()?` · ${esc(pasaje())}`:""}</div>
+    ${R.v?`<p style="font-weight:800;color:#12283A;margin:.3em 0 0">Nuestro texto: ${esc(R.v)}${R.vt?` · «${esc(R.vt)}»`:""}</p>`:""}
     <h2>${esc(R.q||titulo)}</h2>
-    ${R.ok.length?`<h3>Lo que hemos descubierto</h3>${ul(R.ok)}`:""}
-    ${R.mid.length?`<h3>A medias</h3>${ul(R.mid)}`:""}
-    ${R.no.length?`<h3>Para investigar en casa</h3>${ul(R.no)}`:""}
-    ${R.otras.length?`<h3>Preguntas que guardamos</h3>${ul(R.otras)}`:""}
-    ${L.vida.map((b,k)=>R.vida[k].length?`<h3>${esc(b.titulo)}</h3>${ul(R.vida[k])}`:"").join("")}
+    ${R.f?`<p class="verse" style="color:#9A5B00">«${esc(R.f)}»</p>`:""}
+    ${R.fr.length?`<h3>Otras frases importantes</h3>${ul(R.fr)}`:""}
+    ${L.vida.map((b,k)=>R.vida[k].length?`<h3>${esc(tituloVida(k))}</h3>${ul(R.vida[k])}`:"").join("")}
     ${R.retos.length?`<h3>${esc(L.reto)}</h3>${ul(R.retos)}`:""}
-    ${L.clave?`<p class="verse" style="font-size:clamp(19px,2.2vw,28px);margin-top:.8em">«${esc(L.clave.texto)}»<small style="color:#5C6779">${esc(L.clave.ref)} · ${esc(L.clave.version)}</small></p>`:""}
+    ${R.otras.length?`<h3>Preguntas que guardamos</h3>${ul(R.otras)}`:""}
    </div>
-   <p class="lead noprint" style="margin-top:14px">Terminamos orando: damos gracias por lo descubierto y pedimos ayuda para cumplir lo que nos hemos propuesto.</p>
-   <div class="row noprint" style="margin-top:10px"><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}</div>`;
+   <div class="row noprint" style="margin-top:14px"><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}</div>`+coach();
 }
 function textoResumen(){
   const R=resumen(),sec=(t,a)=>a.length?`\n*${t}*\n${a.map(x=>"• "+x).join("\n")}\n`:"";
-  return `*LIBI${numero?` · Lección ${numero}`:""} · ${titulo}*${pasaje()?`\n${pasaje()}`:""}\n${R.q?`\nPregunta que investigamos: ${R.q}\n`:""}`+sec("Lo que hemos descubierto",R.ok)+sec("A medias",R.mid)+sec("Para investigar en casa",R.no)+sec("Preguntas que guardamos",R.otras)+L.vida.map((b,k)=>sec(b.titulo,R.vida[k])).join("")+sec(L.reto,R.retos);
+  return `*LIBI${numero?` · Lección ${numero}`:""} · ${titulo}*${pasaje()?`\n${pasaje()}`:""}\n${R.v?`\nNuestro texto: ${R.v}\n`:""}${R.q?`Pregunta: ${R.q}\n`:""}${R.f?`Nuestra frase: «${R.f}»\n`:""}`+sec("Otras frases importantes",R.fr)+L.vida.map((b,k)=>sec(tituloVida(k),R.vida[k])).join("")+sec(L.reto,R.retos)+sec("Todas las respuestas",R.ans)+sec("Preguntas que guardamos",R.otras);
 }
 
 /* ---------- pintar ---------- */
-const VIEWS=[vPortada,vLeer,vPreguntar,vElegir,vInvestigar,vVivir,vCierre];
+const VIEWS=[vPortada,vLeer,vTexto,vPreguntas,vRespuestas,vFrases,vVida,vCierre];
+const falta=n=>n>2&&!verso()?2:n>3&&!pregunta()?3:n>4&&!S.ans.length?4:n>5&&!frase()?5:0;
 function render(keep){
   const p=$("#panel"),top=p.scrollTop;tmStop();
   p.innerHTML=VIEWS[S.step]();if(!keep){p.style.animation="none";void p.offsetWidth;p.style.animation="";p.scrollTop=0;}else p.scrollTop=top;
   $("#steps").innerHTML=STEPS.map((n,i)=>`<button type="button" data-step="${i+1}" class="${S.step===i+1?"on":S.step>i+1?"done":""}" ${S.step===i+1?'aria-current="step"':""}><i>${i+1}</i><span>${n}</span></button>`).join("");
   $("#steps").style.visibility=S.step?"visible":"hidden";
-  const E=L.escenas,lastSc=S.sc>=E.length-1;
-  const nextLabel=S.step===1&&!lastSc?"Siguiente parte":S.step===1?"A preguntar":S.step===2?"A elegir":S.step===3?"A investigar":S.step===4?"A la vida":S.step===5?"Cerrar":"";
-  const block=(S.step===2&&!S.qs.length)||(S.step===3&&!chosen());
+  if(S.step)analiza();
+  const lastSc=S.sc>=L.escenas.length-1;
+  const nl=["","A elegir versículo","A preguntar","A responder","A marcar frases","A la vida","Cerrar",""][S.step];
+  const nextLabel=S.step===1&&!lastSc?"Siguiente parte":nl;
+  const block=S.step>=2&&S.step<=5&&falta(S.step+1)===S.step;
   $("#foot").innerHTML=S.step===0?`<a class="btn ghost" href="../">${BACK} Escuela Sabática</a><span></span>`:
-    `<button class="btn" id="prev">${BACK} Atrás</button>${S.step<6?`<button class="btn main" id="next" ${block?"disabled":""}>${nextLabel} ${ARROW}</button>`:`<a class="btn ghost" href="../">Escuela Sabática</a>`}`;
+    `<button class="btn" id="prev">${BACK} Atrás</button><div class="lumibar noprint"><button class="lumibtn" id="lumiBtn" type="button" aria-label="Lumi repite lo que ha dicho" title="Tócame y lo repito">${LUMI}</button><div class="bubble" id="bubble">${esc(COACH.kid)}</div><button class="tipbtn" id="hintBtn" type="button">Consejos${COACH.tips.length?` · ${COACH.tips.length}`:""}</button></div>${S.step<NSTEP?`<button class="btn main" id="next" ${block?"disabled":""}>${nextLabel} ${ARROW}</button>`:`<a class="btn ghost" href="../">Escuela Sabática</a>`}`;
   sky();bind();save();
+  if(S.step&&COACH.kid!==lastKid){lastKid=COACH.kid;di(lastKid);}
 }
-function go(n){const from=S.step;S.step=Math.max(0,Math.min(6,n));if(S.step!==from){if(S.step>from&&S.step<4)lightning();else if(S.step===6)tone("done");else tone("tick");}render();}
+function go(n){const from=S.step;n=Math.max(0,Math.min(NSTEP,n));const f=falta(n);if(f){n=f;toast(["","","Primero elegid un versículo","Primero elegid una pregunta","Primero escribid alguna respuesta","Primero elegid una frase"][f]);}
+  S.step=n;pend=null;if(S.step!==from){S.ts=Date.now();if(S.step>from&&S.step<5)lightning();else if(S.step===NSTEP)tone("done");else tone("tick");}render();}
 function bind(){
   const on=(id,fn)=>{const e=$("#"+id);if(e)e.onclick=fn;};
-  on("go",()=>{audio();S.sc=0;go(1);});
-  on("wipe",()=>{if(confirmar())return;});
+  on("go",()=>{audio();lastKid="";if(!S.t0)S.t0=Date.now();if(!(S.vs.length||S.qs.length))S.sc=0;go(1);});
+  on("wipe",confirmar);
   on("prev",()=>{if(S.step===1&&S.sc>0){S.sc--;render();}else go(S.step-1);});
   on("next",()=>{audio();if(S.step===1&&S.sc<L.escenas.length-1){S.sc++;tone("tick");render();}else go(S.step+1);});
   on("rev",()=>{audio();S.rev["e"+Math.min(S.sc,L.escenas.length-1)]=1;tone("add");render(true);});
   on("resv",()=>{audio();S.qs.push(Object.assign(item(L.reserva),{v:0}));tone("add");render(true);});
-  on("top",()=>{audio();const m=Math.max(...S.qs.map(q=>q.v||0)),tops=S.qs.filter(q=>(q.v||0)===m);if(tops.length>1){toast(m?"Hay empate: votad otra vez entre esas o tocad «Elegir»":"Sumad los votos con + o tocad «Elegir»");return;}S.pick=tops[0].id;lightning();tone("win");render(true);});
+  on("topV",()=>{audio();const id=topVoted(S.vs);if(id){S.vpick=id;lightning();tone("win");render(true);}});
+  on("topQ",()=>{audio();const id=topVoted(S.qs);if(id){S.qpick=id;lightning();tone("win");render(true);}});
   on("copy",()=>{const t=textoResumen();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Resumen copiado")).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Resumen copiado");}catch(e){}a.remove();});});
   on("print",()=>window.print());
+  on("lumiBtn",()=>{audio();di(COACH.kid);if(innerWidth<=820)toast(COACH.kid);});
+  on("hintBtn",()=>{ov(coachHTML());$("#ov .panel").style.width="min(760px,100%)";$("#hOk").onclick=cov;});
   const fp=$("#fPas");if(fp)fp.onsubmit=e=>{e.preventDefault();S.pasaje=fp.querySelector("input").value.trim();render(true);toast("Pasaje guardado");};
+  const fv=$("#fVt");if(fv)fv.onsubmit=e=>{e.preventDefault();S.vtext=fv.querySelector("input").value.trim();render(true);};
   const o=$("#otra");if(o)o.onchange=()=>{location.search=o.value==="libre"?"?libre":o.value?"?fecha="+o.value:"";};
+  bindAdd("fVs",v=>{if(!S.vs.some(x=>x.t===v))S.vs.push(Object.assign(item(v),{v:0}));});
   bindAdd("fQ",v=>S.qs.push(Object.assign(item(v),{v:0})));
-  bindAdd("fA",v=>S.ans.push(Object.assign(item(v),{s:0})));
+  bindAdd("fA",v=>S.ans.push(item(v)));
   bindAdd("fV0",v=>S.vida[0].push(item(v)));bindAdd("fV1",v=>S.vida[1].push(item(v)));
   bindAdd("fR",v=>S.retos.push(item(v)));
   tmBind("t1",60,"Pienso solo · 1 min");tmBind("t2",120,"En pareja · 2 min");
   document.querySelectorAll(".seed").forEach(b=>b.onclick=()=>{const i=$("#fQ input");i.value=b.textContent.replace("…","")+" ";i.focus();});
 }
 function confirmar(){
-  ov(`<h2>¿Empezar de cero?</h2><p>Se borran las preguntas y respuestas guardadas de esta lección en este dispositivo.</p><div class="row" style="margin-top:14px"><button class="btn main" id="oNo">No, seguir</button><button class="btn" id="oYes">Sí, borrar</button></div>`);
+  ov(`<h2>¿Empezar de cero?</h2><p>Se borra lo escrito de esta lección en este dispositivo.</p><div class="row" style="margin-top:14px"><button class="btn main" id="oNo">No, seguir</button><button class="btn" id="oYes">Sí, borrar</button></div>`);
   $("#oNo").onclick=cov;$("#oYes").onclick=()=>{S=JSON.parse(JSON.stringify(S0));cov();render();};
 }
 function ov(html){$("#ov").innerHTML=`<div class="panel" style="width:min(560px,100%)">${html}</div>`;$("#ov").classList.add("on");}
 function cov(){$("#ov").classList.remove("on");}
 $("#ov").onclick=e=>{if(e.target.id==="ov")cov();};
 $("#menuBtn").onclick=()=>{ov(`<h2>¿A dónde vamos?</h2><div style="display:flex;flex-direction:column;gap:10px"><button class="btn main" id="mSeg" style="justify-content:center">Seguir aquí</button><button class="btn" id="mIni" style="justify-content:center">Portada del laboratorio</button>${juego?`<a class="btn" style="justify-content:center" href="../juegos/${esc(juego)}/">Juego de la lección</a>`:""}<a class="btn" style="justify-content:center" href="../">Escuela Sabática · Recursos Adventistas</a><button class="btn ghost" id="mFs" style="justify-content:center">Pantalla completa</button><button class="btn ghost" id="mDel" style="justify-content:center">Empezar de cero</button></div>`);
-  $("#mSeg").onclick=cov;$("#mIni").onclick=()=>{cov();go(0);};$("#mDel").onclick=confirmar;
+  $("#mSeg").onclick=cov;$("#mIni").onclick=()=>{cov();S.step=0;render();};$("#mDel").onclick=confirmar;
   $("#mFs").onclick=()=>{cov();const el=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);}catch(e){}};};
 
-/* clics delegados: pasos, votos, semáforo y borrar */
+/* clics delegados */
+const LISTA=k=>k==="vs"?S.vs:k==="qs"?S.qs:k==="ans"?S.ans:k==="fr"?S.fr:k==="retos"?S.retos:k==="v0"?S.vida[0]:k==="v1"?S.vida[1]:null;
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-step],[data-del],[data-v],[data-pick],[data-sem]");if(!t)return;
+  const t=e.target.closest("[data-step],[data-del],[data-v],[data-pick],[data-vn],[data-merge],.w");if(!t)return;
   if(t.dataset.step){go(+t.dataset.step);return;}
   audio();
-  if(t.dataset.del){const id=+t.dataset.del,k=t.dataset.k,rm=a=>{const i=a.findIndex(x=>x.id===id);if(i>=0)a.splice(i,1);};
-    if(k==="r")rm(S.retos);else if(k!=null)rm(S.vida[+k]);else if(S.step===2){rm(S.qs);if(S.pick===id)S.pick=null;}else rm(S.ans);e.stopPropagation();render(true);return;}
-  if(t.dataset.v){const q=S.qs.find(x=>x.id===+t.dataset.id);q.v=Math.max(0,(q.v||0)+(+t.dataset.v));tone("vote");render(true);return;}
-  if(t.dataset.pick){S.pick=+t.dataset.pick;lightning();tone("win");render(true);return;}
-  if(t.dataset.sem){const a=S.ans.find(x=>x.id===+t.dataset.sem);a.s=((a.s||0)+1)%4;tone("tick");render(true);}
+  if(t.dataset.del){const id=+t.dataset.del,k=t.dataset.k,a=LISTA(k),i=a.findIndex(x=>x.id===id);if(i>=0)a.splice(i,1);
+    if(k==="vs"&&S.vpick===id)S.vpick=null;if(k==="qs"&&S.qpick===id)S.qpick=null;if(k==="fr"&&S.fpick===id)S.fpick=null;
+    if(k==="ans"){S.fr=S.fr.filter(f=>f.a!==id);if(!frase())S.fpick=null;}render(true);return;}
+  if(t.dataset.v){const q=byId(LISTA(t.dataset.k),+t.dataset.id);q.v=Math.max(0,(q.v||0)+(+t.dataset.v));tone("vote");render(true);return;}
+  if(t.dataset.pick){const k=t.dataset.k,id=+t.dataset.pick;if(k==="vs")S.vpick=id;else if(k==="qs")S.qpick=id;else S.fpick=id;lightning();tone("win");render(true);return;}
+  if(t.dataset.vn){const n=t.dataset.vn,i=S.vs.findIndex(x=>x.t===n);if(i>=0){if(S.vpick===S.vs[i].id)S.vpick=null;S.vs.splice(i,1);}else S.vs.push(Object.assign(item(n),{v:0}));tone("add");render(true);return;}
+  if(t.dataset.merge){const [a,b]=t.dataset.merge.split(",").map(Number),A=byId(S.qs,a),B=byId(S.qs,b);if(A&&B){A.v=(A.v||0)+(B.v||0);S.qs=S.qs.filter(x=>x.id!==b);if(S.qpick===b)S.qpick=a;toast("Preguntas juntadas");}cov();render(true);return;}
+  if(t.classList.contains("w")){const a=+t.dataset.a,i=+t.dataset.i,ex=S.fr.find(x=>x.a===a&&i>=x.from&&i<=x.to);
+    if(ex){S.fr=S.fr.filter(x=>x!==ex);if(S.fpick===ex.id)S.fpick=null;pend=null;tone("tick");render(true);return;}
+    if(pend&&pend.a===a){const from=Math.min(pend.i,i),to=Math.max(pend.i,i),ws=byId(S.ans,a).t.split(/\s+/);
+      S.fr=S.fr.filter(x=>!(x.a===a&&x.from<=to&&x.to>=from));
+      const f=Object.assign(item(ws.slice(from,to+1).join(" ").replace(/^[«"“(]+|[.,;:»"”)]+$/g,"")),{a,from,to});S.fr.push(f);if(!frase())S.fpick=null;if(S.fr.length===1)S.fpick=f.id;pend=null;tone("add");render(true);return;}
+    pend={a,i};tone("tick");render(true);}
 });
 document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;if(e.key==="ArrowRight"){const n=$("#next")||$("#go");if(n&&!n.disabled)n.click();}if(e.key==="ArrowLeft"){const p=$("#prev");if(p)p.click();}if(e.key==="Escape")cov();});
-
-/* un relámpago de vez en cuando mientras dura la tormenta */
 setInterval(()=>{if(L.tema==="tormenta"&&S.step<3&&!document.hidden&&Math.random()<.5&&!matchMedia("(prefers-reduced-motion:reduce)").matches)lightning();},14000);
 
-if(S.step>6)S.step=0;
+if(S.step>NSTEP)S.step=0;
 render();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();

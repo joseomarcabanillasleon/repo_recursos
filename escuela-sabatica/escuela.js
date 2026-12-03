@@ -61,6 +61,7 @@
             <h3>${esc(actual.leccion.titulo)}</h3>
             <p>Juego: «${esc(actual.leccion.juegoTitulo)}». ${esc(actual.leccion.juegoDesc)}.</p>
             <a class="btn btn--primary" href="juegos/${esc(actual.leccion.juego)}/">Jugar la lección</a>
+            <a class="btn" href="libi/">Laboratorio LIBI</a>
             <a class="today__prep" href="maestros/#este-sabado">Preparar la clase: preguntas y plan de la hora →</a>
           </div>
         </div>

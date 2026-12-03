@@ -55,7 +55,7 @@ button{cursor:pointer}
 .amanecer #hills{display:block}.amanecer #sea,.amanecer #ship{display:none}
 #flash{position:absolute;inset:0;background:#EAF3FF;opacity:0;pointer-events:none}
 #flash.go{animation:flash .7s ease-out}
-@keyframes flash{0%{opacity:0}8%{opacity:.85}18%{opacity:.1}26%{opacity:.6}100%{opacity:0}}
+@keyframes flash{0%{opacity:0}8%{opacity:calc(.85*var(--fl,1))}18%{opacity:.1}26%{opacity:calc(.6*var(--fl,1))}100%{opacity:0}}
 #bolt{position:absolute;left:18%;top:0;height:58%;opacity:0;pointer-events:none}
 #bolt.go{animation:bolt .7s ease-out}
 @keyframes bolt{0%,100%{opacity:0}8%,26%{opacity:1}18%{opacity:.2}}
@@ -273,25 +273,70 @@ function noise(sec){const b=actx.createBuffer(1,actx.sampleRate*sec,actx.sampleR
 /* En iPhone el interruptor de silencio apaga el sonido web: un audio mudo en bucle lo pasa a modo reproducción. */
 const MUDO="data:audio/wav;base64,UklGRsQPAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YaAPAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";let mudo=null;
 function desbloquea(){if(mudo||!sndOn)return;try{mudo=new Audio(MUDO);mudo.loop=true;mudo.setAttribute("playsinline","");const p=mudo.play();if(p&&p.catch)p.catch(()=>{mudo=null;});}catch(e){mudo=null;}}
-let rainG=null,seaG=null,padG=null;
-function capa(buf,tipo,freq,q){const src=actx.createBufferSource();src.buffer=buf;src.loop=true;const f=actx.createBiquadFilter();f.type=tipo;f.frequency.value=freq;if(q)f.Q.value=q;const g=actx.createGain();g.gain.value=0;src.connect(f);f.connect(g);g.connect(master);src.start();return {f,g};}
-function lfo(hz,depth,param){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=hz;g.gain.value=depth;o.connect(g);g.connect(param);o.start();}
+let rainG=null,seaG=null,padG=null,gustW=null,gustR=null,howlG=null,windF=null,seaEnv=null,foamEnv=null,rev=null,out=null,marron=null,blanco=null,gota=null,AMB=1,vivo=false;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* Ruido estéreo que enlaza su final con su principio, para que el bucle no dé saltos. */
+function ruido(sec,grave){const n=Math.floor(actx.sampleRate*sec),b=actx.createBuffer(2,n,actx.sampleRate);for(let ch=0;ch<2;ch++){const c=b.getChannelData(ch);let last=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;if(grave){last=(last+.02*w)/1.02;c[i]=last*3.5;}else c[i]=w;}
+  if(grave){const d=c[n-1]-c[0];for(let i=0;i<n;i++)c[i]-=d*i/n;}else{const f=Math.floor(actx.sampleRate*.05);for(let i=0;i<f;i++){const k=i/f;c[i]=c[i]*k+c[n-f+i]*(1-k);}}}return b;}
+function bucle(buf,rate){const s=actx.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=rate||1;s.start(0,Math.random()*buf.duration);return s;}
+function filtro(tipo,f,q){const x=actx.createBiquadFilter();x.type=tipo;x.frequency.value=f;if(q)x.Q.value=q;return x;}
+function gan(v){const g=actx.createGain();g.gain.value=v;return g;}
+function pan(v){if(!actx.createStereoPanner)return gan(1);const p=actx.createStereoPanner();p.pan.value=v;return p;}
+function cadena(){for(let i=0;i<arguments.length-1;i++)arguments[i].connect(arguments[i+1]);return arguments[arguments.length-1];}
 function audio(){if(!sndOn)return;desbloquea();if(actx){if(actx.state!=="running"){try{actx.resume();}catch(e){}}return;}
-  try{actx=new(window.AudioContext||window.webkitAudioContext)();master=actx.createGain();master.gain.value=1;master.connect(actx.destination);if(actx.state!=="running")actx.resume();
-    const buf=noise(4);
-    const w=capa(buf,"bandpass",650,.7);wind=w.g;lfo(.11,380,w.f.frequency);lfo(.23,.05,wind.gain);
-    if(L.tema==="tormenta"){rainG=capa(buf,"highpass",2600).g;const sea=capa(buf,"lowpass",520);seaG=sea.g;lfo(.14,.09,seaG.gain);}
-    padG=actx.createGain();padG.gain.value=0;const lp=actx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1100;padG.connect(lp);lp.connect(master);
-    [130.81,196,261.63,329.63,392].forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=i<2?"sine":"triangle";o.frequency.value=f;o.detune.value=(i%2?5:-5);g.gain.value=i<2?.5:.22;o.connect(g);g.connect(padG);o.start();lfo(.07+i*.03,.12,g.gain);});
-    mood();}catch(e){actx=null;}}
-function mood(){if(!actx||!wind)return;const r=parseFloat(document.documentElement.style.getPropertyValue("--rain"));const R=isNaN(r)?1:r,t=actx.currentTime,on=sndOn?1:0,st=L.tema==="tormenta";
-  wind.gain.setTargetAtTime(on*(st?.06+.26*R:.04),t,1);
-  if(rainG)rainG.gain.setTargetAtTime(on*.2*R,t,1);
-  if(seaG)seaG.gain.setTargetAtTime(on*(.14+.08*R),t,1);
-  if(padG)padG.gain.setTargetAtTime(on*(st?.015+.11*(1-R):.09),t,1.5);
+  try{actx=new(window.AudioContext||window.webkitAudioContext)();if(actx.state!=="running")actx.resume();
+    master=gan(1);const comp=actx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.attack.value=.02;comp.release.value=.4;out=gan(.5);cadena(master,comp,out,actx.destination);
+    /* sala: una cola larga da sensación de espacio abierto */
+    const ir=actx.createBuffer(2,Math.floor(actx.sampleRate*3.4),actx.sampleRate);for(let ch=0;ch<2;ch++){const c=ir.getChannelData(ch);for(let i=0;i<c.length;i++){const k=1-i/c.length;c[i]=(Math.random()*2-1)*k*k*k;}}
+    rev=actx.createConvolver();rev.buffer=ir;cadena(rev,gan(.55),master);
+    marron=ruido(11,true);blanco=ruido(7,false);
+    const g=Math.floor(actx.sampleRate*.035);gota=actx.createBuffer(1,g,actx.sampleRate);{const c=gota.getChannelData(0);for(let i=0;i<g;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/g,4);}
+    /* viento: sopla a rachas, sube y baja de tono, y aúlla en las más fuertes */
+    const ws=bucle(marron,1.3);windF=filtro("bandpass",480,.9);gustW=gan(.6);wind=gan(0);cadena(ws,windF,gustW,wind,master);wind.connect(rev);
+    howlG=gan(0);cadena(ws,filtro("bandpass",640,11),howlG,pan(-.4),master);
+    if(L.tema==="tormenta"){
+      /* lluvia: un fondo ancho a cada lado más gotas sueltas cercanas */
+      rainG=gan(0);gustR=gan(.8);cadena(bucle(blanco,1),filtro("highpass",1700),filtro("lowpass",8500),gustR,rainG,master);
+      cadena(bucle(blanco,.62),filtro("bandpass",900,.5),gan(.35),gustR);
+      /* mar: oleaje grave que crece y rompe con espuma */
+      seaG=gan(0);seaEnv=gan(.3);foamEnv=gan(0);cadena(bucle(marron,.8),filtro("lowpass",420),seaEnv,seaG,master);
+      cadena(bucle(blanco,.9),filtro("bandpass",2800,.6),foamEnv,seaG);seaG.connect(rev);
+    }
+    /* música tranquila que entra cuando amanece */
+    padG=gan(0);cadena(padG,filtro("lowpass",1100),master);padG.connect(rev);
+    [130.81,196,261.63,329.63,392].forEach((f,i)=>{const o=actx.createOscillator(),gg=gan(i<2?.5:.22);o.type=i<2?"sine":"triangle";o.frequency.value=f;o.detune.value=(i%2?5:-5);cadena(o,gg,padG);o.start();
+      const l=actx.createOscillator(),lg=gan(.12);l.frequency.value=.07+i*.03;cadena(l,lg,gg.gain);l.start();});
+    mood();if(!vivo){vivo=true;rachas();olas();gotas();tormenta();}}catch(e){actx=null;}}
+const activo=()=>actx&&sndOn&&!document.hidden&&actx.state==="running";
+function mood(){if(!actx||!wind)return;const r=parseFloat(document.documentElement.style.getPropertyValue("--rain"));AMB=isNaN(r)?1:r;const R=AMB,t=actx.currentTime,on=sndOn?1:0,st=L.tema==="tormenta";
+  out.gain.setTargetAtTime(on*.5,t,.4);
+  wind.gain.setTargetAtTime(st?.1+.5*R:.1,t,1.5);
+  if(rainG)rainG.gain.setTargetAtTime(.16*R,t,1.5);
+  if(seaG)seaG.gain.setTargetAtTime(.22+.28*R,t,1.5);
+  if(padG)padG.gain.setTargetAtTime(st?.02+.16*(1-R):.14,t,2);
   if(mudo){if(on)mudo.play().catch(()=>{});else mudo.pause();}}
-function thunder(){if(!actx||!sndOn)return;const s=actx.createBufferSource();s.buffer=noise(2.6);const f=actx.createBiquadFilter();f.type="lowpass";f.frequency.value=260;const g=actx.createGain();const t=actx.currentTime;
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1.6,t+.06);g.gain.exponentialRampToValueAtTime(.001,t+2.4);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+2.6);}
+function rachas(){if(activo()){const g=rnd(.3,1),t=actx.currentTime,d=rnd(1,2.2);
+  gustW.gain.setTargetAtTime(.35+.75*g,t,d);windF.frequency.setTargetAtTime(280+620*g,t,d);
+  howlG.gain.setTargetAtTime(Math.max(0,g-.72)*.5*AMB,t,d);if(gustR)gustR.gain.setTargetAtTime(.55+.5*g,t,d);}
+  setTimeout(rachas,rnd(2500,5500));}
+function olas(){if(activo()&&seaEnv){const t=actx.currentTime,sube=rnd(1.6,2.6);
+  seaEnv.gain.setTargetAtTime(rnd(.8,1.1),t,sube/2.5);seaEnv.gain.setTargetAtTime(.22,t+sube,1.5);
+  foamEnv.gain.setTargetAtTime(rnd(.12,.3),t+sube*.85,.25);foamEnv.gain.setTargetAtTime(0,t+sube+.6,1.1);}
+  setTimeout(olas,rnd(5500,9500));}
+function gotas(){if(activo()&&rainG&&AMB>.08){const n=Math.random()<.3?2:1;for(let i=0;i<n;i++){const s=actx.createBufferSource();s.buffer=gota;s.playbackRate.value=rnd(.6,1.6);
+  cadena(s,filtro("bandpass",rnd(1500,5200),3),gan(rnd(.05,.28)*AMB),pan(rnd(-1,1)),master);s.start(actx.currentTime+rnd(0,.08));}}
+  setTimeout(gotas,rnd(60,190));}
+/* trueno: chasquido si cae cerca y un retumbar largo que rueda y se aleja */
+function thunder(dist){if(!activo())return;dist=dist==null?.3:dist;const t=actx.currentTime+dist*2.2,dur=3+4.5*dist+rnd(0,1.5),pk=(1-dist*.65)*1.1,P=pan(rnd(-.7,.7));P.connect(master);P.connect(rev);
+  const s=actx.createBufferSource();s.buffer=marron;s.playbackRate.value=rnd(.55,.9);const g=gan(0);cadena(s,filtro("lowpass",110+260*(1-dist)),g,P);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.07);let x=t+.07,v=pk;const golpes=3+Math.floor(rnd(0,4));
+  for(let i=0;i<golpes;i++){x+=dur/(golpes+1)*rnd(.6,1.2);v*=rnd(.45,.8);g.gain.linearRampToValueAtTime(v*.4,x-.25);g.gain.linearRampToValueAtTime(v,x);}
+  g.gain.linearRampToValueAtTime(.0001,t+dur);s.start(t,Math.random()*5);s.stop(t+dur+.2);
+  if(dist<.45){const c=actx.createBufferSource();c.buffer=blanco;const cg=gan(0);cadena(c,filtro("highpass",900),cg,P);cg.gain.setValueAtTime(0,t);cg.gain.linearRampToValueAtTime(.45*(1-dist),t+.01);cg.gain.exponentialRampToValueAtTime(.001,t+.35);c.start(t,Math.random()*3);c.stop(t+.4);}}
+function tormenta(){const espera=rnd(11000,26000)/(.4+AMB);
+  if(L.tema==="tormenta"&&AMB>.12&&!document.hidden&&!matchMedia("(prefers-reduced-motion:reduce)").matches)lightning(rnd(.25,1)+(1-AMB)*.3);
+  setTimeout(tormenta,espera);}
 function tone(kind){if(!actx||!sndOn)return;const seq={add:[660,880],tick:[520],vote:[440,554],win:[523,659,784,1047],done:[392,523,659,784],end:[880,660]}[kind]||[520];const t=actx.currentTime;
   seq.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.11);g.gain.linearRampToValueAtTime(.16,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.11+.34);o.connect(g);g.connect(master);o.start(t+i*.11);o.stop(t+i*.11+.36);});}
 function paintSnd(){$("#sndBtn").innerHTML=sndOn?SND_ON:SND_OFF;}
@@ -306,7 +351,7 @@ function eligeVoz(){try{const vs=speechSynthesis.getVoices();voz=vs.find(v=>/^es
 const HABLA="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 if(HABLA){eligeVoz();try{speechSynthesis.onvoiceschanged=eligeVoz;}catch(e){}}
 let gT=null;
-function gesto(on){document.querySelectorAll(".lumi").forEach(e=>e.classList.toggle("talk",on));clearTimeout(gT);if(master&&actx){master.gain.setTargetAtTime(on?.3:1,actx.currentTime,.25);if(on)gT=setTimeout(()=>gesto(false),15000);}}
+function gesto(on){document.querySelectorAll(".lumi").forEach(e=>e.classList.toggle("talk",on));clearTimeout(gT);if(master&&actx){master.gain.setTargetAtTime(on?.6:1,actx.currentTime,.4);if(on)gT=setTimeout(()=>gesto(false),15000);}}
 function di(t){if(!t||!sndOn||!HABLA)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[«»*]/g,"").replace(/…/g,"..."));u.lang=voz?voz.lang:"es-ES";if(voz)u.voice=voz;u.rate=.96;u.pitch=1.25;u.onstart=()=>gesto(true);u.onend=u.onerror=()=>gesto(false);speechSynthesis.speak(u);}catch(e){}}
 const ELOGIO=["¡Buena aportación!","Interesante. Apuntado.","Gracias por compartirlo.","Eso da que pensar.","¡Anotado!"];
 
@@ -317,7 +362,8 @@ const NIGHT={sky1:"#070C16",sky2:"#152238",sky3:"#26384E",sea1:"#12283A",sea2:"#
 function sky(){const p=Math.max(0,Math.min(1,S.step/NSTEP)),r=document.documentElement.style;
   for(const k in NIGHT)r.setProperty("--"+k,mix(NIGHT[k],DAWN[k],p*p));
   r.setProperty("--sun",String(Math.max(0,(p-.45)/.55)));r.setProperty("--rain",String(Math.max(0,1-p*1.35)));mood();}
-function lightning(){if(L.tema!=="tormenta")return;["#flash","#bolt"].forEach(s=>{const e=$(s);e.classList.remove("go");void e.offsetWidth;e.classList.add("go");});$("#bolt").style.left=(10+Math.random()*60)+"%";thunder();}
+function lightning(dist){if(L.tema!=="tormenta")return;dist=Math.min(1,dist==null?.15:dist);const f=$("#flash"),b=$("#bolt");f.style.setProperty("--fl",String(1-dist*.6));
+  [f].concat(dist<.6?[b]:[]).forEach(e=>{e.classList.remove("go");void e.offsetWidth;e.classList.add("go");});b.style.left=(10+Math.random()*60)+"%";thunder(dist);}
 
 /* ---------- cronómetro para pensar ---------- */
 let tmI=null;
@@ -616,7 +662,6 @@ document.addEventListener("click",e=>{
     pend={a,i};tone("tick");render(true);}
 });
 document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;if(e.key==="ArrowRight"){const n=$("#next")||$("#go");if(n&&!n.disabled)n.click();}if(e.key==="ArrowLeft"){const p=$("#prev");if(p)p.click();}if(e.key==="Escape")cov();});
-setInterval(()=>{if(L.tema==="tormenta"&&S.step<3&&!document.hidden&&Math.random()<.5&&!matchMedia("(prefers-reduced-motion:reduce)").matches)lightning();},14000);
 
 if(S.step>NSTEP)S.step=0;
 render();

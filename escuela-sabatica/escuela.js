@@ -61,7 +61,7 @@
             <h3>${esc(actual.leccion.titulo)}</h3>
             <p>Juego: «${esc(actual.leccion.juegoTitulo)}». ${esc(actual.leccion.juegoDesc)}.</p>
             <a class="btn btn--primary" href="juegos/${esc(actual.leccion.juego)}/">Jugar la lección</a>
-            ${actual.fecha==="2026-12-05"?'<a class="btn" href="viaje-de-pablo/">Fondo para el barco: el viaje de Pablo</a>':""}
+            ${actual.fecha==="2026-12-05"?'<a class="btn" href="viaje-de-pablo/?proyeccion">Fondo para el barco (pantalla)</a> <a class="btn" href="viaje-de-pablo/?control">Mando del fondo</a>':""}
           </div>
         </div>
       </div>`;

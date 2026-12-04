@@ -35,6 +35,33 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #bar{z-index:1}
 @media (max-height:520px){#bar{gap:5px;padding-top:6px}#bar button,#bar select{font-size:12px;min-height:36px;padding:6px 8px}#bar button.go{font-size:13px;padding:6px 12px}#bar .sp{display:none}#bar .name{min-width:0;font-size:12px}#card h1{font-size:clamp(30px,13vh,150px)}#card{padding-bottom:30vh}}
 #bar select{font:800 15px system-ui,sans-serif;min-height:46px;border-radius:12px;padding:0 8px;background:rgba(20,28,44,.82);color:#fff;border:1px solid rgba(255,255,255,.28)}
+body.proy{cursor:none}
+body.proy #bar{display:none}
+#code{font:800 clamp(14px,1.6vw,24px) system-ui,sans-serif;letter-spacing:.06em;margin-top:1.2em;opacity:.9}
+#code b{font-size:1.5em;letter-spacing:.2em;background:rgba(0,0,0,.35);padding:.1em .4em;border-radius:.3em}
+.modes{margin-top:1em;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.modes a{pointer-events:auto;font:700 clamp(13px,1.3vw,18px) system-ui,sans-serif;color:#fff;background:rgba(10,20,40,.6);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.5em 1.1em;text-decoration:none}
+/* mando */
+body.ctl{overflow:auto;background:#0d1524;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;user-select:none}
+body.ctl canvas,body.ctl #cap,body.ctl #card,body.ctl #bar{display:none}
+#ctl{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 12px 28px;color:#eef2f8}
+#ctl h1{font:800 20px system-ui,sans-serif;margin:0 0 8px}
+#ctl .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#ctl input{font:800 22px system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;width:5.2em;text-align:center;padding:8px;border-radius:12px;border:2px solid #4b5b78;background:#16213a;color:#fff}
+#ctl .st{flex:1;font-weight:800;font-size:14px;padding:9px 12px;border-radius:12px;background:#3a2a12;color:#ffd58a}
+#ctl .st.ok{background:#123a22;color:#8ff0b0}
+#ctl .now{background:#16213a;border:1px solid #33435f;border-radius:16px;padding:12px 14px;margin:10px 0}
+#ctl .now small{color:#9fb0cc;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+#ctl .now b{display:block;font-size:22px;margin:2px 0 4px}
+#ctl .now p{margin:0;color:#c9d4e6;font-size:15px;line-height:1.35}
+#ctl button{font:800 16px system-ui,sans-serif;border-radius:14px;border:1px solid #3d4d6b;background:#1b2942;color:#fff;padding:14px 10px;min-height:54px;cursor:pointer;flex:1}
+#ctl button:active{transform:scale(.97);filter:brightness(1.3)}
+#ctl .next{background:#FFD45A;color:#221A05;border-color:#FFD45A;font-size:22px;min-height:76px;flex:2.2}
+#ctl .fx{background:#6a2a22;border-color:#93463b}
+#ctl .list button{flex:none;width:100%;text-align:left;margin:3px 0;min-height:46px;padding:10px 14px;font-size:15px}
+#ctl .list button.on{background:#27508c;border-color:#6fa2ee}
+#ctl h2{font:800 12px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fb0cc;margin:16px 0 4px}
+#ctl .warn{background:#4a1f1a;color:#ffc9bf;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;margin:8px 0}
 </style>
 </head>
 <body>
@@ -42,6 +69,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <canvas id="c"></canvas>
 <div id="cap"><b></b><span></span></div>
 <div id="card" class="on"><div><h1>El viaje de Pablo</h1><p>Hechos 27 y 28</p><button id="start" type="button">Empezar ▶</button></div></div>
+<div id="ctl" hidden></div>
 <div id="bar">
   <button id="prev" type="button" aria-label="Escena anterior">◀ Atrás</button>
   <span class="name" id="name">Portada</span>
@@ -58,8 +86,63 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   <button id="bFs" type="button">Pantalla completa</button>
 </div>
 <script>
+/* Enlace entre la pantalla y el mando: en el mismo aparato por BroadcastChannel; entre dos aparatos por un servidor público de mensajes (solo viajan órdenes como «siguiente escena»). */
 (function(){
 "use strict";
+const BROKERS=["wss://broker.emqx.io:8084/mqtt","wss://broker.hivemq.com:8884/mqtt","wss://test.mosquitto.org:8081/"].concat((new URLSearchParams(location.search).get("broker")||"").split(",").filter(Boolean));
+const enc=new TextEncoder(),dec=new TextDecoder();
+const str=t=>{const b=enc.encode(t);return [b.length>>8,b.length&255].concat(Array.from(b));};
+const len=n=>{const o=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d);}while(n>0);return o;};
+const pkt=(h,body)=>new Uint8Array([h].concat(len(body.length),body));
+window.VPLink=function(room,onmsg,onstatus){
+  const topic="rajo-vp/"+room,seen=new Set(),me=Math.random().toString(36).slice(2,8);let bc=null,socks=[],alive=0,closed=false;
+  function got(txt){let m;try{m=JSON.parse(txt);}catch(e){return;}if(!m||m.from===me||seen.has(m.id))return;seen.add(m.id);if(seen.size>400)seen.clear();onmsg(m);}
+  try{bc=new BroadcastChannel(topic);bc.onmessage=e=>got(e.data);}catch(e){}
+  function open(url){if(closed)return;let ws,buf=new Uint8Array(0),ping=null,up=false;try{ws=new WebSocket(url,"mqtt");}catch(e){return;}ws.binaryType="arraybuffer";const rec={ws,ok:false};socks.push(rec);
+    ws.onopen=()=>ws.send(pkt(0x10,[0,4,77,81,84,84,4,2,0,60].concat(str("vp"+me+Math.random().toString(36).slice(2,6)))));
+    ws.onmessage=e=>{const inb=new Uint8Array(e.data),nb=new Uint8Array(buf.length+inb.length);nb.set(buf);nb.set(inb,buf.length);buf=nb;
+      for(;;){if(buf.length<2)return;let mul=1,rl=0,i=1,d;do{if(i>=buf.length)return;d=buf[i++];rl+=(d&127)*mul;mul*=128;}while(d&128);if(buf.length<i+rl)return;const type=buf[0]>>4,body=buf.subarray(i,i+rl);buf=buf.slice(i+rl);
+        if(type===2){if(body[1]===0){ws.send(pkt(0x82,[0,1].concat(str(topic),[0])));rec.ok=true;if(!up){up=true;alive++;onstatus&&onstatus(alive);}ping=setInterval(()=>{try{ws.send(new Uint8Array([0xC0,0]));}catch(x){}},25000);}}
+        else if(type===3){const tl=(body[0]<<8)|body[1];got(dec.decode(body.subarray(2+tl)));}}};
+    ws.onclose=ws.onerror=()=>{if(rec.dead)return;rec.dead=true;rec.ok=false;clearInterval(ping);if(up){alive=Math.max(0,alive-1);onstatus&&onstatus(alive);}socks=socks.filter(x=>x!==rec);if(!closed)setTimeout(()=>open(url),4000);};}
+  BROKERS.forEach(open);
+  return {send(m){m.id=Math.random().toString(36).slice(2);m.from=me;const t=JSON.stringify(m);seen.add(m.id);if(bc){try{bc.postMessage(t);}catch(e){}}
+      const p=pkt(0x30,str(topic).concat(Array.from(enc.encode(t))));socks.forEach(r=>{if(r.ok){try{r.ws.send(p);}catch(e){}}});},
+    close(){closed=true;socks.forEach(r=>{try{r.ws.close();}catch(e){}});if(bc)bc.close();}};
+};
+const Q=new URLSearchParams(location.search);window.VPMODE=Q.has("control")?"control":Q.has("proyeccion")?"proy":"solo";
+if(window.VPMODE!=="control")return;
+/* ---------------- MANDO ---------------- */
+document.addEventListener("DOMContentLoaded",()=>{document.body.className="ctl";const E=document.getElementById("ctl");E.hidden=false;
+ const SC=[["Portada","Suena la música de entrada. Los chicos suben al barco."],["1 · Salimos del puerto","Hechos 27:13. Brisa suave del sur: zarpamos. Gaviotas y campana del puerto."],["2 · Mar abierto","Navegan junto a Creta. Cielo despejado, todo tranquilo."],["3 · Se levanta el viento","Hechos 27:14-17. Llega el viento huracanado. El horizonte empieza a moverse."],["4 · La tormenta","Hechos 27:18-20. Tiran la carga. Usa «Trueno» y «Ola grande» cuando quieras."],["5 · A la deriva","Hechos 27:21-32. El mensaje del ángel y las cuatro anclas."],["6 · Amanece: ¡tierra!","Hechos 27:33-39. Pablo da gracias y reparten el pan. Ven una bahía con playa."],["7 · ¡Encallamos!","Hechos 27:41-44. Golpe y olas. Retira la pieza rota y salen a la playa."],["8 · En la isla","Hechos 28:1-6. Hoguera bajo la lluvia. Pulsa «Serpiente» y después «Al fuego»."],["Final","Hechos 27:44. Música final y oración."]];
+ let code=(Q.get("codigo")||localStorage.getItem("vp-codigo")||"").toUpperCase(),link=null,st={i:0,sn:0,vol:1,cap:true,snd:true,au:false},last=0,net=0;
+ E.innerHTML='<h1>Mando · El viaje de Pablo</h1><div class="row"><input id="cc" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" value="'+code+'"><div class="st" id="cs">Escribe el código que sale en la pantalla</div></div><div class="warn" id="cw" hidden></div>'
+  +'<div class="now"><small>En pantalla</small><b id="cn"></b><p id="ch"></p></div><div class="row"><button id="cp">◀ Atrás</button><button class="next" id="cx">Siguiente ▶</button></div>'
+  +'<h2>Efectos en directo</h2><div class="row"><button class="fx" id="fT">Trueno</button><button class="fx" id="fO">Ola grande</button><button class="fx" id="fS">Serpiente</button></div>'
+  +'<h2>Ir a una escena</h2><div class="list" id="cl"></div><h2>Ajustes de la pantalla</h2><div class="row"><button id="sV"></button><button id="sC"></button><button id="sS"></button></div>'
+  +'<p style="color:#8090ac;font-size:13px;line-height:1.4;margin-top:16px">En la pantalla grande abre la misma página en «modo proyección» y toca una vez «Activar sonido». Después todo se maneja desde aquí.</p>';
+ const $=id=>document.getElementById(id);$("cl").innerHTML=SC.map((s,i)=>'<button data-i="'+i+'">'+s[0]+'</button>').join("");
+ function paint(){const ok=Date.now()-last<7000;$("cs").className="st"+(ok?" ok":"");$("cs").textContent=!code||code.length<4?"Escribe el código que sale en la pantalla":ok?"Conectado con la pantalla":net?"Buscando la pantalla…":"Conectando…";
+  $("cn").textContent=SC[st.i][0];$("ch").textContent=SC[st.i][1];document.querySelectorAll("#cl button").forEach((b,i)=>b.classList.toggle("on",i===st.i));
+  $("fS").style.display=st.i===8?"":"none";$("fS").textContent=st.sn?"Al fuego":"Serpiente";$("cx").textContent=st.i===SC.length-1?"Volver al inicio ▶":"Siguiente ▶";
+  $("sV").textContent="Volumen: "+["bajo","medio","alto"][st.vol];$("sC").textContent="Rótulos: "+(st.cap?"sí":"no");$("sS").textContent="Sonido: "+(st.snd?"sí":"no");
+  const w=$("cw");if(ok&&!st.au&&st.snd){w.hidden=false;w.textContent="La pantalla aún no tiene el sonido activado: toca «Activar sonido» en ese aparato.";}else w.hidden=true;}
+ function join(){if(link){link.close();link=null;}last=0;if(code.length===4){localStorage.setItem("vp-codigo",code);link=VPLink(code,m=>{if(m.t==="st"){st=m.s;last=Date.now();paint();}},n=>{net=n;paint();});setTimeout(()=>send({a:"hola"}),600);}paint();}
+ function send(c){if(link)link.send(Object.assign({t:"cmd"},c));if(navigator.vibrate)navigator.vibrate(12);}
+ $("cc").oninput=e=>{code=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");e.target.value=code;join();};
+ $("cx").onclick=()=>{st.i=st.i===SC.length-1?0:st.i+1;st.sn=0;paint();send({a:"go",i:st.i});};$("cp").onclick=()=>{st.i=Math.max(0,st.i-1);st.sn=0;paint();send({a:"go",i:st.i});};
+ $("cl").onclick=e=>{const b=e.target.closest("button");if(!b)return;st.i=+b.dataset.i;st.sn=0;paint();send({a:"go",i:st.i});};
+ $("fT").onclick=()=>send({a:"fx",k:"T"});$("fO").onclick=()=>send({a:"fx",k:"O"});$("fS").onclick=()=>{st.sn=st.sn?0:1;paint();send({a:"fx",k:"S"});};
+ $("sV").onclick=()=>send({a:"set",k:"vol"});$("sC").onclick=()=>send({a:"set",k:"cap"});$("sS").onclick=()=>send({a:"set",k:"snd"});
+ setInterval(()=>{paint();if(link&&Date.now()-last>5000)send({a:"hola"});},2000);
+ document.addEventListener("pointerdown",()=>{try{if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(()=>{});}catch(e){}},{once:true});
+ join();});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+if(window.VPMODE==="control")return;
 /* ======================= ESCENAS ======================= */
 /* La pantalla es lo que se ve por la proa: los niños ya están dentro del barco. */
 const S=[
@@ -356,14 +439,15 @@ const $=s=>document.querySelector(s),cap=$("#cap"),card=$("#card"),bar=$("#bar")
 let capOn=true,vozOn=false,capT=null,barT=null;
 function rotulo(){const s=S[idx];clearTimeout(capT);if(!s.t||!capOn){cap.classList.remove("on");return;}cap.querySelector("b").textContent=s.t;cap.querySelector("span").textContent=s.s;cap.classList.add("on");capT=setTimeout(()=>cap.classList.remove("on"),9000);
   if(vozOn&&"speechSynthesis" in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.t+". "+s.s.replace(/·.*$/,""));u.lang="es-ES";u.rate=.92;speechSynthesis.speak(u);}catch(e){}}}
-function ir(n){n=cl(n,0,S.length-1);if(n===idx&&started)return;idx=n;sceneT=0;started=started||n>0;const s=S[idx];
+function ir(n){n=cl(n|0,0,S.length-1);if(n===idx&&started)return;idx=n;sceneT=0;started=started||n>0;const s=S[idx];
   $("#name").textContent=s.name;$("#jump").value=String(idx);$("#next").textContent=idx===S.length-1?"Volver al inicio ▶":"Siguiente ▶";
   $("#fxS").style.display=s.id==="isla"?"":"none";$("#fxS").textContent="Serpiente";snake={p:0,to:0,burn:0};
-  if(s.id==="portada"){card.innerHTML='<div><h1>El viaje de Pablo</h1><p>Hechos 27 y 28</p><button id="start" type="button">Empezar ▶</button></div>';card.classList.add("on");$("#start").onclick=()=>{audio();ir(1);};}
+  if(s.id==="portada")portada();
   else if(s.end){card.innerHTML='<div><h1>Todos llegaron<br>a salvo</h1><p>«…todos se salvaron saliendo a tierra» · Hechos 27:44</p></div>';card.classList.add("on");}
   else card.classList.remove("on");
   audio();mezcla();musica(s.music||null);rotulo();
   if(s.crash){shake=1.6;bigWave=1;golpe(true);setTimeout(()=>{golpe(false);shake=Math.max(shake,.7);},900);}
+  if(typeof estado==="function")setTimeout(estado,50);
   if(s.id==="tormenta")setTimeout(()=>{if(S[idx].id==="tormenta")rayo(.1);},1800);}
 function sig(){ir(idx===S.length-1?0:idx+1);}
 $("#jump").innerHTML=S.map((s,i)=>'<option value="'+i+'">'+s.name+'</option>').join("");
@@ -384,6 +468,18 @@ addEventListener("pointerdown",()=>{if(sndOn)audio();},{passive:true});
 addEventListener("keydown",e=>{const k=e.key.toLowerCase();if(k==="arrowright"||k===" "||k==="pagedown"||k==="enter"){e.preventDefault();audio();sig();}else if(k==="arrowleft"||k==="pageup"){audio();ir(idx-1);}
   else if(k==="t")$("#fxT").click();else if(k==="o")$("#fxO").click();else if(k==="s")serp();else if(k==="m")$("#bSnd").click();else if(k==="r")$("#bCap").click();else if(k==="f")$("#bFs").click();else if(/^[0-9]$/.test(k))ir(+k);});
 $("#fxS").style.display="none";$("#jump").value="0";
+/* ----- modo proyección: pantalla limpia, manejada desde el mando ----- */
+const PROY=window.VPMODE==="proy";let enlace=null,codigo="";
+function estado(){if(!enlace)return;enlace.send({t:"st",s:{i:idx,sn:snake.to>0&&snake.to<1?1:0,vol:vol,cap:capOn,snd:sndOn,au:!!(ac&&ac.state==="running")}});}
+function portada(){const base='<h1>El viaje de Pablo</h1><p>Hechos 27 y 28</p>';
+  if(PROY){card.innerHTML='<div>'+base+(started||(ac&&ac.state==="running")?'':'<button id="start" type="button">Activar sonido</button>')+'<div id="code">Código del mando: <b>'+codigo+'</b></div></div>';const b=$("#start");if(b)b.onclick=()=>{audio();musica("intro");b.remove();setTimeout(estado,400);};}
+  else{card.innerHTML='<div>'+base+'<button id="start" type="button">Empezar ▶</button><div class="modes"><a href="?proyeccion">Modo proyección (pantalla limpia)</a><a href="?control">Abrir el mando</a></div></div>';$("#start").onclick=()=>{audio();ir(1);};}
+  card.classList.add("on");}
+if(PROY){document.body.classList.add("proy");codigo=localStorage.getItem("vp-sala")||"";if(!/^[A-Z0-9]{4}$/.test(codigo)){const A="ABCDEFGHJKLMNPRSTUVWXYZ23456789";codigo=Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join("");try{localStorage.setItem("vp-sala",codigo);}catch(e){}}
+  enlace=VPLink(codigo,m=>{if(m.t!=="cmd")return;if(m.a==="go")ir(m.i);else if(m.a==="fx"){if(m.k==="T")$("#fxT").click();else if(m.k==="O")$("#fxO").click();else serp();}
+    else if(m.a==="set"){if(m.k==="vol")$("#bVol").click();else if(m.k==="cap")$("#bCap").click();else $("#bSnd").click();}estado();},()=>estado());
+  setInterval(estado,2500);}
+portada();
 })();
 </script>
 </body>

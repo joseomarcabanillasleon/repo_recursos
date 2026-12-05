@@ -68,7 +68,8 @@ body.ctl{overflow:hidden}
 #ctl button:active{transform:scale(.97);filter:brightness(1.3)}
 #ctl #mB{flex:none;font-size:13px;min-height:0;padding:6px 10px}
 #ctl .list{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-#ctl .list button{min-height:0;height:clamp(32px,5.2vh,44px);padding:0 10px;text-align:left;font-size:clamp(13px,1.9vh,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ctl .list{grid-template-columns:1fr 1fr 1fr}
+#ctl .list button{min-height:0;height:clamp(28px,4.3vh,40px);padding:0 7px;text-align:left;font-size:clamp(11.5px,1.65vh,14.5px);border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ctl .list button.on{background:#FFD45A;color:#221A05;border-color:#FFD45A}
 #ctl .now{flex:1;min-height:0;overflow:auto;background:#16213a;border:1px solid #33435f;border-radius:14px;padding:9px 12px}
 #ctl .now small{color:#9fb0cc;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:11px}
@@ -91,7 +92,7 @@ body.ctl{overflow:hidden}
 <canvas id="c"></canvas>
 <div class="lb" id="lb1"></div><div class="lb" id="lb2"></div><div id="fade"></div><div id="chap"><div><small></small><b></b><i></i><span></span></div></div>
 <div id="cap"><b></b><span></span></div>
-<div id="card" class="on"><div><h1>El viaje de Pablo</h1><p>Hechos 27 y 28</p><button id="start" type="button">Empezar ▶</button></div></div>
+<div id="card" class="on"><div><h1>El viaje de Pablo</h1><p>Hechos 27 y 28 · 2 Timoteo</p><button id="start" type="button">Empezar ▶</button></div></div>
 <div id="ctl" hidden></div>
 <div id="bar">
   <button id="prev" type="button" aria-label="Escena anterior">◀ Atrás</button>
@@ -149,11 +150,20 @@ document.addEventListener("DOMContentLoaded",()=>{document.body.className="ctl";
  ["6 · Amanece: ¡tierra!","Hechos 27:33-39","Antes de amanecer, Pablo les pidió que comieran. Tomó pan, dio gracias a Dios delante de todos y empezó a comer. Los 276 se animaron y comieron también. Después tiraron el trigo al mar y, al hacerse de día, vieron una bahía con playa.","Un voluntario da gracias y se reparten los panes. «Voces»: ¡Tierra!"],
  ["7 · ¡Encallamos!","Hechos 27:40-44","Soltaron las anclas y fueron hacia la playa, pero el barco encalló en un banco de arena. La proa quedó clavada y las olas rompían la popa. Unos nadando y otros sobre tablas, todos llegaron a tierra.","Retira la pieza rota de la popa. Salen por parejas, caminando, hasta la playa."],
  ["8 · En la isla","Hechos 28:1-6","La isla se llamaba Malta. Llovía y hacía frío, y la gente del lugar encendió una hoguera para todos. Pablo recogió ramas y, al echarlas al fuego, una víbora se le prendió en la mano. Él la sacudió en el fuego y no sufrió ningún daño.","Pulsa «Serpiente» y, cuando Pablo sacuda la mano, «Al fuego». «Voces»: la gente de la isla."],
- ["Final","Hechos 27:44 y 28:14","Dios cumplió su promesa: no se perdió ni una sola vida. Y Pablo siguió su viaje hasta Roma.","Música final. ¿Qué hizo Pablo para ayudar? ¿A quién pedimos ayuda cuando tenemos miedo? Oración."]];
- const VZ=[0,1,0,1,1,1,1,1,1,0];
- const guion=()=>"*El viaje de Pablo · Hechos 27 y 28*\n\n"+SC.map(x=>"*"+x[0]+"* ("+x[1]+")\n"+x[2]).join("\n\n");
+ ["9 · Todos a salvo","Hechos 27:44","Dios cumplió su promesa: no se perdió ni una sola vida. Pasaron el invierno en la isla, y Pablo oró por los enfermos y fueron sanados.","Los chicos se sientan en la playa. ¿Qué hizo Pablo para ayudar? ¿A quién pedimos ayuda cuando tenemos miedo?"],
+ ["10 · Camino a Roma","Hechos 28:11-15","Tres meses después zarparon en otro barco y llegaron a Italia. Camino de Roma, unos hermanos salieron a recibirlo hasta el Foro de Apio y las Tres Tabernas. Al verlos, Pablo dio gracias a Dios y cobró ánimo.","Los chicos caminan en fila por el aula hasta «Roma». Dos salen a recibir a Pablo."],
+ ["11 · Roma","Hechos 28:16","Por fin Pablo llegó a Roma, la capital del imperio. Dios se lo había prometido: tenía que presentarse ante César.","Mirad la ciudad. Pregunta: ¿Pablo llegó como turista o como preso?"],
+ ["12 · La casa alquilada","Hechos 28:16-31","A Pablo le permitieron vivir en una casa alquilada, con un soldado que lo vigilaba. Durante dos años recibió a todos los que iban a verlo y les habló del reino de Dios y de Jesús, con toda libertad. Así termina el libro de Hechos.","Un chico hace de soldado. Los demás van entrando a la «casa» a escuchar a Pablo."],
+ ["13 · El juicio","2 Timoteo 4:16-17","Pablo tuvo que defenderse ante el tribunal del emperador. Él mismo contó después que en su primera defensa nadie estuvo a su lado; todos lo abandonaron. Pero el Señor estuvo con él y le dio fuerzas.","La Biblia no describe el juicio; solo tenemos esas palabras de Pablo. Pregunta: ¿quién se quedó con él?"],
+ ["14 · El incendio","Historia de Roma (año 64)","En el año 64 un incendio enorme destruyó gran parte de Roma. Esto no lo cuenta la Biblia, sino los historiadores romanos. Después del incendio, el emperador Nerón culpó a los cristianos y comenzó a perseguirlos.","Di con claridad que esto es historia, no Biblia. Silencio un momento mirando la pantalla."],
+ ["15 · El calabozo","2 Timoteo 1:8; 2:9; 4:9-13, 21","Pablo fue encarcelado otra vez, ahora encadenado como un malhechor. Desde allí escribió su última carta a Timoteo: le pidió que fuera pronto, antes del invierno, y que le llevara su capa y sus libros. Y escribió: la palabra de Dios no está presa.","Apaga las luces del aula si puedes. Un chico lee 2 Timoteo 2:9."],
+ ["16 · La buena batalla","2 Timoteo 4:6-8","La Biblia no cuenta cómo murió Pablo. Según la tradición cristiana antigua, fue condenado y ejecutado en Roma en tiempos de Nerón. Lo que sí tenemos son sus últimas palabras: «He peleado la buena batalla, he acabado la carrera, he guardado la fe».","Sin detalles de la ejecución. Leed juntos 2 Timoteo 4:7-8."],
+ ["17 · El mapa","Hechos 27 y 28","Este fue todo el viaje: de Cesarea a Sidón, por Mira y Gnido hasta Buenos Puertos, en Creta. Allí empezó la tormenta que los arrastró catorce días hasta Malta. Tres meses después siguieron por Siracusa, Regio y Puteoli, y por tierra hasta Roma.","La ruta se dibuja sola en unos 20 segundos. Los chicos van diciendo cada lugar. El tramo rojo es la tormenta."],
+ ["Final","2 Timoteo 4:8","Pablo no tuvo miedo, porque sabía en quién había creído. Le esperaba la corona de justicia, y no solo a él, sino a todos los que aman la venida de Jesús.","Música final. ¿Qué batalla me toca pelear a mí esta semana? Oración."]];
+ const VZ=[0,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0];
+ const guion=()=>"*El viaje de Pablo · Hechos 27 y 28, y 2 Timoteo*\n\n"+SC.map(x=>"*"+x[0]+"* ("+x[1]+")\n"+x[2]).join("\n\n");
  let code=(Q.get("codigo")||localStorage.getItem("vp-codigo")||"").toUpperCase(),link=null,st={i:0,sn:0,vol:1,cap:true,snd:true,au:false},last=0,net=0;
- const CORTO=["Portada","1 · Puerto","2 · Mar abierto","3 · Viento","4 · Tormenta","5 · A la deriva","6 · Amanece","7 · Encallamos","8 · La isla","Final"];
+ const CORTO=["Portada","1 · Puerto","2 · Mar abierto","3 · Viento","4 · Tormenta","5 · A la deriva","6 · Amanece","7 · Encallamos","8 · La isla","9 · A salvo","10 · Camino","11 · Roma","12 · La casa","13 · El juicio","14 · Incendio","15 · Calabozo","16 · La batalla","17 · El mapa","Final"];
  E.innerHTML='<div class="top"><input id="cc" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" value="'+code+'"><div class="st" id="cs"></div><button id="mB" aria-label="Ajustes">Ajustes</button></div><div class="warn" id="cw" hidden></div>'
   +'<div class="list" id="cl"></div>'
   +'<div class="now"><small><span id="cn"></span> · <span id="cr"></span></small><p id="ch"></p><p class="do" id="cd"></p></div>'
@@ -215,9 +225,36 @@ const S=[
  {id:"isla", name:"8 · En la isla", t:"La isla de Malta", s:"Llueve y hace frío. Encienden una hoguera · Hechos 28:1-2",
   skyT:[80,95,115],skyB:[168,172,176],seaT:[70,100,120],seaB:[40,65,85],sun:0,sunY:.3,cloud:.9,cdark:.45,amp:.5,speed:.9,tilt:0,rain:.4,fog:.08,dark:.06,birds:0,harbor:0,land:0,beach:1,fire:1,foam:.5,wind:.3,
   a:{wind:.14,rain:.09,sea:.2,gull:1,creak:0,thunder:0,fire:.5}},
- {id:"fin", name:"Final", t:"", s:"", music:"outro", end:true,
-  skyT:[70,95,160],skyB:[250,190,120],seaT:[90,120,160],seaB:[40,70,110],sun:1,sunY:.42,cloud:.2,cdark:.05,amp:.3,speed:.6,tilt:0,rain:0,fog:0,dark:.18,birds:.6,harbor:0,land:0,beach:1,fire:.7,foam:.2,wind:.1,
-  a:{wind:.04,rain:0,sea:.16,gull:5,creak:0,thunder:0,fire:.3}}
+ {id:"salvo", name:"9 · Todos a salvo", t:"Todos a salvo", s:"Ni una sola vida se perdió · Hechos 27:44",
+  skyT:[70,95,160],skyB:[250,190,120],seaT:[90,120,160],seaB:[40,70,110],sun:1,sunY:.42,cloud:.2,cdark:.05,amp:.3,speed:.6,tilt:0,rain:0,fog:0,dark:0,birds:.6,harbor:0,land:0,beach:1,fire:.7,foam:.2,wind:.1,
+  a:{wind:.04,rain:0,sea:.16,gull:5,creak:0,thunder:0,fire:.3}},
+ {id:"via", name:"10 · Camino a Roma", t:"Camino a Roma", s:"Unos hermanos salen a recibirlo. Pablo da gracias a Dios y cobra ánimo · Hechos 28:14-15", tierra:true,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}},
+ {id:"roma", name:"11 · Roma", t:"Roma", s:"Pablo llega por fin a la capital del imperio · Hechos 28:16", tierra:true,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}},
+ {id:"casa", name:"12 · La casa alquilada", t:"La casa alquilada", s:"Dos años preso en su casa, con un soldado. Recibe a todos y les habla de Jesús · Hechos 28:30-31", tierra:true,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}},
+ {id:"juicio", name:"13 · El juicio", t:"Ante el tribunal", s:"Nadie lo acompañó, pero el Señor estuvo a su lado y le dio fuerzas · 2 Timoteo 4:16-17", tierra:true,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}},
+ {id:"incendio", name:"14 · El incendio", t:"El incendio de Roma", s:"Año 64. Lo cuenta la historia de Roma, no la Biblia.", tierra:true,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:.5}},
+ {id:"calabozo", name:"15 · El calabozo", t:"El calabozo", s:"Encadenado, pero «la palabra de Dios no está presa» · 2 Timoteo 2:9", tierra:true,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}},
+ {id:"batalla", name:"16 · La buena batalla", t:"La buena batalla", s:"«He peleado la buena batalla, he acabado la carrera, he guardado la fe» · 2 Timoteo 4:7", tierra:true,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}},
+ {id:"mapa", name:"17 · El mapa", t:"El viaje completo", s:"De Cesarea a Roma · Hechos 27 y 28", tierra:true, mapa:true,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:.03,rain:0,sea:.05,gull:0,creak:0,thunder:0,fire:0}},
+ {id:"fin", name:"Final", t:"", s:"", tierra:true, music:"outro", end:true,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}}
 ];
 const NUM=["sun","sunY","cloud","cdark","amp","speed","tilt","rain","fog","dark","birds","harbor","land","beach","fire","foam","wind"],COL=["skyT","skyB","seaT","seaB"];
 let idx=0,cur={},sceneT=0,T=0,started=false;
@@ -371,14 +408,16 @@ function frame(ts){const now=ts/1000,real=Math.min(.3,now-(frame.l||now)),dt=Mat
   flash=Math.max(0,flash-dt*2.6);shake=Math.max(0,shake-dt*.9);bigWave=Math.max(0,bigWave-dt*.35);
   snake.p+=cl(snake.to-snake.p,-dt*.5,dt*.22);if(snake.to>1&&snake.p>=1.02){snake.burn=Math.min(1,snake.burn+dt*.9);}
   waveT+=dt*cur.speed;if(GL){slow=slow*.95+dt*.05;if(slow>.045&&glScale>.45&&T>3){glScale*=.82;slow=.03;glSize();}}
-  const hz=H*.5;g.setTransform(1,0,0,1,0,0);if(GL&&!(FOTOS[S[idx].id]&&FOTOS[S[idx].id].ok))g.clearRect(0,0,W,H);else{g.fillStyle="#000";g.fillRect(0,0,W,H);}
+  const hz=H*.5;g.setTransform(1,0,0,1,0,0);if(GL&&!S[idx].tierra&&!(FOTOS[S[idx].id]&&FOTOS[S[idx].id].ok))g.clearRect(0,0,W,H);else{g.fillStyle="#000";g.fillRect(0,0,W,H);}
   const til=(Math.sin(T*.55)*cur.tilt+Math.sin(T*.93+1)*cur.tilt*.35+cur.list)*Math.PI/180,bob=Math.sin(T*.8)*H*.004*cur.tilt,sx=shake?(Math.sin(T*61)*shake*H*.02):0,sy=shake?(Math.cos(T*53)*shake*H*.02):0;
   g.translate(W/2+sx,H/2+bob+sy);const zm=1.14+bigWave*.03+Math.min(.07,sceneT*.0012);g.rotate(til);g.scale(zm,zm);g.translate(-W/2,-H/2);
-  const vid_=S[idx].id==="isla"&&snake.to>0&&snake.burn<.6?"serp":S[idx].id;vidCrea(vid_);vidPon(started||idx===0?vid_:null);const conVid=!!vidAct;
+  const esMapa=!!S[idx].mapa,vid_=esMapa?null:(S[idx].id==="isla"&&snake.to>0&&snake.burn<.6?"serp":S[idx].id);if(vid_)vidCrea(vid_);vidPon(vid_&&(started||idx===0)?vid_:null);const conVid=!!vidAct;
   if(conVid){const zz=1.06+Math.min(.05,sceneT*.001)+bigWave*.03;vidAct.v.style.transform="translate("+(sx/DPR)+"px,"+((bob+sy)/DPR)+"px) rotate("+(til*.45)+"rad) scale("+zz+")";g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);}
   const ft=FOTOS[S[idx].id],conFoto=!conVid&&!!(ft&&ft.ok);
   if(conVid){if(cur.fire>.05&&snake.burn>0&&snake.burn<1){g.fillStyle="rgba(255,170,60,"+.5*Math.sin(snake.burn*Math.PI)+")";g.fillRect(-W,-H,W*3,H*3);}}
   else if(conFoto){pinta(ft,1);const fs=FOTOS.serp;if(S[idx].id==="isla"&&fs.ok&&snake.p>.01)pinta(fs,cl(snake.p/.6,0,1)*(1-snake.burn));vidaFoto(S[idx].id);if(S[idx].id==="puerto"||S[idx].id==="mar")drawGulls(hz);}
+  else if(esMapa){}
+  else if(S[idx].tierra){const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,"#1a1c26");q.addColorStop(1,"#3a322c");g.fillStyle=q;g.fillRect(-W,-H,W*3,H*3);}
   else if(GL){glDraw(til,-sx/H,(bob+sy)/H);drawGulls(hz);drawHarbor(hz);beach(hz);}
   else{sky(hz);sun(hz);drawClouds(hz);drawGulls(hz);drawLand(hz);drawHarbor(hz);sea(hz);beach(hz);}
   if(!GL&&cur.fog>.02){const q=g.createLinearGradient(0,hz-H*.25,0,H);q.addColorStop(0,"rgba(150,160,170,0)");q.addColorStop(.35,"rgba(150,160,170,"+cur.fog*.55+")");q.addColorStop(1,"rgba(120,130,140,"+cur.fog*.3+")");g.fillStyle=q;g.fillRect(-W*.2,hz-H*.25,W*1.4,H);}
@@ -387,7 +426,8 @@ function frame(ts){const now=ts/1000,real=Math.min(.3,now-(frame.l||now)),dt=Mat
     for(let pass=0;pass<3;pass++){g.strokeStyle=pass===0?"rgba(150,180,255,"+flash*.35+")":pass===1?"rgba(200,220,255,"+flash*.7+")":"rgba(255,255,250,"+flash+")";g.shadowColor="rgba(170,200,255,.9)";g.shadowBlur=pass===2?H*.02:H*.05;
       ramas.forEach((r,ri)=>{g.lineWidth=H*(pass===0?.022:pass===1?.009:.0035)*(ri?.5:1);g.beginPath();r.forEach((p,i)=>i?g.lineTo(p[0]*W,p[1]*H):g.moveTo(p[0]*W,p[1]*H));g.stroke();});}g.restore();}
   g.setTransform(1,0,0,1,0,0);
-  if(!conFoto&&!conVid)proa();
+  if(esMapa)mapa();
+  if(!conFoto&&!conVid&&!S[idx].tierra)proa();
   if(cur.dark>.01&&((!conFoto&&!conVid)||S[idx].id==="portada"||S[idx].end)){g.fillStyle="rgba(0,0,6,"+cur.dark+")";g.fillRect(0,0,W,H);}
   if(flash>0){g.fillStyle="rgba(230,240,255,"+flash*(GL?.28:.6)+")";g.fillRect(0,0,W,H);}
   if(bigWave>.5){g.fillStyle="rgba(230,245,255,"+(bigWave-.5)*.5+")";g.fillRect(0,0,W,H);}
@@ -444,14 +484,55 @@ function glDraw(roll,offx,offy){const gl=GL,f=(n,v)=>gl.uniform1f(U[n],v),v3=(n,
   gl.uniform2f(U.uRes,glc.width,glc.height);gl.uniform2f(U.uOff,offx,offy);f("uT",T);f("uWt",waveT);f("uSun",cur.sun);f("uSunY",cur.sunY);f("uCloud",cur.cloud);f("uCDark",cur.cdark);f("uAmp",cur.amp*(1+bigWave*.9));f("uSpeed",cur.speed);
   f("uFog",cur.fog);f("uLand",cur.land);f("uFlash",flash);f("uRoll",roll);f("uWind",cur.wind);f("uFoam",cur.foam);v3("uSkyT",cur.skyT);v3("uSkyB",cur.skyB);v3("uSeaT",cur.seaT);v3("uSeaB",cur.seaB);gl.drawArrays(gl.TRIANGLES,0,3);}
 
+/* ======================= MAPA DEL VIAJE ======================= */
+/* Mapa esquemático del Mediterráneo (costas simplificadas) con la ruta de Hechos 27 y 28. */
+const TIERRAS=[
+ [[8,46],[8,43.9],[9,44.3],[10.1,43.9],[10.5,42.9],[11.6,42.3],[12.3,41.7],[13,41.2],[13.8,41.1],[14.2,40.8],[14.9,40.4],[15.6,40],[15.8,39.2],[16.1,38.7],[15.65,38],[16.1,37.95],[16.6,38.4],[17.1,39],[17.2,39.6],[16.6,39.7],[16.9,40.4],[17.9,40.2],[18.5,39.8],[18.5,40.3],[17.9,40.7],[17,41.1],[16,41.5],[16.2,41.9],[15.2,41.9],[14.6,42.3],[13.9,43.2],[13.5,43.6],[12.6,44],[12.3,44.6],[12.4,45.3],[13.6,45.7],[13.6,45],[14.3,45.3],[15,44.5],[16,43.5],[17.5,42.9],[18.5,42.4],[19.4,41.8],[19.4,40.5],[20,39.7],[20.7,38.9],[21.1,38.35],[21.35,37.9],[21.6,37],[21.9,36.75],[22.4,36.45],[22.6,36.8],[23.15,36.45],[23.1,37.3],[23.2,37.8],[24.05,37.65],[24,38.2],[23.3,38.7],[22.9,39.3],[23.3,39.9],[22.6,40.5],[23.4,40.3],[23.8,39.95],[24.4,40.9],[26,40.8],[26.2,40.3],[26.7,40.4],[27.5,40.9],[29,41.1],[28,41.9],[28.6,43.4],[29.6,45],[30.5,46]],
+ [[29.2,41.1],[31.5,41.2],[33.5,42],[35.2,42],[36.6,41.3],[38,41],[38,29],[8,29],[8,36.9],[9,37.1],[10.2,37.2],[11.1,37],[10.6,36.4],[10.9,35.6],[10.1,33.9],[11.5,33.1],[13.2,32.9],[15.2,32.3],[17.5,30.9],[19.2,30.3],[20,31],[20.1,32.2],[22,32.9],[23.1,32.6],[24,32],[25.2,31.6],[27.2,31.35],[28.9,30.9],[30,31.2],[31,31.5],[32.3,31.25],[33.2,31.05],[34.2,31.3],[34.45,31.5],[34.75,32.05],[34.9,32.5],[35,32.8],[35.2,33.27],[35.37,33.56],[35.5,33.9],[35.9,34.6],[35.75,35.4],[35.95,35.9],[36.2,36.3],[35.8,36.6],[34.9,36.75],[34,36.4],[32.8,36.05],[31.8,36.5],[30.6,36.85],[30.4,36.3],[29.6,36.15],[29.1,36.6],[28.3,36.8],[27.37,36.69],[27.3,37],[27.2,37.7],[26.4,38.3],[26.8,38.9],[26.2,39.5],[26.7,40],[27.5,40.4]],
+ [[12.45,37.9],[13.3,38.2],[14.5,38.05],[15.55,38.25],[15.1,37.3],[15.3,36.7],[14.4,36.75],[13.6,37.25],[12.6,37.55]],
+ [[8.2,40.9],[9.2,41.2],[9.8,40.5],[9.6,39.2],[9,39],[8.4,39],[8.5,40]],[[8.6,42],[9.4,43],[9.55,42.1],[9.2,41.4],[8.8,41.6]],
+ [[32.3,35.05],[33,35.35],[34.55,35.65],[33.95,35.05],[33,34.6],[32.45,34.75]],
+ [[23.6,35.6],[24.1,35.55],[25.1,35.35],[25.75,35.3],[26.3,35.25],[26.2,35],[25,34.93],[24.7,34.95],[24,35.2],[23.55,35.25]],
+ [[27.75,36.4],[28.2,36.4],[28.1,35.95],[27.75,35.9]]];
+/* [nombre, lon, lat, desplazamiento del rótulo en x, y (en alturas de letra), cita] */
+const PARADAS=[["Cesarea",34.9,32.5,.6,.9,"27:1"],["Sidón",35.37,33.56,.7,-.3,"27:3"],["Mira",29.98,36.26,-.2,-1.1,"27:5"],["Gnido",27.37,36.69,-2.9,-1,"27:7"],["Buenos Puertos",24.8,34.93,-1.2,1.5,"27:8"],["Malta",14.4,35.9,-2.6,1.1,"28:1"],["Siracusa",15.29,37.07,.6,.5,"28:12"],["Regio",15.65,38.11,.7,-.2,"28:13"],["Puteoli",14.12,40.82,-3.6,.1,"28:13"],["Roma",12.5,41.9,-2.6,-.7,"28:16"]];
+const RUTA=[[34.9,32.5],[35.37,33.56],[34.9,35.9],[33.2,36.0],[31.5,35.9],[29.98,36.26],[28.6,36.2],[27.37,36.69],[26.6,35.6],[26.4,35.0],[24.8,34.93],[24.08,34.75],[22,34.4],[19.5,35.3],[17,35.0],[14.4,35.9],[15.29,37.07],[15.65,38.11],[15.2,39.3],[14.12,40.82],[12.5,41.9]];
+const PIX=RUTA.map((p,i)=>i);let mapaC=null;
+function mapaBase(){const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),mx=l=>W*(.04+.92*(l-8)/30),my=l=>H*(.1+.82*(46-l)/17);
+  let q=x.createRadialGradient(W*.5,H*.5,0,W*.5,H*.5,W*.7);q.addColorStop(0,"#bcd4d8");q.addColorStop(1,"#7fa3ad");x.fillStyle=q;x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(255,255,255,.18)";x.lineWidth=1;for(let i=0;i<70;i++){const yy=H*(.08+(i*.6180339)%1*.86),xx=W*((i*.37)%1);x.beginPath();x.moveTo(xx,yy);x.quadraticCurveTo(xx+W*.012,yy-H*.006,xx+W*.024,yy);x.stroke();}
+  for(const t of TIERRAS){x.beginPath();t.forEach((p,i)=>i?x.lineTo(mx(p[0]),my(p[1])):x.moveTo(mx(p[0]),my(p[1])));x.closePath();x.shadowColor="rgba(40,70,80,.5)";x.shadowBlur=H*.02;q=x.createLinearGradient(0,0,0,H);q.addColorStop(0,"#e9dcb6");q.addColorStop(1,"#d8c48f");x.fillStyle=q;x.fill();x.shadowBlur=0;x.strokeStyle="#7a6238";x.lineWidth=Math.max(1.5,H*.0028);x.lineJoin="round";x.stroke();}
+  x.fillStyle="#d8c48f";x.strokeStyle="#7a6238";x.beginPath();x.arc(mx(14.4),my(35.9),H*.007,0,7);x.fill();x.stroke();
+  x.fillStyle="rgba(90,70,40,.55)";x.font="italic "+Math.round(H*.03)+"px Georgia,serif";x.textAlign="center";[["ITALIA",12.6,43.2],["GRECIA",22.1,39.6],["ASIA MENOR",32,38.6],["CRETA",24.9,35.75],["CHIPRE",33.3,35.02],["ÁFRICA",24,30.2],["SICILIA",14.1,37.55]].forEach(n=>x.fillText(n[0],mx(n[1]),my(n[2])));
+  x.fillStyle="rgba(40,80,95,.6)";x.font="italic "+Math.round(H*.034)+"px Georgia,serif";x.fillText("M A R   M E D I T E R R Á N E O",mx(27.5),my(33.3));
+  /* rosa de los vientos */
+  const rx=W*.9,ry=H*.2,rr=H*.06;x.strokeStyle="#5a4526";x.fillStyle="#5a4526";x.lineWidth=2;x.beginPath();x.arc(rx,ry,rr*.6,0,7);x.stroke();for(let k=0;k<4;k++){const a=k*Math.PI/2;x.beginPath();x.moveTo(rx+Math.cos(a)*rr,ry+Math.sin(a)*rr);x.lineTo(rx+Math.cos(a+1.4)*rr*.16,ry+Math.sin(a+1.4)*rr*.16);x.lineTo(rx+Math.cos(a-1.4)*rr*.16,ry+Math.sin(a-1.4)*rr*.16);x.closePath();x.fill();}x.font="bold "+Math.round(H*.03)+"px Georgia,serif";x.fillText("N",rx,ry-rr*1.15);
+  return {c,mx,my};}
+function mapa(){if(!mapaC||mapaC.c.width!==W||mapaC.c.height!==H)mapaC=mapaBase();const {c,mx,my}=mapaC;g.setTransform(1,0,0,1,0,0);g.drawImage(c,0,0);
+  const P=RUTA.map(p=>[mx(p[0]),my(p[1])]);let tot=0;const L=[0];for(let i=1;i<P.length;i++){tot+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(tot);}
+  const av=cl((sceneT-1.2)/22,0,1)*tot;g.lineCap="round";g.lineJoin="round";
+  /* tramo de la tormenta, en otro color */
+  for(let pass=0;pass<2;pass++){g.beginPath();let on=false;for(let i=1;i<P.length;i++){if(L[i-1]>=av)break;const tor=i>=12&&i<=15;if(pass===0?tor:!tor)continue;const f=cl((av-L[i-1])/(L[i]-L[i-1]),0,1),x2=P[i-1][0]+(P[i][0]-P[i-1][0])*f,y2=P[i-1][1]+(P[i][1]-P[i-1][1])*f;g.moveTo(P[i-1][0],P[i-1][1]);g.lineTo(x2,y2);}
+    g.strokeStyle=pass?"#b0352a":"#23415f";g.lineWidth=H*.008;g.setLineDash(pass?[H*.02,H*.014]:[]);g.stroke();g.setLineDash([]);}
+  /* barquito en la punta */
+  let bi=1;while(bi<P.length-1&&L[bi]<av)bi++;const f=cl((av-L[bi-1])/(L[bi]-L[bi-1]||1),0,1),bx=P[bi-1][0]+(P[bi][0]-P[bi-1][0])*f,by=P[bi-1][1]+(P[bi][1]-P[bi-1][1])*f,bs=H*.022;
+  if(av<tot){g.fillStyle="#6a4526";g.beginPath();g.moveTo(bx-bs,by);g.quadraticCurveTo(bx,by+bs*.7,bx+bs,by);g.closePath();g.fill();g.fillStyle="#fff7e0";g.beginPath();g.moveTo(bx,by-bs*1.5);g.lineTo(bx+bs*.8,by-bs*.2);g.lineTo(bx,by-bs*.2);g.closePath();g.fill();g.strokeStyle="#3a2817";g.lineWidth=2;g.beginPath();g.moveTo(bx,by);g.lineTo(bx,by-bs*1.5);g.stroke();}
+  if(av>L[12]){g.fillStyle="#b0352a";g.font="bold italic "+Math.round(H*.034)+"px Georgia,serif";g.textAlign="center";g.fillText("14 días de tormenta",mx(19),my(33.9)+H*.045);}
+  /* paradas que van apareciendo */
+  const fs=H*.036;g.font="bold "+Math.round(fs)+"px Georgia,serif";g.textAlign="left";
+  PARADAS.forEach(pa=>{const x=mx(pa[1]),y=my(pa[2]);let d=1e9,li=0;P.forEach((p,i)=>{const dd=Math.hypot(p[0]-x,p[1]-y);if(dd<d){d=dd;li=i;}});if(L[li]>av+1)return;const ap=av>=tot?1:cl((av-L[li])/(H*.05)+.3,0,1);g.globalAlpha=ap;
+    g.fillStyle="#fff";g.beginPath();g.arc(x,y,H*.013,0,7);g.fill();g.fillStyle=pa[0]==="Roma"?"#b0352a":"#23415f";g.beginPath();g.arc(x,y,H*.009,0,7);g.fill();
+    const tx=x+pa[3]*fs,ty=y+pa[4]*fs;g.lineWidth=H*.008;g.strokeStyle="rgba(250,244,225,.92)";g.strokeText(pa[0],tx,ty);g.fillStyle="#2a1d0c";g.fillText(pa[0],tx,ty);g.globalAlpha=1;});
+  g.fillStyle="#2a1d0c";g.font="bold "+Math.round(H*.05)+"px Georgia,serif";g.textAlign="left";g.fillText("El viaje de Pablo a Roma",W*.045,H*.13);g.font="italic "+Math.round(H*.03)+"px Georgia,serif";g.fillText("Hechos 27 y 28 · mapa esquemático",W*.045,H*.17);}
+
 /* ======================= FONDOS FOTOGRÁFICOS ======================= */
 /* Imágenes realistas generadas con IA para cada escena. Si una no carga, esa escena usa el mar dibujado. */
-const FURL={"1": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_59e5378e-b6fd-4fb7-90e8-3c8c84dda705.jpeg", "2": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213811_b2367afe-98bc-4be2-9733-4b6c8930954a.jpeg", "3": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_3c88a56d-190e-4218-8a9e-daf0ee47b6ea.jpeg", "4": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_f8610742-af9c-4a71-ae46-b20eb6bfb85d.jpeg", "5": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213909_c1a15237-b456-4259-8eed-2564f72216d2.jpeg", "6": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213811_693a59c4-2fa7-4acf-9470-8a8c7e33a886.jpeg", "7": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_c0729cf3-4170-444e-b289-50d9f33efa36.jpeg", "8": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_ee86f466-3805-4476-9a78-d5f74ea3ec38.jpeg", "9": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_a6ff9592-e77f-402b-8812-94144065fe78.jpeg", "10": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_43d326b1-5d77-42c1-b476-9dbfae9d2905.jpeg"};
-const FMAP={portada:2,puerto:1,mar:2,viento:3,tormenta:4,deriva:5,amanecer:6,encallar:7,isla:8,serp:9,fin:10},FOTOS={};
+const FURL={"1": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_59e5378e-b6fd-4fb7-90e8-3c8c84dda705.jpeg", "2": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213811_b2367afe-98bc-4be2-9733-4b6c8930954a.jpeg", "3": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_3c88a56d-190e-4218-8a9e-daf0ee47b6ea.jpeg", "4": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_f8610742-af9c-4a71-ae46-b20eb6bfb85d.jpeg", "5": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213909_c1a15237-b456-4259-8eed-2564f72216d2.jpeg", "6": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213811_693a59c4-2fa7-4acf-9470-8a8c7e33a886.jpeg", "7": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_c0729cf3-4170-444e-b289-50d9f33efa36.jpeg", "8": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_ee86f466-3805-4476-9a78-d5f74ea3ec38.jpeg", "9": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_a6ff9592-e77f-402b-8812-94144065fe78.jpeg", "10": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_43d326b1-5d77-42c1-b476-9dbfae9d2905.jpeg", "11": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_071704_53bdd342-10f7-4cf3-9d4c-444e35907607.jpeg", "12": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_071704_457f93a6-3dec-490f-976c-829b616bf6f3.jpeg", "13": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_071703_b9b1d322-0ec0-470f-8ab6-2d6a58934fef.jpeg", "14": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_071704_12b26853-40d9-437b-8ec3-2ba2ee12981d.jpeg", "15": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_071703_e015fe6c-794d-410f-9a9e-5a9d02cd640a.jpeg", "16": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_071705_006fb3d5-a348-4b25-8c24-35484ae80ca7.jpeg", "17": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_071703_5da11d57-9aa8-49d5-b0e0-567eaadc9f6e.jpeg"};
+const FMAP={portada:2,puerto:1,mar:2,viento:3,tormenta:4,deriva:5,amanecer:6,encallar:7,isla:8,serp:9,salvo:10,via:11,roma:12,casa:13,juicio:14,incendio:15,calabozo:16,batalla:17,fin:17},FOTOS={};
 Object.keys(FMAP).forEach(id=>{const n=FMAP[id],fu=[FURL[n],"img/"+n+".jpg"],o={img:new Image(),ok:false,i:0};o.img.onload=()=>{o.ok=o.img.naturalWidth>0;};o.img.onerror=()=>{o.i++;if(o.i<fu.length)o.img.src=fu[o.i];};o.img.src=fu[0];FOTOS[id]=o;});
 function pinta(o,a){const im=o.img,r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;g.globalAlpha=a;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);g.globalAlpha=1;}
 const brasas=Array.from({length:40},()=>[Math.random(),Math.random(),Math.random()]);
-function vidaFoto(id){
+function vidaFoto(id){if(S[idx].tierra)return;
   /* sombras de nubes que pasan */
   const cx=((T*.03*(1+cur.wind*4))%1.6-.3)*W;let q=g.createRadialGradient(cx,H*.3,0,cx,H*.3,W*.5);q.addColorStop(0,"rgba(0,0,10,"+(.1+.12*cur.cdark)+")");q.addColorStop(1,"rgba(0,0,10,0)");g.fillStyle=q;g.fillRect(-W*.2,-H*.2,W*1.4,H*1.4);
   /* destellos del sol en el agua */
@@ -563,7 +644,7 @@ function ir(n){n=cl(n|0,0,S.length-1);if(n===destino()&&started)return;audio();c
   $("#name").textContent=s.name;$("#jump").value=String(n);$("#next").textContent=n===S.length-1?"Volver al inicio ▶":"Siguiente ▶";$("#fxS").style.display=s.id==="isla"?"":"none";$("#fxS").textContent="Serpiente";$("#fxV").style.display=VOCES[s.id]?"":"none";
   card.classList.remove("on");tr={to:n,t:0,done:false,hold:(capOn&&s.t)?2.0:.3};if(typeof estado==="function")setTimeout(estado,50);}
 function aplica(n){idx=n;sceneT=0;started=started||n>0;const s=S[idx];NUM.forEach(k=>cur[k]=s[k]);COL.forEach(k=>cur[k]=s[k].slice());cur.list=s.list||0;snake={p:0,to:0,burn:0};flash=0;shake=0;bigWave=0;
-  if(s.id==="portada")portada();else if(s.end){card.innerHTML='<div><h1>Todos llegaron<br>a salvo</h1><p>«…todos se salvaron saliendo a tierra» · Hechos 27:44</p></div>';setTimeout(()=>{if(S[idx].end)card.classList.add("on");},tr?tr.hold*1000+900:0);}
+  if(s.id==="portada")portada();else if(s.end){card.innerHTML='<div><h1>La corona<br>de justicia</h1><p>«Me está guardada la corona de justicia» · 2 Timoteo 4:8</p></div>';setTimeout(()=>{if(S[idx].end)card.classList.add("on");},tr?tr.hold*1000+900:0);}
   mezcla();musica(s.music||null);
   if(capOn&&s.t){const n8=idx;chap.querySelector("small").textContent="Capítulo "+n8;chap.querySelector("b").textContent=s.t;chap.querySelector("span").textContent=s.s;chap.classList.add("on");golpeCine(s);
     if(vozOn&&"speechSynthesis" in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.t+". "+s.s.replace(/·.*$/,""));u.lang="es-ES";u.rate=.92;speechSynthesis.speak(u);}catch(e){}}}

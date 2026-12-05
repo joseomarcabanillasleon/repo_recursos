@@ -159,11 +159,13 @@ document.addEventListener("DOMContentLoaded",()=>{document.body.className="ctl";
  ["15 · El calabozo","2 Timoteo 1:8; 2:9; 4:9-13, 21","Pablo fue encarcelado otra vez, ahora encadenado como un malhechor. Desde allí escribió su última carta a Timoteo: le pidió que fuera pronto, antes del invierno, y que le llevara su capa y sus libros. Y escribió: la palabra de Dios no está presa.","Apaga las luces del aula si puedes. Un chico lee 2 Timoteo 2:9."],
  ["16 · La buena batalla","2 Timoteo 4:6-8","La Biblia no cuenta cómo murió Pablo. Según la tradición cristiana antigua, fue condenado y ejecutado en Roma en tiempos de Nerón. Lo que sí tenemos son sus últimas palabras: «He peleado la buena batalla, he acabado la carrera, he guardado la fe».","Sin detalles de la ejecución. Leed juntos 2 Timoteo 4:7-8."],
  ["17 · El mapa","Hechos 27 y 28","Este fue todo el viaje: de Cesarea a Sidón, por Mira y Gnido hasta Buenos Puertos, en Creta. Allí empezó la tormenta que los arrastró catorce días hasta Malta. Tres meses después siguieron por Siracusa, Regio y Puteoli, y por tierra hasta Roma.","La ruta se dibuja sola en unos 20 segundos. Los chicos van diciendo cada lugar. El tramo rojo es la tormenta."],
- ["Final","2 Timoteo 4:8","Pablo no tuvo miedo, porque sabía en quién había creído. Le esperaba la corona de justicia, y no solo a él, sino a todos los que aman la venida de Jesús.","Música final. ¿Qué batalla me toca pelear a mí esta semana? Oración."]];
- const VZ=[0,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0];
+ ["Final","2 Timoteo 4:8","Pablo no tuvo miedo, porque sabía en quién había creído. Le esperaba la corona de justicia, y no solo a él, sino a todos los que aman la venida de Jesús.","Música final. ¿Qué batalla me toca pelear a mí esta semana? Oración."],
+ ["Concurso · Equipos","Plan del trimestre","Formamos equipos de 2 o de 4. Cada equipo elige un nombre de animal y tendrá su propia imagen. Cada sábado sumamos puntos juntos.","Suena la música del inicio. Los puntos aparecen uno a uno. Más que competir: participar, comprometernos y estar unidos."],
+ ["Concurso · Puntos","Plan del trimestre","Asistencia 5 · Respeto 10 · Participación 15 · Servicio 20 · Invitado 50. La premiación será en un desayuno al final del trimestre.","Las barras aparecen una a una (unos 10 segundos). Después, formar los equipos y elegir el animal."]];
+ const VZ=[0,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0];
  const guion=()=>"*El viaje de Pablo · Hechos 27 y 28, y 2 Timoteo*\n\n"+SC.map(x=>"*"+x[0]+"* ("+x[1]+")\n"+x[2]).join("\n\n");
  let code=(Q.get("codigo")||localStorage.getItem("vp-codigo")||"").toUpperCase(),link=null,st={i:0,sn:0,vol:1,cap:true,snd:true,au:false},last=0,net=0;
- const CORTO=["Portada","1 · Puerto","2 · Mar abierto","3 · Viento","4 · Tormenta","5 · A la deriva","6 · Amanece","7 · Encallamos","8 · La isla","9 · A salvo","10 · Camino","11 · Roma","12 · La casa","13 · El juicio","14 · Incendio","15 · Calabozo","16 · La batalla","17 · El mapa","Final"];
+ const CORTO=["Portada","1 · Puerto","2 · Mar abierto","3 · Viento","4 · Tormenta","5 · A la deriva","6 · Amanece","7 · Encallamos","8 · La isla","9 · A salvo","10 · Camino","11 · Roma","12 · La casa","13 · El juicio","14 · Incendio","15 · Calabozo","16 · La batalla","17 · El mapa","Final","Equipos","Puntos"];
  E.innerHTML='<div class="top"><input id="cc" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" value="'+code+'"><div class="st" id="cs"></div><button id="mB" aria-label="Ajustes">Ajustes</button></div><div class="warn" id="cw" hidden></div>'
   +'<div class="list" id="cl"></div>'
   +'<div class="now"><small><span id="cn"></span> · <span id="cr"></span></small><p id="ch"></p><p class="do" id="cd"></p></div>'
@@ -254,7 +256,13 @@ const S=[
   a:{wind:.03,rain:0,sea:.05,gull:0,creak:0,thunder:0,fire:0}},
  {id:"fin", name:"Final", t:"", s:"", tierra:true, music:"outro", end:true,
   skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
-  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}}
+  a:{wind:.04,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}},
+ {id:"plan1", name:"Concurso · Equipos", t:"El concurso de equipos", s:"Cada sábado, todos juntos", tierra:true, plan:1, music:"intro",
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:0,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}},
+ {id:"plan2", name:"Concurso · Puntos", t:"¿Cómo sumamos puntos?", s:"", tierra:true, plan:2,
+  skyT:[30,34,48],skyB:[90,84,80],seaT:[40,40,44],seaB:[14,14,18],sun:0,sunY:.3,cloud:.2,cdark:.2,amp:.2,speed:.4,tilt:0,rain:0,fog:0,dark:0,birds:0,harbor:0,land:0,beach:0,fire:0,foam:0,wind:.1,
+  a:{wind:0,rain:0,sea:0,gull:0,creak:0,thunder:0,fire:0}}
 ];
 const NUM=["sun","sunY","cloud","cdark","amp","speed","tilt","rain","fog","dark","birds","harbor","land","beach","fire","foam","wind"],COL=["skyT","skyB","seaT","seaB"];
 let idx=0,cur={},sceneT=0,T=0,started=false;
@@ -411,7 +419,7 @@ function frame(ts){const now=ts/1000,real=Math.min(.3,now-(frame.l||now)),dt=Mat
   const hz=H*.5;g.setTransform(1,0,0,1,0,0);if(GL&&!S[idx].tierra&&!(FOTOS[S[idx].id]&&FOTOS[S[idx].id].ok))g.clearRect(0,0,W,H);else{g.fillStyle="#000";g.fillRect(0,0,W,H);}
   const til=(Math.sin(T*.55)*cur.tilt+Math.sin(T*.93+1)*cur.tilt*.35+cur.list)*Math.PI/180,bob=Math.sin(T*.8)*H*.004*cur.tilt,sx=shake?(Math.sin(T*61)*shake*H*.02):0,sy=shake?(Math.cos(T*53)*shake*H*.02):0;
   g.translate(W/2+sx,H/2+bob+sy);const zm=1.14+bigWave*.03+Math.min(.07,sceneT*.0012);g.rotate(til);g.scale(zm,zm);g.translate(-W/2,-H/2);
-  const esMapa=!!S[idx].mapa,vid_=esMapa?null:(S[idx].id==="isla"&&snake.to>0&&snake.burn<.6?"serp":S[idx].id);if(vid_)vidCrea(vid_);vidPon(vid_&&(started||idx===0)?vid_:null);const conVid=!!vidAct;
+  const esMapa=!!(S[idx].mapa||S[idx].plan),vid_=esMapa?null:(S[idx].id==="isla"&&snake.to>0&&snake.burn<.6?"serp":S[idx].id);if(vid_)vidCrea(vid_);vidPon(vid_&&(started||idx===0)?vid_:null);const conVid=!!vidAct;
   if(conVid){const zz=1.06+Math.min(.05,sceneT*.001)+bigWave*.03;vidAct.v.style.transform="translate("+(sx/DPR)+"px,"+((bob+sy)/DPR)+"px) rotate("+(til*.45)+"rad) scale("+zz+")";g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);}
   const ft=FOTOS[S[idx].id],conFoto=!conVid&&!!(ft&&ft.ok);
   if(conVid){if(cur.fire>.05&&snake.burn>0&&snake.burn<1){g.fillStyle="rgba(255,170,60,"+.5*Math.sin(snake.burn*Math.PI)+")";g.fillRect(-W,-H,W*3,H*3);}}
@@ -426,7 +434,7 @@ function frame(ts){const now=ts/1000,real=Math.min(.3,now-(frame.l||now)),dt=Mat
     for(let pass=0;pass<3;pass++){g.strokeStyle=pass===0?"rgba(150,180,255,"+flash*.35+")":pass===1?"rgba(200,220,255,"+flash*.7+")":"rgba(255,255,250,"+flash+")";g.shadowColor="rgba(170,200,255,.9)";g.shadowBlur=pass===2?H*.02:H*.05;
       ramas.forEach((r,ri)=>{g.lineWidth=H*(pass===0?.022:pass===1?.009:.0035)*(ri?.5:1);g.beginPath();r.forEach((p,i)=>i?g.lineTo(p[0]*W,p[1]*H):g.moveTo(p[0]*W,p[1]*H));g.stroke();});}g.restore();}
   g.setTransform(1,0,0,1,0,0);
-  if(esMapa)mapa();
+  if(S[idx].mapa)mapa();else if(S[idx].plan)plan(S[idx].plan);
   if(!conFoto&&!conVid&&!S[idx].tierra)proa();
   if(cur.dark>.01&&((!conFoto&&!conVid)||S[idx].id==="portada"||S[idx].end)){g.fillStyle="rgba(0,0,6,"+cur.dark+")";g.fillRect(0,0,W,H);}
   if(flash>0){g.fillStyle="rgba(230,240,255,"+flash*(GL?.28:.6)+")";g.fillRect(0,0,W,H);}
@@ -483,6 +491,24 @@ addEventListener("resize",glSize);glSize();
 function glDraw(roll,offx,offy){const gl=GL,f=(n,v)=>gl.uniform1f(U[n],v),v3=(n,c)=>gl.uniform3f(U[n],c[0]/255,c[1]/255,c[2]/255);
   gl.uniform2f(U.uRes,glc.width,glc.height);gl.uniform2f(U.uOff,offx,offy);f("uT",T);f("uWt",waveT);f("uSun",cur.sun);f("uSunY",cur.sunY);f("uCloud",cur.cloud);f("uCDark",cur.cdark);f("uAmp",cur.amp*(1+bigWave*.9));f("uSpeed",cur.speed);
   f("uFog",cur.fog);f("uLand",cur.land);f("uFlash",flash);f("uRoll",roll);f("uWind",cur.wind);f("uFoam",cur.foam);v3("uSkyT",cur.skyT);v3("uSkyB",cur.skyB);v3("uSeaT",cur.seaT);v3("uSeaB",cur.seaB);gl.drawArrays(gl.TRIANGLES,0,3);}
+
+/* ======================= PLAN DEL CONCURSO ======================= */
+function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+function plan(k){const tt=performance.now()/1000;g.setTransform(1,0,0,1,0,0);let q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,"#12284a");q.addColorStop(1,"#0a1428");g.fillStyle=q;g.fillRect(0,0,W,H);
+  const CC=["#ffd166","#ef476f","#06d6a0","#4cc9f0","#ff9f1c"];
+  for(let i=0;i<46;i++){const a=(i*.6180339)%1,b=(i*.754877)%1,y=((b+tt*.018*(.5+a))%1)*H,x=a*W+Math.sin(tt*.7+i)*W*.012;g.globalAlpha=.35;g.fillStyle=CC[i%5];g.save();g.translate(x,y);g.rotate(tt*(.4+a)+i);g.fillRect(-H*.008,-H*.004,H*.016,H*.008);g.restore();}g.globalAlpha=1;
+  const ap=t0=>cl((sceneT-t0)/.7,0,1),es=v=>1-Math.pow(1-v,3);
+  g.textAlign="center";g.fillStyle="#ffd166";g.font="bold "+Math.round(H*.085)+"px Georgia,serif";g.fillText(k===1?"El concurso de equipos":"¿Cómo sumamos puntos?",W*.5,H*.2);
+  if(k===1){const T=[["2 o 4","Equipos de 2 o de 4"],["?","Un nombre de animal para el equipo"],["★","Cada equipo tendrá su propia imagen"],["+","Cada sábado sumamos puntos juntos"]];
+    T.forEach((r,i)=>{const a=es(ap(1.2+i*1.6));if(a<=0)return;const y=H*(.29+i*.135),x=W*.16,w=W*.68,h=H*.11;g.globalAlpha=a;g.save();g.translate((1-a)*-W*.06,0);rrect(x,y,w,h,h*.3);g.fillStyle="rgba(255,255,255,.1)";g.fill();g.strokeStyle=CC[i%5];g.lineWidth=H*.004;g.stroke();
+      g.fillStyle=CC[i%5];g.beginPath();g.arc(x+h*.75,y+h*.5,h*.38,0,7);g.fill();g.fillStyle="#0a1428";g.font="bold "+Math.round(h*(r[0].length>1?.3:.5))+"px Georgia,serif";g.textAlign="center";g.fillText(r[0],x+h*.75,y+h*(r[0].length>1?.6:.67));
+      g.fillStyle="#fff";g.textAlign="left";g.font=Math.round(h*.42)+"px Georgia,serif";g.fillText(r[1],x+h*1.4,y+h*.64);g.restore();g.globalAlpha=1;});
+    const a=ap(8.5);g.globalAlpha=a;g.textAlign="center";g.fillStyle="#ffd166";g.font="italic "+Math.round(H*.045)+"px Georgia,serif";g.fillText("Más que competir: participar, comprometernos y estar unidos",W*.5,H*.9);g.globalAlpha=1;}
+  else{const T=[["Asistencia",5],["Respeto",10],["Participación",15],["Servicio",20],["Invitado",50]];
+    T.forEach((r,i)=>{const a=es(ap(1.2+i*1.5));if(a<=0)return;const y=H*(.27+i*.108),h=H*.085,x=W*.37,wm=W*.45,w=Math.max(h,wm*r[1]/50*a);g.globalAlpha=Math.min(1,a*2);
+      g.fillStyle="#fff";g.textAlign="right";g.font=Math.round(h*.56)+"px Georgia,serif";g.fillText(r[0],x-W*.02,y+h*.68);rrect(x,y,w,h,h*.3);g.fillStyle=CC[i];g.fill();
+      g.fillStyle=i===4?"#0a1428":"#fff";g.textAlign="left";g.font="bold "+Math.round(h*.62)+"px Georgia,serif";if(i===4)g.fillText("+"+Math.round(r[1]*a),x+w-h*1.5,y+h*.7);else g.fillText("+"+Math.round(r[1]*a),x+w+W*.012,y+h*.7);g.globalAlpha=1;});
+    const a=ap(9.5);g.globalAlpha=a;g.textAlign="center";g.fillStyle="#ffd166";g.font="bold "+Math.round(H*.05)+"px Georgia,serif";g.fillText("Premiación: un desayuno al final del trimestre",W*.5,H*.9);g.globalAlpha=1;}}
 
 /* ======================= MAPA DEL VIAJE ======================= */
 /* Mapa esquemático del Mediterráneo (costas simplificadas) con la ruta de Hechos 27 y 28. */

@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.body.className="ctl";
  ["17 · El mapa","Hechos 27 y 28","Este fue todo el viaje: de Cesarea a Sidón, por Mira y Gnido hasta Buenos Puertos, en Creta. Allí empezó la tormenta que los arrastró catorce días hasta Malta. Tres meses después siguieron por Siracusa, Regio y Puteoli, y por tierra hasta Roma.","La ruta se dibuja sola en unos 20 segundos. Los chicos van diciendo cada lugar. El tramo rojo es la tormenta."],
  ["Final","2 Timoteo 4:8","Pablo no tuvo miedo, porque sabía en quién había creído. Le esperaba la corona de justicia, y no solo a él, sino a todos los que aman la venida de Jesús.","Música final. ¿Qué batalla me toca pelear a mí esta semana? Oración."],
  ["Concurso · Equipos","Plan del trimestre","Formamos equipos de 2 o de 4. Cada equipo elige un nombre de animal y tendrá su propia imagen. Cada sábado sumamos puntos juntos.","Suena la música del inicio. Los puntos aparecen uno a uno. Más que competir: participar, comprometernos y estar unidos."],
- ["Concurso · Puntos","Plan del trimestre","Asistencia 5 · Respeto 10 · Participación 15 · Servicio 20 · Invitado 50. La premiación será en un desayuno al final del trimestre.","Las barras aparecen una a una (unos 10 segundos). Después, formar los equipos y elegir el animal."]];
+ ["Concurso · Puntos","Plan del trimestre","Asistencia 5 · Respeto 10 · Participación 15 · Servicio 20 · Invitado 50 · Desafío del mes 100 (lo definimos en clase). La premiación será en un desayuno al final del trimestre.","Las barras aparecen una a una (unos 12 segundos). Después, formar los equipos y elegir el animal."]];
  const VZ=[0,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0];
  const guion=()=>"*El viaje de Pablo · Hechos 27 y 28, y 2 Timoteo*\n\n"+SC.map(x=>"*"+x[0]+"* ("+x[1]+")\n"+x[2]).join("\n\n");
  let code=(Q.get("codigo")||localStorage.getItem("vp-codigo")||"").toUpperCase(),link=null,st={i:0,sn:0,vol:1,cap:true,snd:true,au:false},last=0,net=0;
@@ -495,7 +495,7 @@ function glDraw(roll,offx,offy){const gl=GL,f=(n,v)=>gl.uniform1f(U[n],v),v3=(n,
 /* ======================= PLAN DEL CONCURSO ======================= */
 function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function plan(k){const tt=performance.now()/1000;g.setTransform(1,0,0,1,0,0);let q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,"#12284a");q.addColorStop(1,"#0a1428");g.fillStyle=q;g.fillRect(0,0,W,H);
-  const CC=["#ffd166","#ef476f","#06d6a0","#4cc9f0","#ff9f1c"];
+  const CC=["#ffd166","#ef476f","#06d6a0","#4cc9f0","#ff9f1c","#b388ff"];
   for(let i=0;i<46;i++){const a=(i*.6180339)%1,b=(i*.754877)%1,y=((b+tt*.018*(.5+a))%1)*H,x=a*W+Math.sin(tt*.7+i)*W*.012;g.globalAlpha=.35;g.fillStyle=CC[i%5];g.save();g.translate(x,y);g.rotate(tt*(.4+a)+i);g.fillRect(-H*.008,-H*.004,H*.016,H*.008);g.restore();}g.globalAlpha=1;
   const ap=t0=>cl((sceneT-t0)/.7,0,1),es=v=>1-Math.pow(1-v,3);
   g.textAlign="center";g.fillStyle="#ffd166";g.font="bold "+Math.round(H*.085)+"px Georgia,serif";g.fillText(k===1?"El concurso de equipos":"¿Cómo sumamos puntos?",W*.5,H*.2);
@@ -504,11 +504,11 @@ function plan(k){const tt=performance.now()/1000;g.setTransform(1,0,0,1,0,0);let
       g.fillStyle=CC[i%5];g.beginPath();g.arc(x+h*.75,y+h*.5,h*.38,0,7);g.fill();g.fillStyle="#0a1428";g.font="bold "+Math.round(h*(r[0].length>1?.3:.5))+"px Georgia,serif";g.textAlign="center";g.fillText(r[0],x+h*.75,y+h*(r[0].length>1?.6:.67));
       g.fillStyle="#fff";g.textAlign="left";g.font=Math.round(h*.42)+"px Georgia,serif";g.fillText(r[1],x+h*1.4,y+h*.64);g.restore();g.globalAlpha=1;});
     const a=ap(8.5);g.globalAlpha=a;g.textAlign="center";g.fillStyle="#ffd166";g.font="italic "+Math.round(H*.045)+"px Georgia,serif";g.fillText("Más que competir: participar, comprometernos y estar unidos",W*.5,H*.9);g.globalAlpha=1;}
-  else{const T=[["Asistencia",5],["Respeto",10],["Participación",15],["Servicio",20],["Invitado",50]];
-    T.forEach((r,i)=>{const a=es(ap(1.2+i*1.5));if(a<=0)return;const y=H*(.27+i*.108),h=H*.085,x=W*.37,wm=W*.45,w=Math.max(h,wm*r[1]/50*a);g.globalAlpha=Math.min(1,a*2);
+  else{const T=[["Asistencia",5],["Respeto",10],["Participación",15],["Servicio",20],["Invitado",50],["Desafío del mes",100]];
+    T.forEach((r,i)=>{const a=es(ap(1.2+i*1.5));if(a<=0)return;const y=H*(.26+i*.097),h=H*.076,x=W*.37,wm=W*.5,w=Math.max(h,wm*r[1]/100*a),den=r[1]>=50;g.globalAlpha=Math.min(1,a*2);
       g.fillStyle="#fff";g.textAlign="right";g.font=Math.round(h*.56)+"px Georgia,serif";g.fillText(r[0],x-W*.02,y+h*.68);rrect(x,y,w,h,h*.3);g.fillStyle=CC[i];g.fill();
-      g.fillStyle=i===4?"#0a1428":"#fff";g.textAlign="left";g.font="bold "+Math.round(h*.62)+"px Georgia,serif";if(i===4)g.fillText("+"+Math.round(r[1]*a),x+w-h*1.5,y+h*.7);else g.fillText("+"+Math.round(r[1]*a),x+w+W*.012,y+h*.7);g.globalAlpha=1;});
-    const a=ap(9.5);g.globalAlpha=a;g.textAlign="center";g.fillStyle="#ffd166";g.font="bold "+Math.round(H*.05)+"px Georgia,serif";g.fillText("Premiación: un desayuno al final del trimestre",W*.5,H*.9);g.globalAlpha=1;}}
+      g.fillStyle=den?"#0a1428":"#fff";g.textAlign="left";g.font="bold "+Math.round(h*.62)+"px Georgia,serif";if(den)g.fillText("+"+Math.round(r[1]*a),x+w-h*(r[1]>99?2:1.5),y+h*.7);else g.fillText("+"+Math.round(r[1]*a),x+w+W*.012,y+h*.7);g.globalAlpha=1;});
+    const a=ap(11);g.globalAlpha=a;g.textAlign="center";g.fillStyle="#ffd166";g.font="bold "+Math.round(H*.045)+"px Georgia,serif";g.fillText("Premiación: un desayuno al final del trimestre",W*.5,H*.915);g.globalAlpha=1;}}
 
 /* ======================= MAPA DEL VIAJE ======================= */
 /* Mapa esquemático del Mediterráneo (costas simplificadas) con la ruta de Hechos 27 y 28. */

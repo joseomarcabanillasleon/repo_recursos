@@ -56,26 +56,33 @@ body.proy #bar{display:none}
 .modes a{pointer-events:auto;font:700 clamp(13px,1.3vw,18px) system-ui,sans-serif;color:#fff;background:rgba(10,20,40,.6);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.5em 1.1em;text-decoration:none}
 /* mando */
 body.ctl{overflow:auto;background:#0d1524;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;user-select:none}
-body.ctl canvas,body.ctl #cap,body.ctl #card,body.ctl #bar{display:none}
-#ctl{max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 12px 28px;color:#eef2f8}
-#ctl h1{font:800 20px system-ui,sans-serif;margin:0 0 8px}
-#ctl .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
-#ctl input{font:800 22px system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;width:5.2em;text-align:center;padding:8px;border-radius:12px;border:2px solid #4b5b78;background:#16213a;color:#fff}
-#ctl .st{flex:1;font-weight:800;font-size:14px;padding:9px 12px;border-radius:12px;background:#3a2a12;color:#ffd58a}
+body.ctl canvas,body.ctl #cap,body.ctl #card,body.ctl #bar,body.ctl .lb,body.ctl #fade,body.ctl #chap,body.ctl #vid{display:none}
+body.ctl{overflow:hidden}
+#ctl{max-width:560px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:7px;padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));color:#eef2f8}
+#ctl .row{display:flex;gap:7px;align-items:stretch}
+#ctl .top{display:flex;gap:7px;align-items:stretch}
+#ctl input{font:800 17px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;width:5em;text-align:center;padding:6px;border-radius:11px;border:2px solid #4b5b78;background:#16213a;color:#fff}
+#ctl .st{flex:1;display:flex;align-items:center;font-weight:800;font-size:13px;padding:6px 10px;border-radius:11px;background:#3a2a12;color:#ffd58a}
 #ctl .st.ok{background:#123a22;color:#8ff0b0}
-#ctl .now{background:#16213a;border:1px solid #33435f;border-radius:16px;padding:12px 14px;margin:10px 0}
-#ctl .now small{color:#9fb0cc;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
-#ctl .now b{display:block;font-size:22px;margin:2px 0 4px}
-#ctl .now p{margin:0;color:#e3eaf6;font-size:17px;line-height:1.42}
-#ctl .now p.do{margin-top:9px;padding-top:9px;border-top:1px solid #33435f;color:#ffd58a;font-size:14.5px;font-weight:700}
-#ctl button{font:800 16px system-ui,sans-serif;border-radius:14px;border:1px solid #3d4d6b;background:#1b2942;color:#fff;padding:14px 10px;min-height:54px;cursor:pointer;flex:1}
+#ctl button{font:800 15px system-ui,sans-serif;border-radius:12px;border:1px solid #3d4d6b;background:#1b2942;color:#fff;padding:8px;min-height:44px;cursor:pointer;flex:1}
 #ctl button:active{transform:scale(.97);filter:brightness(1.3)}
-#ctl .next{background:#FFD45A;color:#221A05;border-color:#FFD45A;font-size:22px;min-height:76px;flex:2.2}
-#ctl .fx{background:#6a2a22;border-color:#93463b}
-#ctl .list button{flex:none;width:100%;text-align:left;margin:3px 0;min-height:46px;padding:10px 14px;font-size:15px}
-#ctl .list button.on{background:#27508c;border-color:#6fa2ee}
-#ctl h2{font:800 12px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fb0cc;margin:16px 0 4px}
-#ctl .warn{background:#4a1f1a;color:#ffc9bf;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:700;margin:8px 0}
+#ctl #mB{flex:none;font-size:13px;min-height:0;padding:6px 10px}
+#ctl .list{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#ctl .list button{min-height:0;height:clamp(32px,5.2vh,44px);padding:0 10px;text-align:left;font-size:clamp(13px,1.9vh,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ctl .list button.on{background:#FFD45A;color:#221A05;border-color:#FFD45A}
+#ctl .now{flex:1;min-height:0;overflow:auto;background:#16213a;border:1px solid #33435f;border-radius:14px;padding:9px 12px}
+#ctl .now small{color:#9fb0cc;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:11px}
+#ctl .now p{margin:4px 0 0;color:#e3eaf6;font-size:clamp(14px,2.1vh,17px);line-height:1.38}
+#ctl .now p.do{margin-top:7px;padding-top:7px;border-top:1px solid #33435f;color:#ffd58a;font-size:clamp(13px,1.9vh,15px);font-weight:700}
+#ctl .fx{background:#6a2a22;border-color:#93463b;font-size:14px;padding:6px 4px}
+#ctl .nav button{min-height:clamp(56px,9vh,76px)}
+#ctl .next{background:#FFD45A;color:#221A05;border-color:#FFD45A;font-size:21px;flex:2.2}
+#ctl .warn{background:#4a1f1a;color:#ffc9bf;border-radius:11px;padding:7px 10px;font-size:13px;font-weight:700}
+#ctl h2{font:800 12px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9fb0cc;margin:12px 0 6px}
+#sheet{position:fixed;inset:0;background:rgba(3,7,14,.78);display:grid;place-items:end center;z-index:9}
+#sheet[hidden]{display:none}
+#sheet .in{width:min(560px,100%);background:#16213a;border-radius:18px 18px 0 0;padding:6px 14px max(16px,env(safe-area-inset-bottom))}
+#sheet p{color:#8fa0bc;font-size:13px;line-height:1.4;margin:12px 0}
 </style>
 </head>
 <body>
@@ -146,18 +153,19 @@ document.addEventListener("DOMContentLoaded",()=>{document.body.className="ctl";
  const VZ=[0,1,0,1,1,1,1,1,1,0];
  const guion=()=>"*El viaje de Pablo · Hechos 27 y 28*\n\n"+SC.map(x=>"*"+x[0]+"* ("+x[1]+")\n"+x[2]).join("\n\n");
  let code=(Q.get("codigo")||localStorage.getItem("vp-codigo")||"").toUpperCase(),link=null,st={i:0,sn:0,vol:1,cap:true,snd:true,au:false},last=0,net=0;
- E.innerHTML='<h1>Mando · El viaje de Pablo</h1><div class="row"><input id="cc" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" value="'+code+'"><div class="st" id="cs">Escribe el código que sale en la pantalla</div></div><div class="warn" id="cw" hidden></div>'
-  +'<div class="now"><small>En pantalla · <span id="cr"></span></small><b id="cn"></b><p id="ch"></p><p class="do" id="cd"></p></div><div class="row"><button id="cp">◀ Atrás</button><button class="next" id="cx">Siguiente ▶</button></div>'
-  +'<h2>Efectos en directo</h2><div class="row"><button class="fx" id="fT">Trueno</button><button class="fx" id="fO">Ola grande</button><button class="fx" id="fS">Serpiente</button><button class="fx" id="fV">Voces</button></div>'
-  +'<h2>Guion para compartir</h2><div class="row"><button id="gS">Compartir el relato</button><button id="gC">Copiar</button></div>'
-  +'<h2>Ir a una escena</h2><div class="list" id="cl"></div><h2>Ajustes de la pantalla</h2><div class="row"><button id="sV"></button><button id="sC"></button><button id="sS"></button></div>'
-  +'<p style="color:#8090ac;font-size:13px;line-height:1.4;margin-top:16px">En la pantalla grande abre la misma página en «modo proyección» y toca una vez «Activar sonido». Después todo se maneja desde aquí.</p>';
- const $=id=>document.getElementById(id);$("cl").innerHTML=SC.map((s,i)=>'<button data-i="'+i+'">'+s[0]+'</button>').join("");
- function paint(){const ok=Date.now()-last<7000;$("cs").className="st"+(ok?" ok":"");$("cs").textContent=!code||code.length<4?"Escribe el código que sale en la pantalla":ok?"Conectado con la pantalla":net?"Buscando la pantalla…":"Conectando…";
-  $("cn").textContent=SC[st.i][0];$("cr").textContent=SC[st.i][1];$("ch").textContent=SC[st.i][2];$("cd").textContent="Hacemos: "+SC[st.i][3];$("fV").style.display=VZ[st.i]?"":"none";document.querySelectorAll("#cl button").forEach((b,i)=>b.classList.toggle("on",i===st.i));
+ const CORTO=["Portada","1 · Puerto","2 · Mar abierto","3 · Viento","4 · Tormenta","5 · A la deriva","6 · Amanece","7 · Encallamos","8 · La isla","Final"];
+ E.innerHTML='<div class="top"><input id="cc" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" value="'+code+'"><div class="st" id="cs"></div><button id="mB" aria-label="Ajustes">Ajustes</button></div><div class="warn" id="cw" hidden></div>'
+  +'<div class="list" id="cl"></div>'
+  +'<div class="now"><small><span id="cn"></span> · <span id="cr"></span></small><p id="ch"></p><p class="do" id="cd"></p></div>'
+  +'<div class="row fxr"><button class="fx" id="fT">Trueno</button><button class="fx" id="fO">Ola grande</button><button class="fx" id="fS">Serpiente</button><button class="fx" id="fV">Voces</button></div>'
+  +'<div class="row nav"><button id="cp">◀ Atrás</button><button class="next" id="cx">Siguiente ▶</button></div>'
+  +'<div id="sheet" hidden><div class="in"><h2>Ajustes de la pantalla</h2><div class="row"><button id="sV"></button><button id="sC"></button><button id="sS"></button></div><h2>Relato para compartir</h2><div class="row"><button id="gS">Compartir el relato</button><button id="gC">Copiar</button></div><p>En la pantalla grande abre la misma página en «modo proyección» y toca una vez «Activar sonido». Después todo se maneja desde aquí.</p><div class="row"><button id="mX" class="next" style="min-height:52px;font-size:17px">Cerrar</button></div></div></div>';
+ const $=id=>document.getElementById(id);$("cl").innerHTML=CORTO.map((n,i)=>'<button data-i="'+i+'">'+n+'</button>').join("");$("mB").onclick=()=>{$("sheet").hidden=false;};$("mX").onclick=()=>{$("sheet").hidden=true;};$("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").hidden=true;};
+ function paint(){const ok=Date.now()-last<7000;$("cs").className="st"+(ok?" ok":"");$("cs").textContent=!code||code.length<4?"Pon el código de la pantalla":ok?"Conectado":net?"Buscando la pantalla…":"Conectando…";
+  $("cn").textContent=CORTO[st.i];$("cr").textContent=SC[st.i][1];$("ch").textContent=SC[st.i][2];$("cd").textContent="Hacemos: "+SC[st.i][3];$("fV").style.display=VZ[st.i]?"":"none";document.querySelectorAll("#cl button").forEach((b,i)=>b.classList.toggle("on",i===st.i));
   $("fS").style.display=st.i===8?"":"none";$("fS").textContent=st.sn?"Al fuego":"Serpiente";$("cx").textContent=st.i===SC.length-1?"Volver al inicio ▶":"Siguiente ▶";
   $("sV").textContent="Volumen: "+["bajo","medio","alto"][st.vol];$("sC").textContent="Rótulos: "+(st.cap?"sí":"no");$("sS").textContent="Sonido: "+(st.snd?"sí":"no");
-  const w=$("cw");if(ok&&!st.au&&st.snd){w.hidden=false;w.textContent="La pantalla aún no tiene el sonido activado: toca «Activar sonido» en ese aparato.";}else w.hidden=true;}
+  const w=$("cw");if(ok&&!st.au&&st.snd){w.hidden=false;w.textContent="Falta tocar «Activar sonido» en la pantalla grande.";}else w.hidden=true;}
  function join(){if(link){link.close();link=null;}last=0;if(code.length===4){localStorage.setItem("vp-codigo",code);link=VPLink(code,m=>{if(m.t==="st"){st=m.s;last=Date.now();paint();}},n=>{net=n;paint();});setTimeout(()=>send({a:"hola"}),600);}paint();}
  function send(c){if(link)link.send(Object.assign({t:"cmd"},c));if(navigator.vibrate)navigator.vibrate(12);}
  $("cc").oninput=e=>{code=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");e.target.value=code;join();};
@@ -438,7 +446,7 @@ function glDraw(roll,offx,offy){const gl=GL,f=(n,v)=>gl.uniform1f(U[n],v),v3=(n,
 
 /* ======================= FONDOS FOTOGRÁFICOS ======================= */
 /* Imágenes realistas generadas con IA para cada escena. Si una no carga, esa escena usa el mar dibujado. */
-const FURL={"1": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213703_2f4a3d5b-9361-496f-ae55-10ae4b2b9aac.jpeg", "2": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213811_b2367afe-98bc-4be2-9733-4b6c8930954a.jpeg", "3": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213811_34987aa1-7484-42fc-9d43-a7fa5d5854ea.jpeg", "4": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213809_08788252-e346-4ca7-9a2f-ebdcd7d69665.jpeg", "5": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213909_c1a15237-b456-4259-8eed-2564f72216d2.jpeg", "6": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213811_693a59c4-2fa7-4acf-9470-8a8c7e33a886.jpeg", "7": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_c0729cf3-4170-444e-b289-50d9f33efa36.jpeg", "8": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_36ee27b8-0689-44a6-93ee-07542b07eb6c.jpeg", "9": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_a6ff9592-e77f-402b-8812-94144065fe78.jpeg", "10": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_f6242c5b-a336-4da0-8052-9e87599e7ade.jpeg"};
+const FURL={"1": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_59e5378e-b6fd-4fb7-90e8-3c8c84dda705.jpeg", "2": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213811_b2367afe-98bc-4be2-9733-4b6c8930954a.jpeg", "3": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_3c88a56d-190e-4218-8a9e-daf0ee47b6ea.jpeg", "4": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_f8610742-af9c-4a71-ae46-b20eb6bfb85d.jpeg", "5": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213909_c1a15237-b456-4259-8eed-2564f72216d2.jpeg", "6": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213811_693a59c4-2fa7-4acf-9470-8a8c7e33a886.jpeg", "7": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_c0729cf3-4170-444e-b289-50d9f33efa36.jpeg", "8": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_ee86f466-3805-4476-9a78-d5f74ea3ec38.jpeg", "9": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261204_213810_a6ff9592-e77f-402b-8812-94144065fe78.jpeg", "10": "https://d8j0ntlcm91z4.cloudfront.net/user_3KauSM6JZS3iWpMgsHOkINf9qCl/hf_20261205_000952_43d326b1-5d77-42c1-b476-9dbfae9d2905.jpeg"};
 const FMAP={portada:2,puerto:1,mar:2,viento:3,tormenta:4,deriva:5,amanecer:6,encallar:7,isla:8,serp:9,fin:10},FOTOS={};
 Object.keys(FMAP).forEach(id=>{const n=FMAP[id],fu=[FURL[n],"img/"+n+".jpg"],o={img:new Image(),ok:false,i:0};o.img.onload=()=>{o.ok=o.img.naturalWidth>0;};o.img.onerror=()=>{o.i++;if(o.i<fu.length)o.img.src=fu[o.i];};o.img.src=fu[0];FOTOS[id]=o;});
 function pinta(o,a){const im=o.img,r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;g.globalAlpha=a;g.drawImage(im,(W-w)/2,(H-h)/2,w,h);g.globalAlpha=1;}
@@ -464,9 +472,9 @@ function vidCrea(id){if(VIDS[id]||!FMAP[id])return VIDS[id];const n=FMAP[id],fu=
 function vidDesbloquea(){if(vidListo)return;vidListo=true;Object.keys(FMAP).forEach(id=>{const o=vidCrea(id);if(o){try{o.v.muted=true;const p=o.v.play();if(p&&p.then)p.then(()=>{if(vidAct!==o){o.v.pause();}o.v.muted=false;}).catch(()=>{o.v.muted=false;});}catch(e){}}});}
 function vidPon(id){const o=id?vidCrea(id):null,usar=o&&o.ok?o:null;if(usar===vidAct)return;const ant=vidAct;vidAct=usar;
   if(ant){ant.v.classList.remove("on");setTimeout(()=>{if(vidAct!==ant)ant.v.pause();},900);}
-  if(usar){usar.v.volume=sndOn?Math.min(1,VOL[vol][1]*1.4):0;usar.v.muted=!sndOn;try{usar.v.currentTime=0;}catch(e){}const p=usar.v.play();if(p&&p.catch)p.catch(()=>{usar.v.muted=true;usar.v.play().catch(()=>{});});usar.v.classList.add("on");}
+  if(usar){usar.v.volume=sndOn?Math.min(1,VOL[vol][1]*1.0):0;usar.v.muted=!sndOn;try{usar.v.currentTime=0;}catch(e){}const p=usar.v.play();if(p&&p.catch)p.catch(()=>{usar.v.muted=true;usar.v.play().catch(()=>{});});usar.v.classList.add("on");}
   if(typeof mezcla==="function")mezcla();}
-function vidVol(){if(vidAct){vidAct.v.volume=sndOn?Math.min(1,VOL[vol][1]*1.4):0;vidAct.v.muted=!sndOn;}}
+function vidVol(){if(vidAct){vidAct.v.volume=sndOn?Math.min(1,VOL[vol][1]*1.0):0;vidAct.v.muted=!sndOn;}}
 
 /* ======================= SONIDO ======================= */
 let ac=null,out=null,master=null,rev=null,marron=null,blanco=null,gota=null,L={},sndOn=true,vol=1,mudo=null,musicG=null,stingG=null,musicT=null,musicKind=null;
@@ -553,7 +561,7 @@ let tr=null;const fadeEl=$("#fade"),chap=$("#chap");
 const destino=()=>tr?tr.to:idx;
 function ir(n){n=cl(n|0,0,S.length-1);if(n===destino()&&started)return;audio();const s=S[n];
   $("#name").textContent=s.name;$("#jump").value=String(n);$("#next").textContent=n===S.length-1?"Volver al inicio ▶":"Siguiente ▶";$("#fxS").style.display=s.id==="isla"?"":"none";$("#fxS").textContent="Serpiente";$("#fxV").style.display=VOCES[s.id]?"":"none";
-  card.classList.remove("on");tr={to:n,t:0,done:false,hold:(capOn&&s.t)?2.6:.3};if(typeof estado==="function")setTimeout(estado,50);}
+  card.classList.remove("on");tr={to:n,t:0,done:false,hold:(capOn&&s.t)?2.0:.3};if(typeof estado==="function")setTimeout(estado,50);}
 function aplica(n){idx=n;sceneT=0;started=started||n>0;const s=S[idx];NUM.forEach(k=>cur[k]=s[k]);COL.forEach(k=>cur[k]=s[k].slice());cur.list=s.list||0;snake={p:0,to:0,burn:0};flash=0;shake=0;bigWave=0;
   if(s.id==="portada")portada();else if(s.end){card.innerHTML='<div><h1>Todos llegaron<br>a salvo</h1><p>«…todos se salvaron saliendo a tierra» · Hechos 27:44</p></div>';setTimeout(()=>{if(S[idx].end)card.classList.add("on");},tr?tr.hold*1000+900:0);}
   mezcla();musica(s.music||null);

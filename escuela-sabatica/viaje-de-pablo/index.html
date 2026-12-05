@@ -74,7 +74,17 @@ body.ctl{overflow:hidden}
 #ctl .now{flex:1;min-height:0;overflow:auto;background:#16213a;border:1px solid #33435f;border-radius:14px;padding:9px 12px}
 #ctl .now small{color:#9fb0cc;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:11px}
 #ctl .now p{margin:4px 0 0;color:#e3eaf6;font-size:clamp(14px,2.1vh,17px);line-height:1.38}
-#ctl .now p.do{margin-top:7px;padding-top:7px;border-top:1px solid #33435f;color:#ffd58a;font-size:clamp(13px,1.9vh,15px);font-weight:700}
+#ctl .now p.rf{margin-top:6px;color:#a8e6cf;font-size:clamp(13px,1.9vh,15px);font-weight:700}
+#cr.lk{color:#ffd166;text-decoration:underline;cursor:pointer;padding:6px 2px}
+#txt{position:fixed;inset:0;background:rgba(3,7,14,.8);display:grid;place-items:center;z-index:10;padding:16px}
+#txt[hidden]{display:none}
+#txt .in{width:min(520px,100%);max-height:86dvh;overflow:auto;background:#16213a;border:1px solid #33435f;border-radius:18px;padding:16px}
+#txt h3{margin:0 0 8px;color:#ffd166;font-size:20px}
+#txt p{color:#e3eaf6;font-size:16px;line-height:1.45;margin:0 0 14px}
+#txt a,#txt button{display:block;width:100%;box-sizing:border-box;text-align:center;padding:13px;border-radius:12px;font-weight:800;font-size:16px;margin-top:8px;border:0;text-decoration:none}
+#txt a{background:#ffd166;color:#1a1305}
+#txt button{background:#26344f;color:#fff}
+.now p.do{margin-top:7px;padding-top:7px;border-top:1px solid #33435f;color:#ffd58a;font-size:clamp(13px,1.9vh,15px);font-weight:700}
 #ctl .fx{background:#6a2a22;border-color:#93463b;font-size:14px;padding:6px 4px}
 #ctl .nav button{min-height:clamp(56px,9vh,76px)}
 #ctl .next{background:#FFD45A;color:#221A05;border-color:#FFD45A;font-size:21px;flex:2.2}
@@ -102,7 +112,7 @@ body.ctl{overflow:hidden}
   <button id="fxT" class="fx" type="button">Trueno</button>
   <button id="fxO" class="fx" type="button">Ola grande</button>
   <button id="fxS" class="fx" type="button">Serpiente</button>
-  <button id="fxV" class="fx" type="button">Voces</button>
+  <button id="fxV" class="fx" type="button" style="display:none">Voces</button>
   <select id="jump" aria-label="Ir a una escena"></select>
   <button id="bCap" type="button">Rótulos</button>
   <button id="bVoz" type="button" class="off">Voz</button>
@@ -142,14 +152,14 @@ document.addEventListener("DOMContentLoaded",()=>{document.body.className="ctl";
  /* [nombre, cita, lo que cuento, lo que hacemos] — relato con mis palabras a partir de Hechos 27 y 28 */
  const SC=[
  ["Portada","Hechos 27:1-8","Hoy subimos a un barco de carga que va a Roma. A bordo viaja Pablo, preso por hablar de Jesús, junto con soldados, marineros y otros viajeros: 276 personas en total.","Suena la música de entrada. Los chicos suben al barco y ocupan sus sitios."],
- ["1 · Salimos del puerto","Hechos 27:9-13","Ya era tarde para navegar: el invierno estaba cerca y Pablo avisó de que el viaje sería peligroso. Pero sopló una brisa suave del sur, y el capitán decidió zarpar.","Pulsa «Voces» para oír a los marineros. Todos saludan al puerto."],
+ ["1 · Salimos del puerto","Hechos 27:9-13","Ya era tarde para navegar: el invierno estaba cerca y Pablo avisó de que el viaje sería peligroso. Pero sopló una brisa suave del sur, y el capitán decidió zarpar.","Todos saludan al puerto."],
  ["2 · Mar abierto","Hechos 27:13","Levaron anclas y navegaron muy cerca de la costa de Creta. El mar estaba tranquilo. Parecía que todo iba a salir bien.","Momento de calma. Pregunta: ¿a quién le hicieron caso, a Pablo o al capitán?"],
- ["3 · Se levanta el viento","Hechos 27:14-17","De pronto bajó de la isla un viento huracanado, el Euroclidón. El barco no podía poner la proa al viento, y se dejaron llevar.","Los chicos hacen viento con las manos unos segundos. «Voces»: los marineros dan órdenes."],
+ ["3 · Se levanta el viento","Hechos 27:14-17","De pronto bajó de la isla un viento huracanado, el Euroclidón. El barco no podía poner la proa al viento, y se dejaron llevar.","Los chicos hacen viento con las manos unos segundos."],
  ["4 · La tormenta","Hechos 27:18-20","Al día siguiente la tormenta era tan fuerte que tiraron la carga al mar. Al tercer día tiraron también los aparejos del barco. Pasaron muchos días sin ver el sol ni las estrellas, y perdieron toda esperanza de salvarse.","Usa «Trueno» y «Ola grande». Las parejas llevan los sacos a la caja, sin lanzarlos."],
- ["5 · A la deriva","Hechos 27:21-29","Entonces Pablo se puso en pie y dijo: «Tened ánimo. Esta noche un ángel de Dios me ha dicho: Pablo, no temas. Dios te ha concedido la vida de todos los que navegan contigo». La noche catorce midieron el fondo: veinte brazas… quince brazas. Echaron cuatro anclas y esperaron a que se hiciera de día.","«Voces»: habla Pablo. Un chico coloca la tarjeta CONFÍO EN DIOS. Cuentan y dejan las cuatro anclas."],
- ["6 · Amanece: ¡tierra!","Hechos 27:33-39","Antes de amanecer, Pablo les pidió que comieran. Tomó pan, dio gracias a Dios delante de todos y empezó a comer. Los 276 se animaron y comieron también. Después tiraron el trigo al mar y, al hacerse de día, vieron una bahía con playa.","Un voluntario da gracias y se reparten los panes. «Voces»: ¡Tierra!"],
+ ["5 · A la deriva","Hechos 27:21-29","Entonces Pablo se puso en pie y dijo: «Tened ánimo. Esta noche un ángel de Dios me ha dicho: Pablo, no temas. Dios te ha concedido la vida de todos los que navegan contigo». La noche catorce midieron el fondo: veinte brazas… quince brazas. Echaron cuatro anclas y esperaron a que se hiciera de día.","Un chico coloca la tarjeta CONFÍO EN DIOS. Cuentan y dejan las cuatro anclas."],
+ ["6 · Amanece: ¡tierra!","Hechos 27:33-39","Antes de amanecer, Pablo les pidió que comieran. Tomó pan, dio gracias a Dios delante de todos y empezó a comer. Los 276 se animaron y comieron también. Después tiraron el trigo al mar y, al hacerse de día, vieron una bahía con playa.","Un voluntario da gracias y se reparten los panes."],
  ["7 · ¡Encallamos!","Hechos 27:40-44","Soltaron las anclas y fueron hacia la playa, pero el barco encalló en un banco de arena. La proa quedó clavada y las olas rompían la popa. Unos nadando y otros sobre tablas, todos llegaron a tierra.","Retira la pieza rota de la popa. Salen por parejas, caminando, hasta la playa."],
- ["8 · En la isla","Hechos 28:1-6","La isla se llamaba Malta. Llovía y hacía frío, y la gente del lugar encendió una hoguera para todos. Pablo recogió ramas y, al echarlas al fuego, una víbora se le prendió en la mano. Él la sacudió en el fuego y no sufrió ningún daño.","Pulsa «Serpiente» y, cuando Pablo sacuda la mano, «Al fuego». «Voces»: la gente de la isla."],
+ ["8 · En la isla","Hechos 28:1-6","La isla se llamaba Malta. Llovía y hacía frío, y la gente del lugar encendió una hoguera para todos. Pablo recogió ramas y, al echarlas al fuego, una víbora se le prendió en la mano. Él la sacudió en el fuego y no sufrió ningún daño.","Pulsa «Serpiente» y, cuando Pablo sacuda la mano, «Al fuego»."],
  ["9 · Todos a salvo","Hechos 27:44","Dios cumplió su promesa: no se perdió ni una sola vida. Pasaron el invierno en la isla, y Pablo oró por los enfermos y fueron sanados.","Los chicos se sientan en la playa. ¿Qué hizo Pablo para ayudar? ¿A quién pedimos ayuda cuando tenemos miedo?"],
  ["10 · Camino a Roma","Hechos 28:11-15","Tres meses después zarparon en otro barco y llegaron a Italia. Camino de Roma, unos hermanos salieron a recibirlo hasta el Foro de Apio y las Tres Tabernas. Al verlos, Pablo dio gracias a Dios y cobró ánimo.","Los chicos caminan en fila por el aula hasta «Roma». Dos salen a recibir a Pablo."],
  ["11 · Roma","Hechos 28:16","Por fin Pablo llegó a Roma, la capital del imperio. Dios se lo había prometido: tenía que presentarse ante César.","Mirad la ciudad. Pregunta: ¿Pablo llegó como turista o como preso?"],
@@ -162,22 +172,25 @@ document.addEventListener("DOMContentLoaded",()=>{document.body.className="ctl";
  ["Final","2 Timoteo 4:8","Pablo no tuvo miedo, porque sabía en quién había creído. Le esperaba la corona de justicia, y no solo a él, sino a todos los que aman la venida de Jesús.","Música final. ¿Qué batalla me toca pelear a mí esta semana? Oración."],
  ["Concurso · Equipos","Plan del trimestre","Formamos equipos de 2 o de 4. Cada equipo elige un nombre de animal y tendrá su propia imagen. Cada sábado sumamos puntos juntos.","Suena la música del inicio. Los puntos aparecen uno a uno. Más que competir: participar, comprometernos y estar unidos."],
  ["Concurso · Puntos","Plan del trimestre","Asistencia 5 · Respeto 10 · Participación 15 · Servicio 20 · Invitado 50 · Desafío del mes 100 (lo definimos en clase). La premiación será en un desayuno al final del trimestre.","Las barras aparecen una a una (unos 12 segundos). Después, formar los equipos y elegir el animal."]];
+ const PREG=["¿Cómo te sentirías en un viaje que tú no elegiste?","¿A quién escuchas cuando tienes que tomar una decisión importante?","Cuando todo va bien, ¿te acuerdas de Dios igual que cuando va mal?","¿Qué haces cuando algo se complica de repente?","¿Qué «carga» tendrías que soltar para confiar más en Dios?","Pablo dijo: «Yo confío en Dios». ¿En qué situación te cuesta decirlo a ti?","¿Por qué puedes dar gracias aunque el problema todavía no haya terminado?","¿Cómo puedes ayudar a otros a llegar «a la orilla»?","¿Qué haces cuando alguien piensa mal de ti sin conocerte?","¿Qué promesa de Dios te da más tranquilidad?","¿Quién te animó cuando estabas cansado? ¿A quién puedes animar tú?","¿Se puede servir a Dios aunque las cosas no salgan como querías?","¿Con quién puedes hablar de Jesús esta semana, desde donde estás?","¿Qué harías si te quedaras solo por hacer lo correcto?","¿Cómo reaccionas cuando te culpan de algo que no hiciste?","¿Qué cosas nadie te puede quitar, estés donde estés?","¿Qué te gustaría poder decir al final de tu vida?","¿En qué parte del viaje ves más claro el cuidado de Dios?","¿Qué quiero que Jesús encuentre en mí cuando venga?","¿Qué puedo aportar yo a mi equipo?","¿Cuál de estas formas de sumar me cuesta más? ¿Por qué?"];
  const VZ=[0,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0];
  const guion=()=>"*El viaje de Pablo · Hechos 27 y 28, y 2 Timoteo*\n\n"+SC.map(x=>"*"+x[0]+"* ("+x[1]+")\n"+x[2]).join("\n\n");
  let code=(Q.get("codigo")||localStorage.getItem("vp-codigo")||"").toUpperCase(),link=null,st={i:0,sn:0,vol:1,cap:true,snd:true,au:false},last=0,net=0;
  const CORTO=["Portada","1 · Puerto","2 · Mar abierto","3 · Viento","4 · Tormenta","5 · A la deriva","6 · Amanece","7 · Encallamos","8 · La isla","9 · A salvo","10 · Camino","11 · Roma","12 · La casa","13 · El juicio","14 · Incendio","15 · Calabozo","16 · La batalla","17 · El mapa","Final","Equipos","Puntos"];
  E.innerHTML='<div class="top"><input id="cc" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters" value="'+code+'"><div class="st" id="cs"></div><button id="mB" aria-label="Ajustes">Ajustes</button></div><div class="warn" id="cw" hidden></div>'
   +'<div class="list" id="cl"></div>'
-  +'<div class="now"><small><span id="cn"></span> · <span id="cr"></span></small><p id="ch"></p><p class="do" id="cd"></p></div>'
+  +'<div class="now"><small><span id="cn"></span> · <span id="cr"></span></small><p id="ch"></p><p class="do" id="cd"></p><p class="rf" id="cq"></p></div><div id="txt" hidden><div class="in"><h3 id="tR"></h3><p id="tP"></p><a id="tA" target="_blank" rel="noopener">Abrir el texto en la Biblia ↗</a><button id="tX" type="button">Cerrar</button></div></div>'
   +'<div class="row fxr"><button class="fx" id="fT">Trueno</button><button class="fx" id="fO">Ola grande</button><button class="fx" id="fS">Serpiente</button><button class="fx" id="fV">Voces</button></div>'
   +'<div class="row nav"><button id="cp">◀ Atrás</button><button class="next" id="cx">Siguiente ▶</button></div>'
   +'<div id="sheet" hidden><div class="in"><h2>Ajustes de la pantalla</h2><div class="row"><button id="sV"></button><button id="sC"></button><button id="sS"></button></div><h2>Relato para compartir</h2><div class="row"><button id="gS">Compartir el relato</button><button id="gC">Copiar</button></div><p>En la pantalla grande abre la misma página en «modo proyección» y toca una vez «Activar sonido». Después todo se maneja desde aquí.</p><div class="row"><button id="mX" class="next" style="min-height:52px;font-size:17px">Cerrar</button></div></div></div>';
  const $=id=>document.getElementById(id);$("cl").innerHTML=CORTO.map((n,i)=>'<button data-i="'+i+'">'+n+'</button>').join("");$("mB").onclick=()=>{$("sheet").hidden=false;};$("mX").onclick=()=>{$("sheet").hidden=true;};$("sheet").onclick=e=>{if(e.target.id==="sheet")$("sheet").hidden=true;};
  function paint(){const ok=Date.now()-last<7000;$("cs").className="st"+(ok?" ok":"");$("cs").textContent=!code||code.length<4?"Pon el código de la pantalla":ok?"Conectado":net?"Buscando la pantalla…":"Conectando…";
-  $("cn").textContent=CORTO[st.i];$("cr").textContent=SC[st.i][1];$("ch").textContent=SC[st.i][2];$("cd").textContent="Hacemos: "+SC[st.i][3];$("fV").style.display=VZ[st.i]?"":"none";document.querySelectorAll("#cl button").forEach((b,i)=>b.classList.toggle("on",i===st.i));
+  $("cn").textContent=CORTO[st.i];$("cr").textContent=SC[st.i][1];$("ch").textContent=SC[st.i][2];$("cd").textContent="Hacemos: "+SC[st.i][3];$("cq").textContent="Reflexión: "+PREG[st.i];$("cr").classList.toggle("lk",/^(Hechos|2 Timoteo)/.test(SC[st.i][1]));{const tor=[3,4,5,7].indexOf(st.i)>=0,se=st.i===8;$("fV").style.display="none";$("fT").style.display=$("fO").style.display=tor?"":"none";$("fS").style.display=se?"":"none";$("fT").parentNode.style.display=(tor||se)?"":"none";}document.querySelectorAll("#cl button").forEach((b,i)=>b.classList.toggle("on",i===st.i));
   $("fS").style.display=st.i===8?"":"none";$("fS").textContent=st.sn?"Al fuego":"Serpiente";$("cx").textContent=st.i===SC.length-1?"Volver al inicio ▶":"Siguiente ▶";
   $("sV").textContent="Volumen: "+["bajo","medio","alto"][st.vol];$("sC").textContent="Rótulos: "+(st.cap?"sí":"no");$("sS").textContent="Sonido: "+(st.snd?"sí":"no");
   const w=$("cw");if(ok&&!st.au&&st.snd){w.hidden=false;w.textContent="Falta tocar «Activar sonido» en la pantalla grande.";}else w.hidden=true;}
+ $("cr").onclick=()=>{const c=SC[st.i];if(!/^(Hechos|2 Timoteo)/.test(c[1]))return;$("tR").textContent=c[1];$("tP").textContent=c[2];$("tA").href="https://www.biblegateway.com/passage/?version=RVR1960&search="+encodeURIComponent(c[1].replace(" y ","-"));$("txt").hidden=false;};
+ $("tX").onclick=()=>{$("txt").hidden=true;};$("txt").onclick=e=>{if(e.target.id==="txt")$("txt").hidden=true;};
  function join(){if(link){link.close();link=null;}last=0;if(code.length===4){localStorage.setItem("vp-codigo",code);link=VPLink(code,m=>{if(m.t==="st"){st=m.s;last=Date.now();paint();}},n=>{net=n;paint();});setTimeout(()=>send({a:"hola"}),600);}paint();}
  function send(c){if(link)link.send(Object.assign({t:"cmd"},c));if(navigator.vibrate)navigator.vibrate(12);}
  $("cc").oninput=e=>{code=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"");e.target.value=code;join();};
@@ -542,7 +555,23 @@ function mapa(){if(!mapaC||mapaC.c.width!==W||mapaC.c.height!==H)mapaC=mapaBase(
     g.strokeStyle=pass?"#b0352a":"#23415f";g.lineWidth=H*.008;g.setLineDash(pass?[H*.02,H*.014]:[]);g.stroke();g.setLineDash([]);}
   /* barquito en la punta */
   let bi=1;while(bi<P.length-1&&L[bi]<av)bi++;const f=cl((av-L[bi-1])/(L[bi]-L[bi-1]||1),0,1),bx=P[bi-1][0]+(P[bi][0]-P[bi-1][0])*f,by=P[bi-1][1]+(P[bi][1]-P[bi-1][1])*f,bs=H*.022;
-  if(av<tot){g.fillStyle="#6a4526";g.beginPath();g.moveTo(bx-bs,by);g.quadraticCurveTo(bx,by+bs*.7,bx+bs,by);g.closePath();g.fill();g.fillStyle="#fff7e0";g.beginPath();g.moveTo(bx,by-bs*1.5);g.lineTo(bx+bs*.8,by-bs*.2);g.lineTo(bx,by-bs*.2);g.closePath();g.fill();g.strokeStyle="#3a2817";g.lineWidth=2;g.beginPath();g.moveTo(bx,by);g.lineTo(bx,by-bs*1.5);g.stroke();}
+  const tm=performance.now()/1000,fin_=av>=tot,enTierra=bi===P.length-1||fin_,torm=!fin_&&bi>=12&&bi<=15,bz=H*.04,dir=(P[bi][0]-P[bi-1][0])<0?-1:1;
+  const barco=(x,y,rot)=>{g.save();g.translate(x,y+Math.sin(tm*2.2)*bz*.08);g.rotate(rot);g.scale(dir,1);
+    g.strokeStyle="rgba(255,255,255,.75)";g.lineWidth=2;for(let k=1;k<4;k++){g.beginPath();g.arc(-bz*(.9+k*.45),bz*.25,bz*.18,Math.PI,0);g.stroke();}
+    g.fillStyle="#6a4526";g.strokeStyle="#2e1d0e";g.lineWidth=2;g.beginPath();g.moveTo(-bz,-bz*.05);g.quadraticCurveTo(-bz*.9,bz*.5,0,bz*.5);g.quadraticCurveTo(bz*.95,bz*.5,bz*1.25,-bz*.3);g.lineTo(bz*.9,-bz*.05);g.closePath();g.fill();g.stroke();
+    g.beginPath();g.moveTo(0,-bz*.05);g.lineTo(0,-bz*1.7);g.stroke();
+    g.fillStyle="#fff7e0";g.beginPath();g.moveTo(-bz*.7,-bz*1.55);g.quadraticCurveTo(bz*.25,-bz*1.0,-bz*.7,-bz*.35);g.lineTo(bz*.75,-bz*.35);g.quadraticCurveTo(bz*1.15,-bz*1.0,bz*.75,-bz*1.55);g.closePath();g.fill();g.stroke();
+    g.fillStyle="#b0352a";g.fillRect(-bz*.35,-bz*1.05,bz*.95,bz*.16);g.restore();};
+  const gente=(x,y)=>{const ps=H*.03,COLS=["#b0352a","#23415f","#7a5a2a","#3f6f4a"];for(let k=3;k>=0;k--){const px=x-dir*k*ps*.75,py=y+(k%2)*ps*.12,sw=fin_?0:Math.sin(tm*7+k*1.7)*ps*.28;
+      g.strokeStyle="#2a1d0c";g.lineWidth=Math.max(2,ps*.11);g.lineCap="round";g.beginPath();g.moveTo(px,py-ps*.55);g.lineTo(px-sw,py);g.moveTo(px,py-ps*.55);g.lineTo(px+sw,py);g.stroke();
+      g.fillStyle=COLS[k];g.beginPath();g.moveTo(px-ps*.3,py-ps*.5);g.lineTo(px+ps*.3,py-ps*.5);g.lineTo(px+ps*.2,py-ps*1.3);g.lineTo(px-ps*.2,py-ps*1.3);g.closePath();g.fill();
+      g.fillStyle="#e8c9a0";g.beginPath();g.arc(px,py-ps*1.5,ps*.22,0,7);g.fill();g.stroke();
+      if(k===0){g.beginPath();g.moveTo(px+dir*ps*.45,py);g.lineTo(px+dir*ps*.45,py-ps*1.5);g.stroke();}}};
+  if(enTierra){barco(P[P.length-2][0]-bz*.2,P[P.length-2][1]+bz*.9,0);gente(fin_?P[P.length-1][0]+H*.07:bx,fin_?P[P.length-1][1]+H*.035:by);}
+  else{barco(bx,by,torm?Math.sin(tm*5)*.28:Math.sin(tm*1.6)*.06);
+    if(torm){const cx=bx,cy=by-bz*2.6;g.fillStyle="rgba(45,50,65,.88)";[[-1,0,.7],[0,-.3,.9],[1,0,.7],[.2,.25,.8],[-.5,.25,.7]].forEach(c=>{g.beginPath();g.arc(cx+c[0]*bz,cy+c[1]*bz,bz*c[2],0,7);g.fill();});
+      if(Math.sin(tm*9)>.55){g.strokeStyle="#ffe45c";g.lineWidth=H*.006;g.lineJoin="miter";g.beginPath();g.moveTo(cx,cy+bz*.5);g.lineTo(cx-bz*.35,cy+bz*1.1);g.lineTo(cx+bz*.1,cy+bz*1.1);g.lineTo(cx-bz*.3,cy+bz*1.8);g.stroke();}
+      g.strokeStyle="rgba(60,90,130,.7)";g.lineWidth=2;for(let k=0;k<9;k++){const rx=cx+(k-4)*bz*.35,ry=cy+bz*.8+((tm*3+k*.37)%1)*bz*1.2;g.beginPath();g.moveTo(rx,ry);g.lineTo(rx-bz*.12,ry+bz*.3);g.stroke();}}}
   if(av>L[12]){g.fillStyle="#b0352a";g.font="bold italic "+Math.round(H*.034)+"px Georgia,serif";g.textAlign="center";g.fillText("14 días de tormenta",mx(19),my(33.9)+H*.045);}
   /* paradas que van apareciendo */
   const fs=H*.036;g.font="bold "+Math.round(fs)+"px Georgia,serif";g.textAlign="left";
@@ -667,7 +696,7 @@ function rotulo(){const s=S[idx];clearTimeout(capT);if(!s.t||!capOn){cap.classLi
 let tr=null;const fadeEl=$("#fade"),chap=$("#chap");
 const destino=()=>tr?tr.to:idx;
 function ir(n){n=cl(n|0,0,S.length-1);if(n===destino()&&started)return;audio();const s=S[n];
-  $("#name").textContent=s.name;$("#jump").value=String(n);$("#next").textContent=n===S.length-1?"Volver al inicio ▶":"Siguiente ▶";$("#fxS").style.display=s.id==="isla"?"":"none";$("#fxS").textContent="Serpiente";$("#fxV").style.display=VOCES[s.id]?"":"none";
+  $("#name").textContent=s.name;$("#jump").value=String(n);$("#next").textContent=n===S.length-1?"Volver al inicio ▶":"Siguiente ▶";$("#fxS").style.display=s.id==="isla"?"":"none";$("#fxS").textContent="Serpiente";$("#fxV").style.display="none";$("#fxT").style.display=$("#fxO").style.display=["viento","tormenta","deriva","encallar"].indexOf(s.id)>=0?"":"none";
   card.classList.remove("on");tr={to:n,t:0,done:false,hold:(capOn&&s.t)?2.0:.3};if(typeof estado==="function")setTimeout(estado,50);}
 function aplica(n){idx=n;sceneT=0;started=started||n>0;const s=S[idx];NUM.forEach(k=>cur[k]=s[k]);COL.forEach(k=>cur[k]=s[k].slice());cur.list=s.list||0;snake={p:0,to:0,burn:0};flash=0;shake=0;bigWave=0;
   if(s.id==="portada")portada();else if(s.end){card.innerHTML='<div><h1>La corona<br>de justicia</h1><p>«Me está guardada la corona de justicia» · 2 Timoteo 4:8</p></div>';setTimeout(()=>{if(S[idx].end)card.classList.add("on");},tr?tr.hold*1000+900:0);}
@@ -693,8 +722,9 @@ $("#jump").innerHTML=S.map((s,i)=>'<option value="'+i+'">'+s.name+'</option>').j
 $("#jump").onchange=e=>ir(+e.target.value);
 $("#start").onclick=()=>{audio();ir(1);};$("#next").onclick=()=>{audio();sig();};$("#prev").onclick=()=>{audio();ir(destino()-1);};
 $("#fxV").onclick=voces;$("#fxV").style.display="none";
-$("#fxT").onclick=()=>{audio();rayo(rnd(.05,.3));};
-$("#fxO").onclick=()=>{audio();bigWave=1;shake=Math.max(shake,.8);golpe(true);};
+const vfx=(k,o)=>{try{document.querySelectorAll("video").forEach(v=>v.animate(k,o));}catch(e){}};
+$("#fxT").onclick=()=>{audio();rayo(rnd(.05,.3));vfx([{filter:"brightness(1)"},{filter:"brightness(2.6)"},{filter:"brightness(1)"},{filter:"brightness(2)"},{filter:"brightness(1)"}],{duration:700});};
+$("#fxO").onclick=()=>{audio();bigWave=1;shake=Math.max(shake,.8);golpe(true);vfx([{transform:"none"},{transform:"translate(-2%,3%) scale(1.1) rotate(-2deg)"},{transform:"translate(2%,-2%) scale(1.1) rotate(2deg)"},{transform:"translate(-1%,1%) scale(1.05) rotate(-1deg)"},{transform:"none"}],{duration:1800,easing:"ease-in-out"});};
 function serp(){audio();if(S[idx].id!=="isla")return;if(snake.to===0){snake.to=.78;siseo();$("#fxS").textContent="Al fuego";}else if(snake.to<1){snake.to=1.2;siseo();$("#fxS").textContent="Serpiente";setTimeout(()=>{if(snake.burn>=1)snake={p:0,to:0,burn:0};},4500);}}
 $("#fxS").onclick=serp;
 $("#bCap").onclick=()=>{capOn=!capOn;$("#bCap").classList.toggle("off",!capOn);};

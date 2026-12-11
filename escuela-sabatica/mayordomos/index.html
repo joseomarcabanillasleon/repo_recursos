@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mayordomos · la aldea del Jubileo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b2a1f">
+<style>
+:root{--ink:#fbf6ea;--mut:#d9ccb0;--gold:#f2c14e;--panel:rgba(32,24,14,.82);--line:rgba(255,236,200,.22);--ok:#5bbf6a;--bad:#e46a5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#87b7d6;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+#scene{position:fixed;inset:0;display:block;width:100%;height:100%}
+.hud{position:fixed;z-index:5;pointer-events:none}
+.hud>*{pointer-events:auto}
+/* barra superior */
+#top{top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 12px;flex-wrap:wrap;background:linear-gradient(rgba(25,18,10,.75),rgba(25,18,10,0))}
+.brand{font-weight:900;font-size:clamp(17px,2.6vh,26px);letter-spacing:-.01em;margin-right:6px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.brand span{color:var(--gold)}
+.chip{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:clamp(13px,1.9vh,18px);white-space:nowrap}
+.chip small{font-weight:600;color:var(--mut)}
+.chip.warn{border-color:#e46a5a}
+.sp{flex:1}
+.ib{width:42px;height:42px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:18px}
+.tb{height:42px;padding:0 14px;border-radius:12px;background:var(--ink);color:#2b1d0e;font-weight:900}
+/* proyecto */
+#proj{top:64px;right:12px;width:min(300px,40vw);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 12px;font-size:14px}
+#proj b{display:block;font-size:15px;margin-bottom:2px}
+#proj .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.15);margin:6px 0 2px;overflow:hidden}
+#proj .bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+#proj .done{color:var(--mut);font-size:12.5px;margin-top:6px}
+/* familias */
+#fams{left:12px;top:64px;display:flex;flex-direction:column;gap:6px;width:min(250px,36vw)}
+.fam{display:grid;grid-template-columns:44px 1fr;gap:2px 8px;align-items:center;background:var(--panel);border:2px solid transparent;border-radius:16px;padding:7px 9px;transition:transform .2s,border-color .2s}
+.fam.cur{border-color:var(--c);transform:translateX(6px);box-shadow:0 0 0 3px rgba(0,0,0,.15),0 8px 20px rgba(0,0,0,.3)}
+.fam .av{grid-row:span 2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:28px;background:var(--c)}
+.fam .nm{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fam .rs{display:flex;gap:9px;font-weight:800;font-size:14px;flex-wrap:wrap}
+.fam .rs span{white-space:nowrap}
+.fam .sick{font-size:12px;color:#ffb4a8;grid-column:2}
+/* panel de acción */
+#act{left:50%;bottom:12px;transform:translateX(-50%);width:min(880px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:14px 16px;backdrop-filter:blur(8px);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#act .who{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(17px,2.6vh,24px)}
+#act .who i{font-style:normal;font-size:1.4em}
+#act .msg{margin:6px 0 10px;font-size:clamp(15px,2.2vh,20px);line-height:1.35;color:#f3ead6}
+#act .msg em{color:var(--gold);font-style:normal;font-weight:700}
+#act .msg cite{display:block;font-size:.8em;color:var(--mut);font-style:normal;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.12);font-weight:800;font-size:clamp(15px,2.1vh,19px);border:1px solid var(--line)}
+.b.pri{background:linear-gradient(145deg,#f6cf62,#e39a2d);color:#2b1a05;border:0;box-shadow:0 6px 0 #a8661a}
+.b.pri:active{transform:translateY(4px);box-shadow:0 2px 0 #a8661a}
+.b.ok{background:#4fae5f;color:#062610;border:0}
+.b:disabled{opacity:.38;cursor:default;box-shadow:none}
+.b.sm{padding:9px 13px;font-size:15px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+/* carta */
+#cardwrap{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(10,8,4,.55);perspective:1400px}
+#cardwrap.on{display:grid}
+.card{width:min(380px,82vw);aspect-ratio:2/3;position:relative;transform-style:preserve-3d;animation:flip .9s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes flip{0%{transform:translateY(60vh) rotateY(180deg) scale(.6)}60%{transform:translateY(0) rotateY(180deg) scale(1)}100%{transform:rotateY(360deg)}}
+.face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.back{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#7a5a2e 0 14px,#6b4e27 14px 28px);border:8px solid #f2d9a0}
+.back b{font-size:64px}
+.front{background:#fbf3df;color:#2a1d0e;border:10px solid var(--kc)}
+.front .k{font-weight:900;letter-spacing:.25em;text-transform:uppercase;font-size:13px;color:var(--kc)}
+.front .ic{font-size:clamp(70px,12vh,110px);line-height:1;margin:12px 0}
+.front h2{margin:0;font-size:clamp(24px,3.6vh,32px);line-height:1.1}
+.front p{font-size:clamp(15px,2.2vh,19px);line-height:1.35;margin:10px 0 0}
+.front cite{margin-top:auto;font-style:normal;font-weight:800;color:#7a6440;font-size:14px}
+.front .num{font-size:clamp(120px,22vh,200px);font-weight:900;line-height:1;color:var(--kc)}
+/* pantallas */
+.screen{position:fixed;inset:0;z-index:30;display:none;overflow:auto;padding:clamp(14px,3vh,34px) clamp(14px,4vw,60px);background:radial-gradient(120% 90% at 50% 0%,rgba(60,45,22,.88),rgba(20,14,6,.96))}
+.screen.on{display:block}
+.screen h1{margin:0;font-size:clamp(34px,7vh,72px);letter-spacing:-.02em;line-height:1}
+.screen h1 span{color:var(--gold)}
+.lead{color:var(--mut);font-size:clamp(15px,2.3vh,21px);max-width:900px;margin:10px 0 0;line-height:1.4}
+.sec{margin:22px 0 10px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--mut)}
+.fsel{display:flex;flex-wrap:wrap;gap:10px}
+.fpick{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:2px solid var(--line);border-radius:16px;padding:8px 10px}
+.fpick.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}
+.fpick .av{font-size:30px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--c)}
+.fpick input{width:120px;background:transparent;border:0;color:var(--ink);font:800 16px inherit;outline:none}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);font-weight:800;text-align:left}
+.seg button small{display:block;font-weight:600;color:var(--mut);font-size:12.5px}
+.seg button.on{background:var(--gold);color:#2b1a05}
+.seg button.on small{color:#5b3f12}
+.go{margin-top:24px;padding:18px 40px;border-radius:20px;background:linear-gradient(145deg,#f6cf62,#e39a2d);color:#2b1a05;font-weight:900;font-size:clamp(20px,3vh,28px);box-shadow:0 8px 0 #a8661a}
+.note{color:var(--mut);font-size:13px;margin-top:20px;line-height:1.5;max-width:900px}
+.rules{columns:2 340px;gap:30px;font-size:16px;line-height:1.45}
+.rules h3{break-after:avoid;color:var(--gold);margin:14px 0 4px}
+.rules p,.rules li{margin:0 0 6px}
+.goals{display:grid;gap:12px;margin:20px 0;max-width:720px}
+.goal{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.08);border-radius:18px;padding:14px 18px;font-size:clamp(17px,2.6vh,23px);font-weight:800}
+.goal i{font-style:normal;font-size:34px}
+.goal.ok{background:rgba(79,174,95,.25)}
+.goal.no{background:rgba(228,106,90,.2)}
+.goal small{display:block;font-weight:600;color:var(--mut);font-size:.7em}
+#toast{position:fixed;left:50%;top:18%;transform:translateX(-50%);z-index:25;pointer-events:none;font-weight:900;font-size:clamp(22px,4vh,40px);text-shadow:0 4px 20px rgba(0,0,0,.6);opacity:0;transition:opacity .3s,transform .3s;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(-10px)}
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none}
+@media (max-width:760px){#fams{width:auto;right:12px;flex-direction:row;flex-wrap:wrap;top:auto;bottom:calc(100% - 100vh + 8px)}#proj{display:none}.fam{grid-template-columns:34px 1fr}.fam .av{width:34px;height:34px;font-size:22px}#fams{position:fixed;top:58px;bottom:auto}.fam{padding:5px 7px}.fam .nm{font-size:13px}.fam .rs{font-size:12px;gap:6px}}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="top" class="hud">
+  <div class="brand">Mayordomos <span>· aldea del Jubileo</span></div>
+  <div class="chip" id="cYear"></div>
+  <div class="chip" id="cGran"></div>
+  <div class="chip" id="cAlf"></div>
+  <div class="chip" id="cNeed"></div>
+  <div class="sp"></div>
+  <button class="ib" id="bSnd" title="Sonido">🔊</button>
+  <button class="ib" id="bFs" title="Pantalla completa">⛶</button>
+  <button class="tb" id="bRules">📜 Reglas</button>
+  <button class="tb" id="bHome">🏠 Inicio</button>
+</div>
+<div id="fams" class="hud"></div>
+<div id="proj" class="hud"></div>
+<div id="act" class="hud"></div>
+<div id="toast"></div>
+
+<div id="cardwrap"><div class="card" id="card"><div class="face back"><b>🌾</b></div><div class="face front" id="cardf"></div></div></div>
+
+<section class="screen on" id="setup">
+  <h1>Mayordomos <span>· la aldea del Jubileo</span></h1>
+  <p class="lead">Un juego cooperativo: cada equipo es una familia de una aldea de Israel. Durante varios años trabajáis, dais el diezmo, ayudáis a quien lo necesita y guardáis trigo como José. Si la aldea se prepara bien, todos ganan juntos.</p>
+  <div class="sec">1 · Familias que juegan (de 2 a 6)</div>
+  <div class="fsel" id="fsel"></div>
+  <div class="sec">2 · Dificultad</div>
+  <div class="seg" id="diff"></div>
+  <div class="sec">3 · Duración</div>
+  <div class="seg" id="dur"></div>
+  <button class="go" id="bStart">Empezar a jugar ▶</button>
+  <button class="go" id="bResume" style="display:none;margin-left:10px;background:rgba(255,255,255,.14);color:var(--ink);box-shadow:none">Continuar la partida guardada</button>
+  <p class="note">Toca el animal para elegir las familias que juegan; toca el nombre para cambiarlo. La partida se guarda sola en este dispositivo. El tablero se puede girar y acercar con el dedo o el ratón.</p>
+</section>
+
+<section class="screen" id="rulesS">
+  <h1>Cómo se <span>juega</span></h1>
+  <div class="rules">
+    <h3>El turno</h3>
+    <ol><li>Saca una <b>carta de camino</b> y avanza.</li><li>Si pasas por la <b>Puerta</b>: cobras 10 siclos, das 1 de diezmo al alfolí y tu familia come 1 saco.</li><li>Haz lo que dice la casilla y termina el turno.</li></ol>
+    <h3>Los oficios</h3>
+    <p><b>Libre:</b> puedes ser su mayordomo por 5 siclos. <b>Tuyo:</b> cobras su producción. <b>De otra familia:</b> trabajáis juntos y cada una recibe 1.</p>
+    <p>🌱 Tierra: 2 sacos · 🔨 Manos: 3 siclos · 🐟 Agua y animales: 1 saco y 1 siclo.</p>
+    <h3>Ayudar y prestar</h3>
+    <p>En cualquier momento una familia puede dar siclos o sacos a otra, o al granero. El banco presta 5 siclos sin interés; mientras tengas una carga no puedes hacerte mayordomo de otro oficio.</p>
+    <h3>Casillas especiales</h3>
+    <p><b>Sábado:</b> descansas y sacas una Bendición. <b>Templo:</b> ofrenda voluntaria; si no tienes trigo, el alfolí te ayuda. <b>Granero:</b> guardas trigo. <b>Espigar:</b> si tienes poco, tomas 1 saco; si tienes más, dejas 1 en el granero. <b>Viuda y huérfano:</b> puedes dar. <b>Pozo:</b> proyectos de servicio. <b>Mercado:</b> 1 saco por 2 siclos.</p>
+    <h3>Cómo se gana</h3>
+    <p>Cuando la primera familia completa los años elegidos (3, 5 o 7 vueltas por la Puerta), se acaba esa vuelta. Se perdonan las cargas, cada familia decide cuánto trigo pone en el granero y llega la escasez. La aldea gana si cumple las tres metas: trigo en el granero, proyectos completados y pocas necesidades.</p>
+  </div>
+  <button class="go" id="bRulesX">Volver al juego</button>
+</section>
+
+<section class="screen" id="endS"></section>
+<canvas id="fx"></canvas>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

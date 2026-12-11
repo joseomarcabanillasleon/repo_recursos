@@ -196,9 +196,9 @@ const MIX={id:"mezcla",name:"Mezcla de todo",ic:"🎲",c1:"#334155",c2:"#0f172a"
 const ALL=[...THEMES,MIX];
 
 /* ===== Equipos ===== */
-const ANIMALS=[["🦁","Leones","#f59e0b"],["🦅","Águilas","#3b82f6"],["🐑","Ovejas","#22c55e"],["🐻","Osos","#a16207"],["🐬","Delfines","#06b6d4"],["🦊","Zorros","#ef4444"],["🐢","Tortugas","#10b981"],["🐘","Elefantes","#8b5cf6"],["🐝","Abejas","#eab308"],["🦉","Búhos","#ec4899"]];
+const ANIMALS=[["🦜","Tucanes","#ef4444"],["🐨","Koalas","#94a3b8"],["🐟","Peces espada","#3b82f6"],["🦁","Leones","#f59e0b"],["🦅","Águilas","#3b82f6"],["🐑","Ovejas","#22c55e"],["🐻","Osos","#a16207"],["🐬","Delfines","#06b6d4"],["🦊","Zorros","#ef4444"],["🐢","Tortugas","#10b981"],["🐘","Elefantes","#8b5cf6"],["🐝","Abejas","#eab308"],["🦉","Búhos","#ec4899"]];
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let teams=ls.get("rb-teams",null)||[0,1,2].map(i=>({a:i,name:ANIMALS[i][1]}));
+let teams=ls.get("rb-teams2",null)||[0,1,2].map(i=>({a:i,name:ANIMALS[i][1]}));
 let ROUNDS=ls.get("rb-rounds",8),HINT=ls.get("rb-hint",10);
 const KEYS="123456";
 function drawTeams(){
@@ -211,7 +211,7 @@ function drawTeams(){
     el.appendChild(d)});
   if(teams.length<6){const b=document.createElement("button");b.className="add";b.textContent="+ Añadir";b.onclick=()=>{const a=ANIMALS.findIndex((_,j)=>!teams.some(o=>o.a===j));teams.push({a,name:ANIMALS[a][1]});save();drawTeams()};el.appendChild(b)}
 }
-function save(){ls.set("rb-teams",teams)}
+function save(){ls.set("rb-teams2",teams)}
 function seg(id,opts,cur,set){const el=$(id);el.innerHTML="";opts.forEach(([v,l])=>{const b=document.createElement("button");b.textContent=l;if(v===cur)b.className="on";b.onclick=()=>{set(v);seg(id,opts,v,set)};el.appendChild(b)})}
 seg("#sR",[[5,"5"],[8,"8"],[10,"10"],[99,"Todas"]],ROUNDS,v=>{ROUNDS=v;ls.set("rb-rounds",v)});
 seg("#sP",[[0,"Desde el inicio"],[10,"A los 10 s"],[20,"A los 20 s"],[-1,"Sin pista"]],HINT,v=>{HINT=v;ls.set("rb-hint",v)});

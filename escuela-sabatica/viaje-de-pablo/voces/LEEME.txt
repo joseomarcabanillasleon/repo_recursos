@@ -1,0 +1,3 @@
+Voces del fondo «El viaje de Pablo».
+Archivos esperados: 1-puerto.mp3, 2-tormenta.mp3, 3-pablo.mp3, 4-tierra.mp3, 5-isla.mp3
+Si falta alguno, la página usa la voz del aparato.

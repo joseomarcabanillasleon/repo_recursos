@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rapidez bíblica</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg1:#0b1530;--bg2:#162a5c;--ink:#f4f6fb;--mut:#a9b6d6;--gold:#ffd166;--tc:#ffd166;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg1) 70%);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+body{transition:background .6s}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.scr{position:fixed;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* ---------- inicio ---------- */
+#home{overflow:auto;padding:clamp(12px,3vh,32px) clamp(14px,4vw,56px)}
+.brand{display:flex;align-items:center;gap:clamp(10px,2vw,22px)}
+.logo{width:clamp(56px,9vh,96px);height:clamp(56px,9vh,96px);border-radius:24px;display:grid;place-items:center;font-size:clamp(32px,5.5vh,58px);background:linear-gradient(145deg,#ffd166,#ff9f1c);box-shadow:0 10px 30px rgba(255,170,40,.35);animation:flo 3s ease-in-out infinite}
+@keyframes flo{50%{transform:translateY(-6px) rotate(-4deg)}}
+h1{margin:0;font-size:clamp(30px,6vh,64px);letter-spacing:-.02em;line-height:1}
+h1 span{color:var(--gold)}
+.sub{color:var(--mut);font-size:clamp(14px,2.2vh,20px);margin-top:4px}
+.sec{margin:clamp(14px,2.6vh,26px) 0 10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(12px,1.7vh,15px);color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,17vw,230px),1fr));gap:clamp(10px,1.6vw,18px)}
+.th{position:relative;text-align:left;padding:clamp(14px,2.2vh,22px);border-radius:22px;min-height:clamp(118px,17vh,170px);background:linear-gradient(150deg,var(--c1),var(--c2));box-shadow:0 10px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden;transition:transform .15s}
+.th:hover,.th:focus-visible{transform:translateY(-4px) scale(1.02);outline:none}
+.th .ic{font-size:clamp(34px,5.6vh,58px);line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.th b{display:block;margin-top:8px;font-size:clamp(17px,2.6vh,25px);line-height:1.1}
+.th small{display:block;opacity:.85;font-size:clamp(12px,1.7vh,15px);margin-top:3px}
+.th::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.opts{display:flex;flex-wrap:wrap;gap:clamp(10px,2vw,26px);align-items:flex-start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.teams{display:flex;flex-wrap:wrap;gap:8px}
+.tm{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:2px solid var(--c);border-radius:16px;padding:5px 8px}
+.tm .an{font-size:28px;width:40px;height:40px;border-radius:12px;background:var(--c)}
+.tm input{width:clamp(90px,10vw,140px);background:transparent;border:0;color:var(--ink);font:700 16px inherit;outline:none}
+.tm .x{opacity:.6;font-size:18px;background:none;padding:4px}
+.add{border:2px dashed var(--line);border-radius:16px;padding:0 14px;min-height:54px;background:none;color:var(--mut);font-weight:700}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:700;font-size:15px}
+.seg button.on{background:var(--gold);color:#241800}
+.lbl{font-size:13px;color:var(--mut);margin-bottom:6px;font-weight:700}
+.foot{color:var(--mut);font-size:13px;margin-top:18px;line-height:1.5}
+/* ---------- juego ---------- */
+#game{padding:clamp(8px,1.6vh,18px) clamp(10px,2vw,28px);gap:clamp(6px,1.2vh,14px)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--tc);color:#160f00;font-weight:800;font-size:clamp(14px,2vh,19px)}
+.rnd{font-weight:800;color:var(--mut);font-size:clamp(14px,2vh,19px)}
+.score{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.sc{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.1);border:2px solid var(--c);font-weight:800;font-size:clamp(14px,2.1vh,20px)}
+.sc i{font-style:normal;font-size:clamp(18px,2.8vh,26px);width:1.5em;height:1.5em;display:grid;place-items:center;border-radius:50%;background:var(--c)}
+.sc.up{animation:pop .6s}
+@keyframes pop{40%{transform:scale(1.25)}}
+.ib{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);font-size:20px}
+.stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;width:min(1100px,96%);margin:0 auto}
+.card{position:relative;width:100%;min-height:min(56vh,520px);border-radius:34px;padding:clamp(16px,3vh,36px);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.card::before{content:"";position:absolute;inset:-40% -10% auto;height:70%;background:radial-gradient(closest-side,var(--tc),transparent);opacity:.22;filter:blur(10px)}
+.big{font-size:clamp(70px,16vh,170px);line-height:1}
+.h{font-size:clamp(28px,6vh,64px);font-weight:900;margin:10px 0 0;letter-spacing:-.01em}
+.p{font-size:clamp(16px,2.8vh,28px);color:var(--mut);margin-top:8px}
+.go{margin-top:clamp(14px,3vh,30px);padding:clamp(14px,2.4vh,22px) clamp(28px,4vw,52px);border-radius:22px;background:linear-gradient(145deg,#ffd166,#ff9f1c);color:#241500;font-weight:900;font-size:clamp(20px,3.4vh,34px);box-shadow:0 12px 30px rgba(255,159,28,.35)}
+.go:active{transform:scale(.97)}
+.cd{font-size:clamp(150px,36vh,360px);font-weight:900;color:var(--tc);line-height:1;animation:cd 1s ease-out both;text-shadow:0 20px 60px rgba(0,0,0,.4)}
+@keyframes cd{0%{transform:scale(2.4);opacity:0}25%{transform:scale(1);opacity:1}85%{opacity:1}100%{transform:scale(.7);opacity:0}}
+.busca{font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--tc);font-size:clamp(15px,2.4vh,24px)}
+.book{font-size:clamp(34px,min(11vh,11vw),120px);font-weight:900;line-height:1;margin-top:6px;letter-spacing:-.02em;animation:zoom .55s cubic-bezier(.2,1.4,.4,1) both}
+.cv{font-size:clamp(50px,min(15vh,17vw),165px);font-weight:900;line-height:1;color:var(--tc);animation:zoom .55s .12s cubic-bezier(.2,1.4,.4,1) both;text-shadow:0 10px 40px rgba(0,0,0,.35)}
+@keyframes zoom{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.test{margin-top:10px;font-size:clamp(14px,2.2vh,22px);color:var(--mut);font-weight:700}
+.timer{position:absolute;top:clamp(12px,2vh,22px);right:clamp(14px,2vw,26px);display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-weight:900;font-size:clamp(22px,4vh,40px)}
+.ring{width:clamp(30px,5vh,48px);height:clamp(30px,5vh,48px)}
+.skip{position:absolute;bottom:14px;right:16px;background:rgba(255,255,255,.1);padding:8px 14px;border-radius:12px;font-weight:700;color:var(--mut);font-size:14px}
+/* estante */
+.shelf{width:min(1100px,96%);margin:0 auto;display:grid;gap:5px;transition:opacity .4s}
+.row{display:flex;gap:2px;align-items:flex-end;height:clamp(26px,5vh,50px)}
+.row .tag{width:34px;font-size:11px;font-weight:800;color:var(--mut);align-self:center}
+.sp{flex:1;height:100%;border-radius:3px 3px 1px 1px;background:var(--g);opacity:.42;position:relative;transition:all .35s}
+.sp:nth-child(3n){height:88%}.sp:nth-child(4n+1){height:94%}
+.sp.hit{opacity:1;height:135%;box-shadow:0 0 0 3px #fff,0 0 22px var(--g);z-index:2;animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 0 3px #fff,0 0 40px var(--g)}}
+.sp .nm{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#111;font-weight:900;padding:4px 10px;border-radius:10px;font-size:clamp(13px,2vh,18px)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:clamp(10px,1.5vh,13px);color:var(--mut);margin-top:2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* pulsadores */
+.buzz{display:flex;gap:clamp(6px,1vw,14px);justify-content:center;flex-wrap:wrap}
+.bz{flex:1;max-width:330px;min-width:130px;display:flex;align-items:center;gap:10px;padding:clamp(10px,1.8vh,18px) 14px;border-radius:22px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:0 8px 0 color-mix(in srgb,var(--c) 45%,#000),0 14px 26px rgba(0,0,0,.3);font-weight:900;font-size:clamp(15px,2.4vh,24px);text-align:left;transition:transform .08s,box-shadow .08s,filter .2s}
+.bz:active{transform:translateY(6px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 45%,#000)}
+.bz .e{font-size:clamp(30px,5vh,50px);line-height:1}
+.bz small{display:block;font-size:.62em;opacity:.85;font-weight:700}
+.bz kbd{margin-left:auto;font:800 12px inherit;opacity:.7;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:2px 6px}
+.bz:disabled{filter:grayscale(1) brightness(.6);transform:none;box-shadow:none;cursor:default}
+.buzz.off .bz{pointer-events:none}
+/* encontrado */
+.ov{position:absolute;inset:0;display:none;place-items:center;background:rgba(5,10,25,.72);backdrop-filter:blur(6px);z-index:5;border-radius:34px}
+.ov.on{display:grid}
+.ov .in{text-align:center;padding:20px;animation:zoom .45s cubic-bezier(.2,1.4,.4,1) both}
+.ov .who{font-size:clamp(90px,20vh,200px);line-height:1;animation:bounce .9s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-14px) scale(1.06)}}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:clamp(14px,3vh,28px)}
+.ok,.no{padding:clamp(12px,2.2vh,20px) clamp(20px,3vw,40px);border-radius:20px;font-weight:900;font-size:clamp(18px,3vh,30px)}
+.ok{background:#22c55e;color:#032611;box-shadow:0 8px 0 #15803d}
+.no{background:rgba(255,255,255,.14)}
+.hint{margin-top:14px;font-size:clamp(17px,3vh,30px);max-width:900px;line-height:1.3}
+.hint em{display:block;font-style:normal;font-size:.6em;letter-spacing:.2em;text-transform:uppercase;color:var(--tc);font-weight:800;margin-bottom:4px}
+.plus{position:absolute;font-size:clamp(50px,10vh,100px);font-weight:900;color:#22c55e;animation:plus 1.2s ease-out forwards;pointer-events:none}
+@keyframes plus{0%{transform:translateY(20px) scale(.5);opacity:0}30%{opacity:1;transform:translateY(0) scale(1.1)}100%{transform:translateY(-120px);opacity:0}}
+/* final */
+#end{align-items:center;justify-content:center;text-align:center;padding:20px}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,26px);margin:clamp(16px,4vh,40px) 0}
+.pc{display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(110px,16vw,200px)}
+.pc .e{font-size:clamp(50px,10vh,100px);animation:bounce 1.2s ease-in-out infinite}
+.pc .n{font-weight:900;font-size:clamp(16px,2.6vh,26px)}
+.pc .b{width:100%;border-radius:18px 18px 6px 6px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 50%,#000));display:grid;place-items:start center;padding-top:10px;font-weight:900;font-size:clamp(26px,5vh,50px);color:rgba(0,0,0,.55)}
+.rest{color:var(--mut);font-size:clamp(15px,2.2vh,20px)}
+@media (max-height:520px),(max-width:700px){.shelf{display:none}}
+@media (max-width:700px){.bz{min-width:44%;font-size:15px}.bz kbd,.skip{display:none}.score{margin-left:0}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<section id="home" class="scr on">
+  <div class="brand"><div class="logo">📖</div><div><h1>Rapidez <span>bíblica</span></h1><div class="sub">Sale una cita: el primero que la encuentra pulsa «¡Lo encontré!» y la lee en voz alta.</div></div></div>
+  <div class="sec">1 · Equipos o jugadores</div>
+  <div class="opts">
+    <div class="box"><div class="teams" id="teams"></div></div>
+    <div class="box"><div class="lbl">Rondas</div><div class="seg" id="sR"></div></div>
+    <div class="box"><div class="lbl">Pista del libro en el estante</div><div class="seg" id="sP"></div></div>
+  </div>
+  <div class="sec">2 · Elige una temática para empezar</div>
+  <div class="grid" id="themes"></div>
+  <div class="foot">Citas según la numeración de la Reina-Valera. El juego no muestra el texto: cada uno lo busca y lo lee en su Biblia.<br>Teclas: 1–6 pulsadores · Espacio siguiente · F pantalla completa · Esc salir. Los nombres de los equipos se guardan solo en este dispositivo.</div>
+</section>
+
+<section id="game" class="scr">
+  <div class="top">
+    <div class="pill" id="gT"></div><div class="rnd" id="gR"></div>
+    <div class="score" id="gS"></div>
+    <button class="ib" id="bSnd" title="Sonido">🔊</button><button class="ib" id="bFs" title="Pantalla completa">⛶</button><button class="ib" id="bOut" title="Salir">✕</button>
+  </div>
+  <div class="stage">
+    <div class="card" id="card"></div>
+    <div class="ov" id="ov"><div class="in" id="ovIn"></div></div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+  <div class="buzz off" id="buzz"></div>
+</section>
+
+<section id="end" class="scr"></section>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+/* ===== Libros: 66, por grupos ===== */
+const BOOKS=["Génesis","Éxodo","Levítico","Números","Deuteronomio","Josué","Jueces","Rut","1 Samuel","2 Samuel","1 Reyes","2 Reyes","1 Crónicas","2 Crónicas","Esdras","Nehemías","Ester","Job","Salmos","Proverbios","Eclesiastés","Cantares","Isaías","Jeremías","Lamentaciones","Ezequiel","Daniel","Oseas","Joel","Amós","Abdías","Jonás","Miqueas","Nahúm","Habacuc","Sofonías","Hageo","Zacarías","Malaquías","Mateo","Marcos","Lucas","Juan","Hechos","Romanos","1 Corintios","2 Corintios","Gálatas","Efesios","Filipenses","Colosenses","1 Tesalonicenses","2 Tesalonicenses","1 Timoteo","2 Timoteo","Tito","Filemón","Hebreos","Santiago","1 Pedro","2 Pedro","1 Juan","2 Juan","3 Juan","Judas","Apocalipsis"];
+const GROUPS=[["Ley",0,4,"#f59e0b"],["Historia",5,16,"#ef4444"],["Poesía",17,21,"#ec4899"],["Profetas mayores",22,26,"#8b5cf6"],["Profetas menores",27,38,"#6366f1"],["Evangelios",39,42,"#22c55e"],["Hechos",43,43,"#14b8a6"],["Cartas",44,64,"#3b82f6"],["Apocalipsis",65,65,"#f97316"]];
+const gOf=i=>GROUPS.find(g=>i>=g[1]&&i<=g[2]);
+
+/* ===== Temáticas: [libro, capítulo:versículo, de qué trata] ===== */
+const THEMES=[
+ {id:"creacion",name:"La creación",ic:"🌍",c1:"#16a34a",c2:"#065f46",tc:"#86efac",refs:[
+  ["Génesis","1:1","Dios creó los cielos y la tierra."],["Génesis","1:27","Dios creó al ser humano a su imagen."],["Génesis","2:3","Dios bendijo y santificó el séptimo día."],["Éxodo","20:11","En seis días Dios hizo todo y reposó el séptimo."],["Salmos","19:1","Los cielos cuentan la gloria de Dios."],["Salmos","104:24","Dios hizo todas sus obras con sabiduría."],["Job","38:4","Dios pregunta a Job dónde estaba cuando fundó la tierra."],["Isaías","40:26","Dios cuenta las estrellas y las llama por su nombre."],["Juan","1:3","Todas las cosas fueron hechas por medio de él."],["Colosenses","1:16","En Cristo fueron creadas todas las cosas."],["Apocalipsis","14:7","Adorad al que hizo el cielo y la tierra."]]},
+ {id:"valentia",name:"Valentía",ic:"🦁",c1:"#f59e0b",c2:"#b45309",tc:"#fde68a",refs:[
+  ["Josué","1:9","Esfuérzate y sé valiente: Dios estará contigo."],["Deuteronomio","31:6","No temas: Dios no te dejará ni te desamparará."],["Isaías","41:10","No temas, porque yo estoy contigo."],["Salmos","27:1","El Señor es mi luz: ¿de quién temeré?"],["1 Samuel","17:45","David va contra Goliat en el nombre del Señor."],["Daniel","3:17","Nuestro Dios puede librarnos del horno de fuego."],["Filipenses","4:13","Todo lo puedo en Cristo que me fortalece."],["2 Timoteo","1:7","Dios no nos dio un espíritu de cobardía."],["Salmos","56:3","Cuando tengo miedo, confío en ti."],["Ester","4:14","Quizá para un momento como este has llegado."]]},
+ {id:"oracion",name:"La oración",ic:"🙏",c1:"#0ea5e9",c2:"#1e3a8a",tc:"#bae6fd",refs:[
+  ["Mateo","6:9","Jesús enseña a orar: «Padre nuestro…»."],["Filipenses","4:6","No os preocupéis: presentad todo a Dios en oración."],["1 Tesalonicenses","5:17","Orad sin cesar."],["Jeremías","33:3","Clama a mí y yo te responderé."],["Mateo","7:7","Pedid y se os dará; buscad y hallaréis."],["Santiago","5:16","Orad unos por otros."],["Salmos","145:18","Dios está cerca de los que le invocan."],["Daniel","6:10","Daniel oraba tres veces al día."],["1 Juan","5:14","Si pedimos según su voluntad, él nos oye."],["Marcos","1:35","Jesús se levantó de madrugada para orar."]]},
+ {id:"jesus",name:"Jesús",ic:"✝️",c1:"#e11d48",c2:"#7f1d1d",tc:"#fecdd3",refs:[
+  ["Juan","3:16","Dios amó tanto al mundo que dio a su Hijo."],["Juan","14:6","Jesús es el camino, la verdad y la vida."],["Juan","8:12","Jesús es la luz del mundo."],["Juan","10:11","Jesús es el buen pastor."],["Mateo","11:28","Venid a mí los cansados y yo os haré descansar."],["Lucas","2:11","Os ha nacido un Salvador."],["Isaías","9:6","Un niño nos es nacido: Admirable, Consejero."],["Juan","11:25","Jesús es la resurrección y la vida."],["Marcos","10:14","Dejad que los niños vengan a mí."],["Juan","15:5","Jesús es la vid y nosotros las ramas."],["Hebreos","13:8","Jesucristo es el mismo ayer, hoy y por los siglos."]]},
+ {id:"pablo",name:"El viaje de Pablo",ic:"⛵",c1:"#0891b2",c2:"#164e63",tc:"#a5f3fc",refs:[
+  ["Hechos","27:22","Pablo anima: no se perderá ninguna vida."],["Hechos","27:24","El ángel dice: «No temas, Pablo»."],["Hechos","27:25","Pablo dice: «Yo confío en Dios»."],["Hechos","27:35","Pablo da gracias y parte el pan delante de todos."],["Hechos","27:44","Todos llegaron a tierra a salvo."],["Hechos","28:3","Una víbora se prende en la mano de Pablo."],["Hechos","28:5","Pablo sacude la víbora en el fuego sin sufrir daño."],["Hechos","28:8","Pablo ora por el padre de Publio y lo sana."],["Hechos","28:15","Al ver a los hermanos, Pablo da gracias y cobra ánimo."],["Hechos","28:31","Pablo predica en Roma con toda libertad."],["2 Timoteo","4:7","He peleado la buena batalla y he guardado la fe."]]},
+ {id:"vuelve",name:"Jesús vuelve",ic:"🌅",c1:"#a855f7",c2:"#581c87",tc:"#e9d5ff",refs:[
+  ["Juan","14:3","Vendré otra vez y os llevaré conmigo."],["Hechos","1:11","Este mismo Jesús volverá como lo visteis irse."],["1 Tesalonicenses","4:16","El Señor descenderá del cielo con trompeta de Dios."],["Apocalipsis","1:7","Viene con las nubes y todo ojo le verá."],["Mateo","24:27","Su venida será como el relámpago."],["Mateo","24:44","Estad preparados."],["1 Corintios","15:52","En un abrir y cerrar de ojos."],["Tito","2:13","Esperamos la manifestación gloriosa de Jesús."],["Apocalipsis","21:4","Dios enjugará toda lágrima."],["Apocalipsis","22:12","Jesús dice: «Vengo pronto»."],["Isaías","11:6","El lobo vivirá con el cordero."],["2 Pedro","3:13","Esperamos cielos nuevos y tierra nueva."]]},
+ {id:"amor",name:"Amor y amistad",ic:"💛",c1:"#eab308",c2:"#a16207",tc:"#fef08a",refs:[
+  ["1 Juan","4:8","Dios es amor."],["1 Juan","4:19","Amamos porque él nos amó primero."],["1 Corintios","13:4","El amor es paciente y bondadoso."],["Juan","15:13","No hay amor más grande que dar la vida por los amigos."],["Proverbios","17:17","El amigo ama en todo tiempo."],["Juan","13:34","Amaos unos a otros como yo os he amado."],["Romanos","8:39","Nada nos podrá separar del amor de Dios."],["Efesios","4:32","Sed bondadosos y perdonaos unos a otros."],["Rut","1:16","Rut a Noemí: «Tu pueblo será mi pueblo»."],["Mateo","22:39","Amarás a tu prójimo como a ti mismo."]]},
+ {id:"promesas",name:"Dios me cuida",ic:"🐑",c1:"#14b8a6",c2:"#115e59",tc:"#99f6e4",refs:[
+  ["Salmos","23:1","El Señor es mi pastor, nada me faltará."],["Jeremías","29:11","Dios tiene planes de bien para ti."],["Mateo","28:20","Yo estoy con vosotros todos los días."],["Romanos","8:28","Todas las cosas ayudan a bien a los que aman a Dios."],["Salmos","121:2","Mi ayuda viene del Señor."],["Isaías","40:31","Los que esperan en Dios volarán como águilas."],["Proverbios","3:5","Confía en el Señor con todo tu corazón."],["Salmos","91:11","Dios mandará a sus ángeles a cuidarte."],["Mateo","6:26","Mirad las aves: vuestro Padre las alimenta."],["1 Pedro","5:7","Echad toda vuestra ansiedad sobre él."],["Lamentaciones","3:23","Sus misericordias son nuevas cada mañana."]]},
+ {id:"heroes",name:"Héroes de la fe",ic:"🛡️",c1:"#6366f1",c2:"#312e81",tc:"#c7d2fe",refs:[
+  ["Hebreos","11:1","La fe es la certeza de lo que se espera."],["Hebreos","11:7","Por la fe Noé preparó el arca."],["Génesis","12:1","Dios dice a Abram: «Vete de tu tierra»."],["Éxodo","14:21","Moisés extiende la mano y el mar se abre."],["Josué","6:20","Los muros de Jericó se derrumban."],["1 Samuel","3:10","Samuel: «Habla, que tu siervo escucha»."],["1 Samuel","17:49","La piedra de David da en la frente de Goliat."],["1 Reyes","18:38","Cae fuego del cielo en el altar de Elías."],["2 Reyes","5:14","Naamán se sumerge siete veces y queda sano."],["Daniel","6:22","Dios cierra la boca de los leones."],["Jonás","1:17","Dios prepara un gran pez para Jonás."]]},
+ {id:"ley",name:"Su Palabra y el sábado",ic:"📜",c1:"#f97316",c2:"#9a3412",tc:"#fed7aa",refs:[
+  ["Éxodo","20:3","No tendrás dioses ajenos delante de mí."],["Éxodo","20:8","Acuérdate del sábado para santificarlo."],["Éxodo","20:12","Honra a tu padre y a tu madre."],["Marcos","2:27","El sábado fue hecho para el ser humano."],["Isaías","58:13","Llamar al sábado delicia."],["Lucas","4:16","Jesús iba a la sinagoga el sábado, como era su costumbre."],["Juan","14:15","Si me amáis, guardad mis mandamientos."],["Salmos","119:105","Tu palabra es una lámpara a mis pies."],["Miqueas","6:8","Lo que Dios pide: justicia, misericordia y humildad."],["Eclesiastés","12:13","Teme a Dios y guarda sus mandamientos."]]}
+];
+const MIX={id:"mezcla",name:"Mezcla de todo",ic:"🎲",c1:"#334155",c2:"#0f172a",tc:"#ffd166",refs:THEMES.flatMap(t=>t.refs)};
+const ALL=[...THEMES,MIX];
+
+/* ===== Equipos ===== */
+const ANIMALS=[["🦁","Leones","#f59e0b"],["🦅","Águilas","#3b82f6"],["🐑","Ovejas","#22c55e"],["🐻","Osos","#a16207"],["🐬","Delfines","#06b6d4"],["🦊","Zorros","#ef4444"],["🐢","Tortugas","#10b981"],["🐘","Elefantes","#8b5cf6"],["🐝","Abejas","#eab308"],["🦉","Búhos","#ec4899"]];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let teams=ls.get("rb-teams",null)||[0,1,2].map(i=>({a:i,name:ANIMALS[i][1]}));
+let ROUNDS=ls.get("rb-rounds",8),HINT=ls.get("rb-hint",10);
+const KEYS="123456";
+function drawTeams(){
+  const el=$("#teams");el.innerHTML="";
+  teams.forEach((t,i)=>{const A=ANIMALS[t.a];const d=document.createElement("div");d.className="tm";d.style.setProperty("--c",A[2]);
+    d.innerHTML=`<button class="an" title="Cambiar animal">${A[0]}</button><input maxlength="16" value="${t.name.replace(/"/g,"&quot;")}"><button class="x" title="Quitar">✕</button>`;
+    d.querySelector(".an").onclick=()=>{let n=t.a;do{n=(n+1)%ANIMALS.length}while(teams.some(o=>o!==t&&o.a===n));if(t.name===ANIMALS[t.a][1])t.name=ANIMALS[n][1];t.a=n;save();drawTeams()};
+    d.querySelector("input").oninput=e=>{t.name=e.target.value||ANIMALS[t.a][1];save()};
+    d.querySelector(".x").onclick=()=>{if(teams.length>2){teams.splice(i,1);save();drawTeams()}};
+    el.appendChild(d)});
+  if(teams.length<6){const b=document.createElement("button");b.className="add";b.textContent="+ Añadir";b.onclick=()=>{const a=ANIMALS.findIndex((_,j)=>!teams.some(o=>o.a===j));teams.push({a,name:ANIMALS[a][1]});save();drawTeams()};el.appendChild(b)}
+}
+function save(){ls.set("rb-teams",teams)}
+function seg(id,opts,cur,set){const el=$(id);el.innerHTML="";opts.forEach(([v,l])=>{const b=document.createElement("button");b.textContent=l;if(v===cur)b.className="on";b.onclick=()=>{set(v);seg(id,opts,v,set)};el.appendChild(b)})}
+seg("#sR",[[5,"5"],[8,"8"],[10,"10"],[99,"Todas"]],ROUNDS,v=>{ROUNDS=v;ls.set("rb-rounds",v)});
+seg("#sP",[[0,"Desde el inicio"],[10,"A los 10 s"],[20,"A los 20 s"],[-1,"Sin pista"]],HINT,v=>{HINT=v;ls.set("rb-hint",v)});
+drawTeams();
+const tg=$("#themes");
+ALL.forEach(t=>{const b=document.createElement("button");b.className="th";b.style.setProperty("--c1",t.c1);b.style.setProperty("--c2",t.c2);
+  b.innerHTML=`<div class="ic">${t.ic}</div><b>${t.name}</b><small>${t.refs.length} citas</small>`;b.onclick=()=>start(t);tg.appendChild(b)});
+
+/* ===== Sonido ===== */
+let ac=null,snd=true;
+function A(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==="suspended")ac.resume();return ac}
+function tone(f,t0,d,type="sine",v=.18,f2){const c=A();if(!c||!snd)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+const S={tick:()=>tone(660,0,.18,"square",.08),go:()=>{tone(880,0,.12,"square",.1);tone(1320,.1,.5,"triangle",.16)},
+ buzz:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.07,.35,"triangle",.17)),
+ ok:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.09,.45,"sine",.18)),
+ no:()=>tone(220,0,.45,"sawtooth",.09,140),
+ win:()=>[523,659,784,659,784,1047,1047].forEach((f,i)=>tone(f,i*.14,i==6?.9:.3,"triangle",.17))};
+
+/* ===== Confeti ===== */
+const cv=$("#fx"),cx=cv.getContext("2d");let parts=[],raf=0;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}addEventListener("resize",size);size();
+function confetti(n=140,cols){const C=cols||["#ffd166","#ef476f","#06d6a0","#4cc9f0","#fff"];for(let i=0;i<n;i++)parts.push({x:cv.width*(.2+.6*Math.random()),y:cv.height*.45,vx:(Math.random()-.5)*cv.width*.018,vy:-Math.random()*cv.height*.022-cv.height*.006,r:Math.random()*6,vr:(Math.random()-.5)*.3,w:(6+Math.random()*8)*devicePixelRatio,c:C[i%C.length],l:1});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l>0&&p.y<cv.height+40);for(const p of parts){p.vy+=cv.height*.0006;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.l-=.006;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l*2);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore()}raf=parts.length?requestAnimationFrame(loop):0}
+
+/* ===== Juego ===== */
+let T=null,deck=[],ri=0,score=[],state="",t0=0,locked=[],timerRaf=0,cur=null,elapsed=0;
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(t){A();T=t;deck=shuffle(t.refs).slice(0,Math.min(ROUNDS,t.refs.length));ri=0;score=teams.map(()=>0);
+  document.documentElement.style.setProperty("--tc",t.tc);document.body.style.background=`radial-gradient(120% 90% at 50% 0%,${t.c1}55,#0b1530 70%)`;
+  $("#gT").innerHTML=`${t.ic} ${t.name}`;drawShelf();drawBuzz();drawScore();show("game");ready()}
+function drawScore(up){$("#gS").innerHTML=teams.map((t,i)=>`<div class="sc${up===i?" up":""}" style="--c:${ANIMALS[t.a][2]}"><i>${ANIMALS[t.a][0]}</i>${score[i]}</div>`).join("");$("#gR").textContent=`Ronda ${Math.min(ri+1,deck.length)} / ${deck.length}`}
+function drawBuzz(){const b=$("#buzz");b.innerHTML="";teams.forEach((t,i)=>{const A_=ANIMALS[t.a];const e=document.createElement("button");e.className="bz";e.style.setProperty("--c",A_[2]);e.innerHTML=`<span class="e">${A_[0]}</span><span>¡Lo encontré!<small>${esc(t.name)}</small></span><kbd>${KEYS[i]}</kbd>`;e.onclick=()=>found(i);b.appendChild(e)})}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function drawShelf(){const sh=$("#shelf");const row=(a,b,tag)=>`<div class="row"><span class="tag">${tag}</span>${BOOKS.slice(a,b).map((n,k)=>`<div class="sp" data-i="${a+k}" style="--g:${gOf(a+k)[3]}"></div>`).join("")}</div>`;
+  sh.innerHTML=row(0,39,"AT")+row(39,66,"NT")+`<div class="legend">${GROUPS.map(g=>`<span><i style="background:${g[3]}"></i>${g[0]}</span>`).join("")}</div>`}
+function mark(bi){document.querySelectorAll(".sp").forEach(s=>{const on=+s.dataset.i===bi;s.classList.toggle("hit",on);s.innerHTML=on?`<span class="nm">${BOOKS[bi]}</span>`:""})}
+function setBuzz(on){$("#buzz").classList.toggle("off",!on);document.querySelectorAll(".bz").forEach((b,i)=>b.disabled=on&&locked[i])}
+function ready(){state="ready";cancelAnimationFrame(timerRaf);mark(-1);setBuzz(false);$("#ov").classList.remove("on");drawScore();
+  $("#card").innerHTML=`<div class="big">📕</div><div class="h">Biblias cerradas</div><div class="p">Manos encima de la Biblia… ¿preparados?</div><button class="go" id="bGo">¡Preparados! ▶</button>`;$("#bGo").onclick=countdown}
+function countdown(){state="cd";let n=3;const step=()=>{if(state!=="cd")return;if(n===0){search();return}$("#card").innerHTML=`<div class="cd">${n}</div>`;S.tick();n--;setTimeout(step,850)};step()}
+function search(){state="search";cur=deck[ri];locked=teams.map(()=>false);const bi=BOOKS.indexOf(cur[0]);const g=gOf(bi);
+  $("#card").innerHTML=`<div class="timer"><svg class="ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle id="rg" cx="20" cy="20" r="17" fill="none" stroke="var(--tc)" stroke-width="5" stroke-linecap="round" stroke-dasharray="106.8" transform="rotate(-90 20 20)"/></svg><span id="tm">0,0</span></div>
+  <div class="busca">Busca</div><div class="book">${cur[0]}</div><div class="cv">${cur[1]}</div><div class="test">${bi<39?"Antiguo":"Nuevo"} Testamento · ${g[0]}</div><button class="skip" id="bSk">Saltar ⏭</button>`;
+  $("#bSk").onclick=()=>reveal(null);S.go();mark(HINT===0?bi:-1);setBuzz(true);t0=performance.now();elapsed=0;tick()}
+function tick(){if(state!=="search")return;elapsed=(performance.now()-t0)/1000;const el=$("#tm");if(el)el.textContent=elapsed.toFixed(1).replace(".",",");const rg=$("#rg");if(rg)rg.setAttribute("stroke-dashoffset",106.8*(1-(elapsed%10)/10));
+  if(HINT>0&&elapsed>=HINT&&!document.querySelector(".sp.hit"))mark(BOOKS.indexOf(cur[0]));timerRaf=requestAnimationFrame(tick)}
+function found(i){if(state!=="search"||locked[i])return;state="found";cancelAnimationFrame(timerRaf);S.buzz();const t=teams[i],An=ANIMALS[t.a];setBuzz(false);
+  $("#ovIn").innerHTML=`<div class="who">${An[0]}</div><div class="h" style="color:${An[2]}">¡${esc(t.name)} lo encontró!</div><div class="p">en ${elapsed.toFixed(1).replace(".",",")} segundos · <b style="color:#fff">${cur[0]} ${cur[1]}</b></div><div class="h" style="font-size:clamp(22px,4vh,40px)">📢 ¡Léelo en voz alta!</div><div class="btns"><button class="ok" id="bOk">✔ Correcto</button><button class="no" id="bNo">✖ No era</button></div>`;
+  $("#ov").classList.add("on");$("#bOk").onclick=()=>{score[i]++;S.ok();confetti(160,[An[2],"#ffd166","#fff"]);reveal(i)};
+  $("#bNo").onclick=()=>{S.no();locked[i]=true;$("#ov").classList.remove("on");if(locked.every(Boolean)){reveal(null);return}state="search";t0=performance.now()-elapsed*1000;setBuzz(true);tick()}}
+function reveal(w){state="reveal";cancelAnimationFrame(timerRaf);setBuzz(false);mark(BOOKS.indexOf(cur[0]));const last=ri>=deck.length-1;
+  const head=w==null?`<div class="big">📖</div><div class="h">${cur[0]} ${cur[1]}</div><div class="p">Esta vez nadie sumó: buscadlo juntos.</div>`:`<div class="big">${ANIMALS[teams[w].a][0]}</div><div class="h">+1 para ${esc(teams[w].name)}</div>`;
+  $("#ovIn").innerHTML=`${head}<div class="hint"><em>De qué trata</em>${cur[2]}</div><div class="btns"><button class="go" id="bNx">${last?"🏆 Ver resultados":"Siguiente ronda ▶"}</button></div>`;
+  $("#ov").classList.add("on");drawScore(w);if(w!=null){const p=document.createElement("div");p.className="plus";p.textContent="+1";$(".stage").appendChild(p);setTimeout(()=>p.remove(),1300)}
+  $("#bNx").onclick=next}
+function next(){if(ri>=deck.length-1){final();return}ri++;ready()}
+function final(){state="end";const ord=teams.map((t,i)=>({t,i,s:score[i]})).sort((a,b)=>b.s-a.s);const top=[ord[1],ord[0],ord[2]].filter(Boolean),H={1:"100%",2:"74%",3:"54%"};
+  const place=o=>ord.filter(x=>x.s>o.s).length+1;
+  $("#end").innerHTML=`<div class="big">🏆</div><h1>¡Gran trabajo, <span>equipo</span>!</h1><div class="sub">${T.ic} ${T.name} · ${deck.length} citas</div>
+   <div class="pod" style="height:clamp(220px,40vh,380px)">${top.map(o=>{const An=ANIMALS[o.t.a],pl=place(o);return`<div class="pc" style="height:${H[pl]||"45%"};--c:${An[2]}"><div class="e">${An[0]}</div><div class="n">${esc(o.t.name)}</div><div class="b" style="flex:1">${pl}º<small style="font-size:.5em">${o.s} pts</small></div></div>`}).join("")}</div>
+   ${ord.length>3?`<div class="rest">${ord.slice(3).map(o=>`${ANIMALS[o.t.a][0]} ${esc(o.t.name)}: ${o.s}`).join(" · ")}</div>`:""}
+   <div class="btns"><button class="go" id="bAg">🔁 Revancha</button><button class="no" id="bHm">Otra temática</button></div>`;
+  show("end");S.win();confetti(260);setTimeout(()=>confetti(160),900);$("#bAg").onclick=()=>start(T);$("#bHm").onclick=home}
+function home(){state="";cancelAnimationFrame(timerRaf);document.body.style.background="";show("home")}
+$("#bOut").onclick=()=>{if(confirm("¿Salir de la partida?"))home()};
+$("#bSnd").onclick=e=>{snd=!snd;e.target.textContent=snd?"🔊":"🔇"};
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};$("#bFs").onclick=fs;
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;const k=KEYS.indexOf(e.key);
+  if(k>=0&&k<teams.length){found(k);return}
+  if(e.key==="f"||e.key==="F")fs();
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();const b=$("#bGo")||($("#ov.on")&&$("#bNx"));if(b)b.click()}
+  if(e.key==="Escape"&&$("#game.on"))home()});
+})();
+</script>
+</body>
+</html>

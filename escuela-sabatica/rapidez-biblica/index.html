@@ -54,6 +54,9 @@ h1 span{color:var(--gold)}
 .sc.up{animation:pop .6s}
 @keyframes pop{40%{transform:scale(1.25)}}
 .ib{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);font-size:20px}
+.hb{height:44px;padding:0 16px;border-radius:14px;background:#fff;color:#0b1530;font-weight:900;font-size:16px}
+.homebar{display:flex;justify-content:flex-end;margin-bottom:6px}.homebar a{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.1);color:var(--ink);font-weight:800;text-decoration:none}
+#ask{position:fixed;inset:0;display:none;place-items:center;background:rgba(5,10,25,.78);z-index:60}#ask.on{display:grid}#ask .in{background:#16213a;border:1px solid var(--line);border-radius:26px;padding:26px 30px;text-align:center;max-width:90vw}
 .stage{flex:1;min-height:0;position:relative;display:grid;place-items:center;width:min(1100px,96%);margin:0 auto}
 .card{position:relative;width:100%;min-height:min(56vh,520px);border-radius:34px;padding:clamp(16px,3vh,36px);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
 .card::before{content:"";position:absolute;inset:-40% -10% auto;height:70%;background:radial-gradient(closest-side,var(--tc),transparent);opacity:.22;filter:blur(10px)}
@@ -122,6 +125,7 @@ h1 span{color:var(--gold)}
 <canvas id="fx"></canvas>
 
 <section id="home" class="scr on">
+  <div class="homebar"><a href="/">🏠 Recursos Adventistas</a></div>
   <div class="brand"><div class="logo">📖</div><div><h1>Rapidez <span>bíblica</span></h1><div class="sub">Sale una cita: el primero que la encuentra pulsa «¡Lo encontré!» y la lee en voz alta.</div></div></div>
   <div class="sec">1 · Equipos o jugadores</div>
   <div class="opts">
@@ -138,7 +142,7 @@ h1 span{color:var(--gold)}
   <div class="top">
     <div class="pill" id="gT"></div><div class="rnd" id="gR"></div>
     <div class="score" id="gS"></div>
-    <button class="ib" id="bSnd" title="Sonido">🔊</button><button class="ib" id="bFs" title="Pantalla completa">⛶</button><button class="ib" id="bOut" title="Salir">✕</button>
+    <button class="ib" id="bSnd" title="Sonido">🔊</button><button class="ib" id="bFs" title="Pantalla completa">⛶</button><button class="hb" id="bOut">🏠 Inicio</button>
   </div>
   <div class="stage">
     <div class="card" id="card"></div>
@@ -149,6 +153,7 @@ h1 span{color:var(--gold)}
 </section>
 
 <section id="end" class="scr"></section>
+<div id="ask"><div class="in"><div class="h" style="font-size:clamp(24px,4vh,36px)">¿Salir de la partida?</div><div class="p">Se pierden los puntos de esta partida.</div><div class="btns"><button class="ok" id="aY">Sí, salir</button><button class="no" id="aN">Seguir jugando</button></div></div></div>
 
 <script>
 (()=>{
@@ -263,17 +268,17 @@ function final(){state="end";const ord=teams.map((t,i)=>({t,i,s:score[i]})).sort
   $("#end").innerHTML=`<div class="big">🏆</div><h1>¡Gran trabajo, <span>equipo</span>!</h1><div class="sub">${T.ic} ${T.name} · ${deck.length} citas</div>
    <div class="pod" style="height:clamp(220px,40vh,380px)">${top.map(o=>{const An=ANIMALS[o.t.a],pl=place(o);return`<div class="pc" style="height:${H[pl]||"45%"};--c:${An[2]}"><div class="e">${An[0]}</div><div class="n">${esc(o.t.name)}</div><div class="b" style="flex:1">${pl}º<small style="font-size:.5em">${o.s} pts</small></div></div>`}).join("")}</div>
    ${ord.length>3?`<div class="rest">${ord.slice(3).map(o=>`${ANIMALS[o.t.a][0]} ${esc(o.t.name)}: ${o.s}`).join(" · ")}</div>`:""}
-   <div class="btns"><button class="go" id="bAg">🔁 Revancha</button><button class="no" id="bHm">Otra temática</button></div>`;
+   <div class="btns"><button class="go" id="bAg">🔁 Revancha</button><button class="no" id="bHm">🏠 Inicio</button></div>`;
   show("end");S.win();confetti(260);setTimeout(()=>confetti(160),900);$("#bAg").onclick=()=>start(T);$("#bHm").onclick=home}
 function home(){state="";cancelAnimationFrame(timerRaf);document.body.style.background="";show("home")}
-$("#bOut").onclick=()=>{if(confirm("¿Salir de la partida?"))home()};
+const ask=$("#ask");$("#bOut").onclick=()=>ask.classList.add("on");$("#aN").onclick=()=>ask.classList.remove("on");$("#aY").onclick=()=>{ask.classList.remove("on");home()};
 $("#bSnd").onclick=e=>{snd=!snd;e.target.textContent=snd?"🔊":"🔇"};
 const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};$("#bFs").onclick=fs;
 addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;const k=KEYS.indexOf(e.key);
   if(k>=0&&k<teams.length){found(k);return}
   if(e.key==="f"||e.key==="F")fs();
   if(e.key===" "||e.key==="Enter"){e.preventDefault();const b=$("#bGo")||($("#ov.on")&&$("#bNx"));if(b)b.click()}
-  if(e.key==="Escape"&&$("#game.on"))home()});
+  if(e.key==="Escape"&&$("#game.on"))ask.classList.toggle("on")});
 })();
 </script>
 </body>

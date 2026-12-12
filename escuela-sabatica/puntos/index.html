@@ -179,6 +179,19 @@ body.tv{background:radial-gradient(130% 100% at 50% 0%,#2c437a,#0d1428 70%);colo
 .famsend .fs-h small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .famsend textarea{width:100%;border-radius:16px;border:1px solid var(--line);background:#0b1a14;color:#e9fff1;padding:14px;font-size:14px;line-height:1.45;resize:vertical}
 .btn.wa{background:#25d366;color:#05351a;font-weight:800}
+
+.ficha .f{margin-bottom:16px}
+.ficha .mo{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:8px 0 6px}
+.ficha .sats{display:flex;flex-wrap:wrap;gap:8px}
+.ficha .sat{width:46px;height:46px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-weight:800;font-size:16px;transition:transform .1s}
+.ficha .sat.on{background:#ff6b6b;border-color:#ff6b6b;color:#fff;transform:scale(1.05)}
+.ficha .privacy{background:rgba(124,140,255,.12);border:1px solid rgba(124,140,255,.35);border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.45;margin:6px 0 12px}
+.ficha .cons{display:flex;gap:10px;align-items:flex-start;font-weight:700;margin-bottom:14px}
+.ficha .cons input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.frow{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.frow small{color:var(--mut)}
+.nudge{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:12px;border:1px solid rgba(255,200,61,.45);background:linear-gradient(135deg,rgba(255,200,61,.16),rgba(255,255,255,.04))}
+.nudge>span{font-size:30px}.nudge div{flex:1}.nudge small{display:block;color:var(--mut)}.nudge i{font-style:normal;font-size:26px;color:var(--gold)}
 /* familias */
 body.fam{min-height:100vh}
 #fam{max-width:540px;margin:0 auto;padding:22px 16px 40px}
@@ -238,7 +251,7 @@ body.fam{min-height:100vh}
 </section>
 
 <div id="app" class="hide">
-  <header class="top"><div><b>🏆 Puntos · Menores&nbsp;A</b><br><small id="who"></small></div><div class="sp"></div><a class="btn sm" href="?tv" target="_blank" rel="noopener" title="Abrir el marcador en la tele" style="white-space:nowrap">📺 Proyectar</a><button class="btn sm" id="bOut">Salir</button></header>
+  <header class="top"><div><b>🏆 Puntos · Menores&nbsp;A</b><br><small id="who"></small></div><div class="sp"></div><a class="btn sm" href="?tv" target="_blank" rel="noopener" title="Abrir el marcador en la tele" style="white-space:nowrap">📺 Proyectar</a><button class="btn sm ghost" id="bFicha" title="Mi ficha">👤</button><button class="btn sm" id="bOut">Salir</button></header>
   <main id="view"></main>
   <nav class="tabs" id="tabs"></nav>
 </div>

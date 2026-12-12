@@ -93,7 +93,7 @@ const CASOS = {
       { t: "q", e: "🥾", q: "Los demás fueron en barco. ¿Cómo fue Pablo hasta Asón?", ops: ["A caballo", "En barco", "Caminando, unos 55 km"], ok: 2, ref: "Hechos 20:13", exp: "Caminó solo: tiempo para orar y hablar con Dios." },
       { t: "q", e: "🗺️", q: "Mientras caminaba, ¿con qué país soñaba Pablo?", ops: ["España", "China", "Egipto"], ok: 0, ref: "Romanos 15:24", exp: "«Cuando vaya a España, iré a vosotros.» ¡El evangelio llegó hasta aquí!" },
       { t: "q", e: "📜", q: "En Mileto, ¿quién había dicho: «Más bienaventurado es dar que recibir»?", ops: ["Moisés", "Jesús", "Pedro"], ok: 1, ref: "Hechos 20:35", exp: "Pablo recordó estas palabras del Señor Jesús." },
-      { t: "accion", e: "👈", q: "¡Todos de pie!", sub: "Navegando a Siria, Chipre quedó a la IZQUIERDA del barco (Hechos 21:3). Señalad con el brazo izquierdo." },
+      { t: "accion", e: "👈🏼", q: "¡Todos de pie!", sub: "Navegando a Siria, Chipre quedó a la IZQUIERDA del barco (Hechos 21:3). Señalad con el brazo izquierdo." },
       { t: "q", e: "🏖️", q: "En Tiro, ¿quién fue a despedir a Pablo a la playa?", ops: ["Nadie", "Toda la iglesia, ¡hasta los niños!", "Solo los soldados"], ok: 1, ref: "Hechos 21:5", exp: "Todos, con mujeres y niños, oraron de rodillas en la playa." },
       { t: "q", e: "🪢", q: "En Cesarea, ¿qué hizo el profeta Ágabo?", ops: ["Le regaló un barco", "Se ató manos y pies con el cinto de Pablo", "Le cantó una canción"], ok: 1, ref: "Hechos 21:11", exp: "Era un aviso: en Jerusalén atarían a Pablo." },
       { t: "q", e: "🔎", q: "Caso final: ¿por qué siguió Pablo hacia Jerusalén?", ops: ["No sabía lo que le esperaba", "Confiaba en Dios, pasara lo que pasara", "Era cabezota y no escuchaba"], ok: 1, ref: "Hechos 21:13-14", exp: "Le avisaron muchas veces. Lo pensó bien… y confió en Dios." },
@@ -107,13 +107,13 @@ const CASOS = {
     pasos: [
       { t: "q", e: "🌍", q: "¿En qué país vive Filip?", ops: ["Croacia", "Polonia", "Finlandia"], ok: 1, exp: "En Polonia. Su capital es Varsovia." },
       { t: "q", e: "😔", q: "Sus padres ya no vivían juntos. Filip estaba triste y confundido. ¿Qué hacía?", ops: ["Se escondía", "Dejó de ir a la iglesia", "Hablaba con Dios: oraba"], ok: 2, exp: "«Yo oraba.» Y seguía yendo a la Escuela Sabática." },
-      { t: "q", e: "👩", q: "¿Quién le había enseñado que Dios escucha las oraciones?", ops: ["Su mamá", "Su maestro", "Un amigo"], ok: 0, exp: "Su mamá. Y Filip lo creyó." },
+      { t: "q", e: "👩🏼", q: "¿Quién le había enseñado que Dios escucha las oraciones?", ops: ["Su mamá", "Su maestro", "Un amigo"], ok: 0, exp: "Su mamá. Y Filip lo creyó." },
       { t: "q", e: "🌳", q: "¿Cuánto tiempo siguió orando Filip?", ops: ["Una semana", "Un mes", "Cinco años"], ok: 2, exp: "¡Cinco años! Primavera, verano, otoño, invierno… cinco veces." },
-      { t: "accion", e: "🙏", q: "¡Todos!", sub: "Juntad las manos como Filip y contad en voz alta los cinco años: 1, 2, 3, 4, 5." },
+      { t: "accion", e: "🙏🏼", q: "¡Todos!", sub: "Juntad las manos como Filip y contad en voz alta los cinco años: 1, 2, 3, 4, 5." },
       { t: "q", e: "🏫", q: "Filip hizo otra oración: quería estudiar en Kompas. ¿Cuánto tiempo oró por eso?", ops: ["Un año", "Un día", "Diez años"], ok: 0, exp: "Su papá no estaba convencido. Filip oró un año… y su papá aceptó." },
       { t: "q", e: "🚗", q: "Viven a 35 km de la escuela. ¿Qué hace su papá mientras Filip está en clase?", ops: ["Se vuelve a casa a dormir", "Espera trabajando con su computadora", "Juega al fútbol"], ok: 1, exp: "Requiere tiempo, esfuerzo y sacrificio. ¡Para Filip vale la pena!" },
       { t: "q", e: "📖", q: "¿Qué hace la clase de Filip cada mañana?", ops: ["Estudian la Biblia sentados en círculo", "Ven la televisión", "Hacen un examen"], ok: 0, exp: "Para Filip, aprender de Dios forma parte de cada día." },
-      { t: "q", e: "🙌", q: "¿Qué notó su mamá en las oraciones de Filip?", ops: ["Que eran más cortas", "Que se volvieron más maduras", "Que dejó de orar"], ok: 1, exp: "Empezó a orar por cosas por las que nunca había orado." },
+      { t: "q", e: "🙌🏼", q: "¿Qué notó su mamá en las oraciones de Filip?", ops: ["Que eran más cortas", "Que se volvieron más maduras", "Que dejó de orar"], ok: 1, exp: "Empezó a orar por cosas por las que nunca había orado." },
       { t: "q", e: "🔎", q: "Caso final: ¿cuál es la clave de la historia de Filip?", ops: ["Tuvo mucha suerte", "Lo resolvió él solo", "Oró y siguió orando, aunque tardara"], ok: 2, exp: "Dios escucha siempre. Y si no responde como esperamos, sabe qué es lo mejor." },
       { t: "todos", e: "🏗️", q: "Parte de la ofrenda de este trimestre ampliará las aulas de Kompas. ¿Por qué cosa nueva podemos orar nosotros esta semana?", resp: "Compartid ideas y anotadlas para la oración de la clase." },
       { t: "verso", ref: "1 Tesalonicenses 5:17", v: "Orad sin cesar." , sus: true },
@@ -190,7 +190,7 @@ function step() {
       ${p.ref ? `<span class="ref">📖 ${esc(p.ref)}</span>` : ""}<div id="fb"><button class="btn ghost" id="show">👀 Ver respuesta</button></div></div>${bar()}`;
   } else if (p.t === "accion") {
     state = "accion";
-    app.innerHTML = `${topBar()}<div class="stage"><div class="emoji">${p.e || "🙌"}</div><h1>${esc(p.q)}</h1><div class="q" style="font-weight:700">${esc(p.sub)}</div></div>${bar("¡Hecho! ▶")}`;
+    app.innerHTML = `${topBar()}<div class="stage"><div class="emoji">${p.e || "🙌🏼"}</div><h1>${esc(p.q)}</h1><div class="q" style="font-weight:700">${esc(p.sub)}</div></div>${bar("¡Hecho! ▶")}`;
   } else if (p.t === "verso") {
     state = "verso"; hidden = 0;
     app.innerHTML = `${topBar()}<div class="stage"><div class="who">📖 Versículo para memorizar · ${esc(p.ref)}</div>

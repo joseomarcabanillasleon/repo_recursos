@@ -172,6 +172,46 @@ body.tv{background:radial-gradient(130% 100% at 50% 0%,#2c437a,#0d1428 70%);colo
 #tv .bounce{animation:bnc .8s}
 @keyframes bnc{40%{transform:scale(1.08)}}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* familias */
+body.fam{min-height:100vh}
+#fam{max-width:540px;margin:0 auto;padding:22px 16px 40px}
+#fam .fh{text-align:center;padding:10px 0 18px}
+#fam .trophy{font-size:72px;line-height:1;animation:flo 3s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(255,200,61,.35))}
+#fam .fh small{display:inline-block;margin-top:10px;padding:6px 14px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+#fam h1{margin:12px 0 0;font-size:34px;line-height:1.05;font-weight:900}
+#fam h1 span{color:var(--gold)}
+#fam .fcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0;backdrop-filter:blur(10px)}
+#fam .ftot{text-align:center}
+#fam .ftot b{display:block;font-size:64px;line-height:1;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+#fam .ftot span{color:var(--mut);font-weight:700}
+#fam .stack{display:flex;height:14px;border-radius:99px;overflow:hidden;margin-top:16px;gap:3px}
+#fam .stack i{flex:1;background:var(--c);transition:flex 1.4s cubic-bezier(.2,.9,.3,1)}
+#fam .ftot p{margin:14px 0 0;color:var(--mut);font-size:15px}
+#fam .fteam{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:12px 0;border-radius:var(--r);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 38%,transparent),rgba(255,255,255,.05));border:1px solid color-mix(in srgb,var(--c) 55%,transparent);animation:fin .6s calc(var(--k)*.12s) both}
+#fam .fteam .em{width:62px;height:62px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:38px;border:4px solid var(--c);box-shadow:0 6px 16px rgba(0,0,0,.3);animation:flo 3s calc(var(--k)*.4s) ease-in-out infinite}
+#fam .fteam .nm{flex:1;min-width:0}
+#fam .fteam .nm b{font-size:20px;font-weight:900}
+#fam .fteam .nm small{display:block;color:var(--mut);font-weight:700;font-size:13px;margin:2px 0 8px}
+#fam .fteam .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+#fam .fteam .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--c),#fff8);transition:width 1.4s cubic-bezier(.2,.9,.3,1)}
+#fam .fteam .pt{font-size:36px;font-weight:900;font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+#fam .bounce{animation:bnc .8s}
+#fam h2{margin:0 0 6px;font-size:21px}
+#fam h3{margin:18px 0 10px;font-size:17px}
+#fam .m{margin:0 0 10px;color:var(--mut)}
+#fam .how{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:700}
+#fam .how .e{font-size:28px;width:36px;text-align:center}
+#fam .how span:nth-child(2){flex:1}
+#fam em{font-style:normal;font-weight:900;background:var(--ok);color:#06331b;border-radius:10px;padding:3px 9px}
+#fam .xg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#fam .xg div{background:var(--card2);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+#fam .xg .e{font-size:30px}
+#fam .xg b{font-size:14px}
+#fam .xg em{background:var(--gold);color:#3a2800}
+#fam .priv{color:var(--mut);font-size:13px;text-align:center;margin:18px 6px 0}
+#fam .ffoot{text-align:center;font-weight:900;font-size:20px;margin-top:18px}
+@keyframes fin{from{opacity:0;transform:translateY(16px)}}
+
 </style>
 </head>
 <body>
@@ -197,6 +237,7 @@ body.tv{background:radial-gradient(130% 100% at 50% 0%,#2c437a,#0d1428 70%);colo
 </div>
 
 <section id="tv" class="hide"></section>
+<section id="fam" class="hide"></section>
 <canvas id="fx"></canvas>
 <script type="module" src="./app.js"></script>
 </body>

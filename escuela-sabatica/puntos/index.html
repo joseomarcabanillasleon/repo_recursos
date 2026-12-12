@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Puntos · Menores A</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
 <meta name="theme-color" content="#1d2b4f">
 <style>
 :root{--bg:#0d1430;--bg2:#1b2a63;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.12);--ink:#f4f6ff;--mut:#a9b3d6;--line:rgba(255,255,255,.12);--pri:#7c8cff;--gold:#ffc83d;--ok:#3ddc84;--bad:#ff6b6b;--r:22px}
@@ -192,6 +193,14 @@ body.tv{background:radial-gradient(130% 100% at 50% 0%,#2c437a,#0d1428 70%);colo
 .frow small{color:var(--mut)}
 .nudge{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:12px;border:1px solid rgba(255,200,61,.45);background:linear-gradient(135deg,rgba(255,200,61,.16),rgba(255,255,255,.04))}
 .nudge>span{font-size:30px}.nudge div{flex:1}.nudge small{display:block;color:var(--mut)}.nudge i{font-style:normal;font-size:26px;color:var(--gold)}
+
+html,body{overflow-x:hidden}
+header.top .hw{flex:1;min-width:0;display:flex;flex-direction:column}
+header.top .hw b,header.top .hw small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .hb{flex:none;padding:9px 12px}
+@media (max-width:560px){header.top .lbl{display:none}header.top{gap:8px;padding:10px 10px}header.top b{font-size:16px}
+nav.tabs{width:calc(100% - 12px);max-width:none;padding:5px;gap:0;justify-content:space-between}
+nav.tabs button{flex:1 1 0;min-width:0;padding:6px 1px;font-size:9.5px;letter-spacing:-.2px}nav.tabs button i{font-size:20px}}
 /* familias */
 body.fam{min-height:100vh}
 #fam{max-width:540px;margin:0 auto;padding:22px 16px 40px}
@@ -251,7 +260,7 @@ body.fam{min-height:100vh}
 </section>
 
 <div id="app" class="hide">
-  <header class="top"><div><b>🏆 Puntos · Menores&nbsp;A</b><br><small id="who"></small></div><div class="sp"></div><a class="btn sm" href="?tv" target="_blank" rel="noopener" title="Abrir el marcador en la tele" style="white-space:nowrap">📺 Proyectar</a><button class="btn sm ghost" id="bFicha" title="Mi ficha">👤</button><button class="btn sm" id="bOut">Salir</button></header>
+  <header class="top"><div class="hw"><b>🏆 Puntos · Menores&nbsp;A</b><small id="who"></small></div><a class="btn sm hb" href="?tv" target="_blank" rel="noopener" title="Abrir el marcador en la tele">📺<span class="lbl"> Proyectar</span></a><button class="btn sm ghost hb" id="bFicha" title="Mi ficha" aria-label="Mi ficha">👤</button><button class="btn sm hb" id="bOut">Salir</button></header>
   <main id="view"></main>
   <nav class="tabs" id="tabs"></nav>
 </div>

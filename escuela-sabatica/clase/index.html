@@ -201,6 +201,12 @@ header.top .hb{flex:none;padding:9px 12px}
 @media (max-width:560px){header.top .lbl{display:none}header.top{gap:8px;padding:10px 10px}header.top b{font-size:16px}
 nav.tabs{width:calc(100% - 12px);max-width:none;padding:5px;gap:0;justify-content:space-between}
 nav.tabs button{flex:1 1 0;min-width:0;padding:6px 1px;font-size:9.5px;letter-spacing:-.2px}nav.tabs button i{font-size:20px}}
+
+.gbtn{background:#fff;color:#1f1f1f;box-shadow:0 8px 20px rgba(0,0,0,.25);gap:10px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:14px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.mrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.mrow .who{flex:1;min-width:0}.mrow .who small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
 /* familias */
 body.fam{min-height:100vh}
 #fam{max-width:540px;margin:0 auto;padding:22px 16px 40px}
@@ -249,6 +255,7 @@ body.fam{min-height:100vh}
     <div class="logo">📖</div><h1>Menores A</h1>
     <p>Acceso para los maestros de la clase.</p>
     <div id="lmsg"></div>
+    <div id="gbox" class="hide"><button type="button" class="btn full gbtn" id="lgoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg><span>Continuar con Google</span></button><div class="or"><span>o con tu correo</span></div></div>
     <form id="lform">
       <label class="f"><span>Correo</span><input id="lemail" type="email" autocomplete="email" required></label>
       <label class="f"><span>Contraseña</span><input id="lpass" type="password" autocomplete="current-password" minlength="6" required></label>

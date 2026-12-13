@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prosigo a la meta · camino a la Ciudad Santa</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c2156">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b3790'/%3E%3Ccircle cx='46' cy='17' r='8' fill='%23ffd166'/%3E%3Cpath d='M4 56 25 22l9 13 7-9 19 30z' fill='%23e8f0ff'/%3E%3Cpath d='M25 22l9 13-5 2-4-6-5 5z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+/* ============================================================
+   CALENDARIO · qué lección toca cada sábado (fácil de editar)
+   Formato:  { sabado: "AAAA-MM-DD", leccion: "id" }
+   Ids:  "dia-que-esperamos"  · El día que esperamos
+         "quien-vivira"       · ¿Quién vivirá eternamente?
+         "nuevo-mundo"        · Un hermoso nuevo mundo
+         "amor"               · Y mientras esperamos… amor
+   El juego preselecciona la lección del próximo sábado (o la de hoy, si es sábado).
+   ============================================================ */
+window.CALENDARIO = [
+  { sabado: "2026-12-12", leccion: "dia-que-esperamos" },  // lección 11 (según trimestre.js)
+  { sabado: "2026-12-19", leccion: "quien-vivira" },       // lección 12 · confirmado
+  { sabado: "2026-12-26", leccion: "nuevo-mundo" },        // lección 13
+];
+</script>
+<style>
+:root{--ink:#fff;--mut:#c8d1f2;--gold:#ffd166;--line:rgba(255,255,255,.18);--glass:rgba(16,22,62,.62);
+--f:"Nunito","Segoe UI Rounded","SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#141a46;color:var(--ink);font-family:var(--f);-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+input{-webkit-user-select:text;user-select:text}
+a{color:inherit}
+kbd{font:800 .72em var(--f);background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3);border-bottom-width:3px;border-radius:7px;padding:.05em .45em;margin-left:.4em;white-space:nowrap}
+#cv,#fx{position:fixed;inset:0;width:100%;height:100%;display:block}
+#fx{pointer-events:none;z-index:90}
+.hide{display:none!important}
+.navs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nl{display:inline-flex;align-items:center;gap:7px;height:clamp(36px,5.6vh,48px);padding:0 clamp(12px,1.2vw,18px);border-radius:14px;background:rgba(255,255,255,.12);border:1px solid var(--line);font-weight:800;font-size:clamp(13px,1.9vh,17px);text-decoration:none;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s,transform .15s;white-space:nowrap}
+.nl:hover{background:rgba(255,255,255,.22);transform:translateY(-1px)}
+.ib{width:clamp(36px,5.6vh,50px);height:clamp(36px,5.6vh,50px);border-radius:14px;background:rgba(255,255,255,.12);border:1px solid var(--line);font-size:clamp(16px,2.6vh,22px);display:inline-grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .15s}
+.ib:hover{background:rgba(255,255,255,.24)}
+
+/* ============ PANTALLA INICIAL ============ */
+#setup{position:fixed;inset:0;z-index:30;overflow:auto;padding:clamp(10px,2.4vh,30px) clamp(14px,3.2vw,56px) 24px;background:linear-gradient(90deg,rgba(10,14,44,.94) 0%,rgba(10,14,44,.86) 44%,rgba(10,14,44,.38) 70%,rgba(10,14,44,0) 92%)}
+.stop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sbody{max-width:1000px}
+.brand{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);margin-top:clamp(6px,2vh,26px)}
+.logo{width:clamp(58px,12vh,118px);height:clamp(58px,12vh,118px);flex:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4));animation:flo 4s ease-in-out infinite}
+@keyframes flo{50%{transform:translateY(-6px) rotate(-2deg)}}
+h1{margin:0;font-size:clamp(36px,9vh,96px);line-height:.92;letter-spacing:-.025em;font-weight:900;text-shadow:0 6px 30px rgba(0,0,0,.4)}
+h1 span{background:linear-gradient(180deg,#ffe9a8,#ffc14d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vref{display:inline-block;margin-top:8px;font-weight:800;font-size:clamp(12px,1.9vh,17px);color:#ffe9a8;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.35);border-radius:999px;padding:.15em .8em}
+.tag{color:var(--mut);font-size:clamp(14px,2.4vh,22px);margin-top:6px;font-weight:700;max-width:760px;line-height:1.3}
+.sec{margin:clamp(12px,2.6vh,28px) 0 clamp(6px,1.2vh,12px);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(11px,1.7vh,14px);color:#aab6e6;display:flex;align-items:center;gap:10px}
+.sec b{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--gold);color:#3a2600;letter-spacing:0;font-size:1.05em}
+.lessons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.1vw,16px)}
+.les{position:relative;text-align:left;border-radius:20px;padding:clamp(10px,1.8vh,18px) clamp(10px,1vw,16px);min-height:clamp(92px,17vh,176px);background:linear-gradient(150deg,var(--c1),var(--c2));border:3px solid rgba(255,255,255,.08);box-shadow:0 10px 26px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .18s,border-color .18s,box-shadow .18s;overflow:hidden;display:flex;flex-direction:column}
+.les::after{content:"";position:absolute;right:-34px;bottom:-34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}
+.les:hover{transform:translateY(-3px)}
+.les.on{border-color:#fff;transform:translateY(-4px);box-shadow:0 0 0 4px rgba(255,209,102,.75),0 16px 34px rgba(0,0,0,.4)}
+.les .n{padding-right:clamp(30px,5.6vh,56px);font-weight:900;font-size:clamp(10px,1.5vh,13px);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.les b{font-size:clamp(15px,2.7vh,25px);line-height:1.08;margin-top:4px;padding-right:clamp(30px,5.6vh,56px);text-shadow:0 2px 8px rgba(0,0,0,.2)}
+.les .d{margin-top:auto;font-size:clamp(11px,1.6vh,14px);font-weight:700;opacity:.92;padding-top:6px}
+.les .ic{position:absolute;right:8px;top:6px;font-size:clamp(22px,4.6vh,44px);filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.les .badge{position:absolute;right:10px;bottom:10px;z-index:1;background:var(--gold);color:#3a2600;font-weight:900;font-size:clamp(10px,1.45vh,13px);padding:3px 9px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.row2{display:flex;flex-wrap:wrap;gap:clamp(10px,1.6vw,22px);align-items:stretch}
+.box{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:20px;padding:clamp(10px,1.5vh,16px)}
+.lbl{font-size:clamp(11px,1.6vh,14px);color:var(--mut);margin-bottom:8px;font-weight:800}
+.teams{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tm{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:2px solid var(--c);border-radius:16px;padding:5px 6px 5px 5px}
+.tm .an{font-size:clamp(22px,3.6vh,30px);width:clamp(38px,6vh,48px);height:clamp(38px,6vh,48px);border-radius:12px;background:var(--c);display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.tm input{width:clamp(96px,10vw,150px);background:transparent;border:0;color:#fff;font:800 clamp(14px,2.1vh,18px) var(--f);outline:none}
+.tm .x{opacity:.55;font-size:16px;padding:4px 6px}
+.tm .x:hover{opacity:1}
+.add{border:2px dashed var(--line);border-radius:16px;padding:0 14px;min-height:clamp(46px,7vh,60px);color:var(--mut);font-weight:800}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:clamp(8px,1.3vh,12px) clamp(10px,1vw,15px);border-radius:12px;background:rgba(255,255,255,.1);font-weight:800;font-size:clamp(13px,1.9vh,16px)}
+.seg button.on{background:var(--gold);color:#2b1a05}
+.gorow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(14px,3vh,30px)}
+.go{display:inline-flex;align-items:center;gap:12px;padding:clamp(12px,2.2vh,20px) clamp(26px,3vw,46px);border-radius:22px;background:linear-gradient(145deg,#ffe08a,#ffb238);color:#3a2300;font-weight:900;font-size:clamp(20px,3.6vh,32px);box-shadow:0 8px 0 #b56a12,0 18px 36px rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
+.go:hover{transform:translateY(-2px)}
+.go:active{transform:translateY(5px);box-shadow:0 3px 0 #b56a12,0 8px 16px rgba(0,0,0,.3)}
+.qinfo{color:var(--mut);font-size:clamp(12px,1.7vh,15px);font-weight:700;line-height:1.45}
+.qinfo button{color:var(--gold);text-decoration:underline;font-weight:800}
+.foot{color:#9aa6d6;font-size:clamp(11px,1.55vh,13.5px);margin-top:clamp(14px,2.4vh,24px);line-height:1.55;max-width:860px}
+
+/* ============ HUD ============ */
+#hud{position:fixed;left:0;right:0;top:0;z-index:20;pointer-events:none;padding:clamp(6px,1.2vh,14px) clamp(8px,1.2vw,18px)}
+#hud>*{pointer-events:auto}
+.hrow{display:flex;align-items:center;gap:clamp(6px,.9vw,14px)}
+.hbrand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(15px,2.6vh,26px);text-shadow:0 2px 10px rgba(0,0,0,.45);white-space:nowrap}
+.hbrand span{color:var(--gold)}
+.trail{position:relative;flex:1;min-width:150px;height:clamp(34px,5.6vh,54px);border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:0 clamp(18px,2.2vh,26px)}
+.tin{position:absolute;left:clamp(18px,2.2vh,26px);right:clamp(18px,2.2vh,26px);top:50%;height:6px;margin-top:-3px;border-radius:3px;background:rgba(255,255,255,.18)}
+#tfill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#7bd88f,#ffd166);width:0}
+.tn{position:absolute;top:50%;width:clamp(22px,3.6vh,34px);height:clamp(22px,3.6vh,34px);margin:calc(clamp(22px,3.6vh,34px)/-2) 0 0 calc(clamp(22px,3.6vh,34px)/-2);border-radius:50%;display:grid;place-items:center;font-size:clamp(11px,1.9vh,17px);background:#2b3470;border:2px solid rgba(255,255,255,.35);transition:background .4s,transform .4s}
+.tn.done{background:#2f9e5a;border-color:#a7f3c0}
+.tn.next{transform:scale(1.18);border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,209,102,.35)}
+.tn.goal{background:linear-gradient(145deg,#fff1b8,#ffbf3c);border-color:#fff}
+#tme{position:absolute;top:50%;font-size:clamp(18px,3.4vh,32px);margin:calc(clamp(18px,3.4vh,32px)/-1.6) 0 0 calc(clamp(18px,3.4vh,32px)/-2);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));transition:left .2s linear;z-index:2}
+#scores{display:flex;gap:clamp(4px,.6vw,10px)}
+.sc{display:flex;align-items:center;gap:6px;padding:3px clamp(8px,1vw,14px) 3px 3px;border-radius:999px;background:var(--glass);border:2px solid var(--c);font-weight:900;font-size:clamp(13px,2.3vh,22px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .3s,box-shadow .3s;white-space:nowrap}
+.sc i{font-style:normal;font-size:clamp(15px,2.8vh,26px);width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:50%;background:var(--c)}
+.sc.cur{transform:scale(1.08);box-shadow:0 0 0 3px rgba(255,255,255,.65),0 6px 18px rgba(0,0,0,.35)}
+.sc.up{animation:pop .7s}
+@keyframes pop{35%{transform:scale(1.32)}}
+#altc{position:fixed;left:clamp(8px,1.2vw,18px);bottom:clamp(8px,1.4vh,16px);z-index:20;display:flex;gap:8px;align-items:center;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px clamp(10px,1vw,14px);border-radius:999px;background:var(--glass);border:1px solid var(--line);font-weight:800;font-size:clamp(12px,1.9vh,18px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+.chip small{font-weight:700;color:var(--mut)}
+
+/* ============ TURNO / AVISOS ============ */
+#turn{position:fixed;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none}
+.tcard{pointer-events:auto;background:var(--c);text-align:center;padding:clamp(14px,3vh,34px) clamp(26px,4vw,64px);border-radius:32px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#141a46));box-shadow:0 0 0 5px rgba(255,255,255,.85),0 30px 80px rgba(0,0,0,.5);animation:tin .7s cubic-bezier(.2,1.5,.4,1) both;max-width:92vw}
+@keyframes tin{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.tcard .em{font-size:clamp(54px,16vh,170px);line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.3));animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+.tcard .tt{font-weight:900;font-size:clamp(26px,7vh,80px);line-height:1;margin-top:6px;text-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tcard .ts{font-weight:800;font-size:clamp(14px,2.8vh,30px);margin-top:clamp(6px,1.4vh,14px);opacity:.95}
+.tcard .tk{margin-top:clamp(8px,1.6vh,16px);font-size:clamp(12px,1.8vh,17px);opacity:.8;font-weight:700}
+#toast{position:fixed;left:50%;top:clamp(56px,13vh,140px);transform:translate(-50%,-10px);z-index:45;pointer-events:none;font-weight:900;font-size:clamp(18px,4vh,44px);padding:clamp(8px,1.4vh,14px) clamp(18px,2vw,30px);border-radius:999px;background:rgba(16,22,62,.78);border:2px solid rgba(255,255,255,.4);box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;transition:opacity .35s,transform .35s;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ PREGUNTA (estilo Kahoot) ============ */
+#qz{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 40%,rgba(12,16,48,.42),rgba(8,10,34,.82));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:clamp(6px,1.8vh,24px) clamp(8px,2vw,30px)}
+.qp{width:min(1560px,100%);height:100%;max-height:1000px;display:flex;flex-direction:column;gap:clamp(6px,1.5vh,18px);animation:qin .5s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes qin{0%{transform:translateY(30px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
+.qh{display:flex;align-items:center;gap:clamp(6px,.8vw,12px);flex:none}
+.qchip{display:inline-flex;align-items:center;gap:8px;height:clamp(32px,6.4vh,66px);padding:0 clamp(10px,1.3vw,22px);border-radius:999px;background:rgba(255,255,255,.14);border:1px solid var(--line);font-weight:900;font-size:clamp(13px,2.6vh,28px);white-space:nowrap}
+.qchip.team{background:var(--c);border:2px solid rgba(255,255,255,.75);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.qchip .e{font-size:1.3em}
+.dots{display:inline-flex;gap:5px;margin-left:4px}
+.dots i{width:.55em;height:.55em;border-radius:50%;background:rgba(255,255,255,.3)}
+.dots i.on{background:#fff}
+.sp{flex:1}
+.qst{font-weight:900;font-size:clamp(12px,2.3vh,26px);color:#ffe9a8;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.timer{position:relative;width:clamp(48px,11vh,124px);height:clamp(48px,11vh,124px);flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9eefc);box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.08);transition:transform .2s}
+.timer svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.timer .tb{fill:none;stroke:rgba(20,30,80,.12);stroke-width:9}
+.timer .tf{fill:none;stroke:#2bb673;stroke-width:9;stroke-linecap:round;stroke-dasharray:276.46;transition:stroke .4s}
+.timer .tc{position:absolute;inset:0;display:grid;place-items:center;color:#1b2150;font-weight:900;font-size:clamp(20px,4.6vh,52px);font-variant-numeric:tabular-nums}
+.timer .tc svg{position:static;transform:none;width:52%;height:52%}
+.timer.read .tf{stroke:#f2b632}
+.timer.soon .tf{stroke:#ff8a3d}
+.timer.soon{animation:tp 1s ease-in-out infinite}
+@keyframes tp{50%{transform:scale(1.08)}}
+.timer.pause{opacity:.75}
+.timer.pause .tc{font-size:clamp(16px,3.4vh,38px)}
+.qt{flex:none;display:grid;place-items:center;text-align:center;background:#fff;color:#1b1d3a;border-radius:clamp(14px,2.4vh,28px);padding:clamp(8px,2.2vh,28px) clamp(14px,2.4vw,44px);min-height:clamp(58px,17vh,210px);font-weight:900;font-size:clamp(16px,4.5vh,54px);line-height:1.16;box-shadow:0 10px 0 rgba(0,0,0,.12),0 20px 40px rgba(0,0,0,.25)}
+.qgrid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:clamp(6px,1.4vh,18px)}
+.opt{position:relative;display:flex;align-items:center;gap:clamp(8px,1.2vw,20px);text-align:left;padding:clamp(6px,1.4vh,18px) clamp(10px,1.4vw,26px);border-radius:clamp(12px,2vh,24px);background:var(--oc);color:#fff;font-weight:900;font-size:clamp(14px,3.4vh,40px);line-height:1.12;box-shadow:0 clamp(4px,.8vh,8px) 0 rgba(0,0,0,.28);transition:transform .15s,opacity .45s,filter .45s,box-shadow .15s;text-shadow:0 2px 3px rgba(0,0,0,.25);min-height:0;overflow:hidden}
+.opt:hover{transform:translateY(-2px)}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.opt .sh{flex:none;width:clamp(26px,6.6vh,76px);height:clamp(26px,6.6vh,76px);filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+.opt .sh svg{width:100%;height:100%;display:block}
+.opt .ot{flex:1}
+.opt .k{flex:none;align-self:flex-start;font-size:.55em;font-weight:900;background:rgba(0,0,0,.2);border-radius:8px;padding:.15em .5em;opacity:.85}
+.qread .opt{opacity:.14;filter:blur(5px) saturate(.6);pointer-events:none;transform:scale(.97)}
+.opt.dim{opacity:.28;filter:saturate(.4)}
+.opt.right{box-shadow:0 0 0 clamp(4px,.7vh,8px) #fff,0 0 40px rgba(255,255,255,.6);transform:scale(1.02);z-index:1}
+.opt.right::after{content:"✔";position:absolute;right:clamp(8px,1vw,18px);top:50%;transform:translateY(-50%);font-size:1.3em;background:#fff;color:#1d9a4f;border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center;text-shadow:none}
+.opt.wrong{animation:shake .5s}
+.opt.wrong::after{content:"✘";position:absolute;right:clamp(8px,1vw,18px);top:50%;transform:translateY(-50%);font-size:1.1em;background:rgba(0,0,0,.35);border-radius:50%;width:1.5em;height:1.5em;display:grid;place-items:center}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.fb{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.3vh,16px);background:#fff;color:#1b1d3a;border-radius:clamp(14px,2.4vh,28px);padding:clamp(10px,2vh,28px) clamp(14px,2vw,36px);box-shadow:0 20px 50px rgba(0,0,0,.35);animation:qin .45s cubic-bezier(.2,1.2,.4,1) both;overflow:auto}
+.fbh{display:flex;align-items:center;gap:clamp(10px,1.2vw,18px)}
+.fbi{flex:none;width:clamp(36px,7.4vh,84px);height:clamp(36px,7.4vh,84px);border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:clamp(20px,4.4vh,50px)}
+.fbh.ok .fbi{background:linear-gradient(145deg,#3ccf7a,#1e9a52);animation:tin .6s cubic-bezier(.2,1.6,.4,1)}
+.fbh.no .fbi{background:linear-gradient(145deg,#6c7bd8,#3c4aa8)}
+.fbh b{display:block;font-size:clamp(18px,4.2vh,48px);line-height:1.05}
+.fbh small{display:block;font-size:clamp(12px,2.3vh,26px);font-weight:800;color:#5b6290;margin-top:2px}
+.pts{margin-left:auto;font-weight:900;font-size:clamp(20px,4.8vh,56px);color:#fff;background:linear-gradient(145deg,#ffcf4d,#ff9f1c);padding:.08em .5em;border-radius:999px;box-shadow:0 6px 0 #c76a00;animation:tin .7s .15s cubic-bezier(.2,1.6,.4,1) both}
+.fbc{display:flex;align-items:center;gap:clamp(8px,1vw,16px);background:var(--oc);color:#fff;border-radius:clamp(10px,1.6vh,18px);padding:clamp(6px,1.2vh,14px) clamp(10px,1.2vw,20px);font-weight:900;font-size:clamp(14px,3.2vh,36px);line-height:1.12;text-shadow:0 2px 3px rgba(0,0,0,.25)}
+.fbc i{flex:none;width:clamp(22px,5vh,56px);height:clamp(22px,5vh,56px)}
+.fbc i svg{width:100%;height:100%;display:block}
+.fbe{margin:0;font-weight:700;font-size:clamp(13px,2.9vh,32px);line-height:1.3;color:#2c3160}
+.fbf{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto}
+.ref{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:clamp(13px,2.6vh,30px);color:#3c2a00;background:#ffeab0;border-radius:12px;padding:.25em .7em}
+.enc{font-weight:900;font-size:clamp(13px,2.6vh,28px);color:#b4531f}
+.go2{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:clamp(8px,1.6vh,18px) clamp(16px,2vw,34px);border-radius:16px;background:linear-gradient(145deg,#4c6fff,#2c3fc4);color:#fff;font-weight:900;font-size:clamp(15px,3vh,34px);box-shadow:0 6px 0 #1b2785;transition:transform .1s}
+.go2:active{transform:translateY(4px);box-shadow:0 2px 0 #1b2785}
+.go2 kbd{background:rgba(255,255,255,.18)}
+
+/* ============ FINAL ============ */
+#end{position:fixed;inset:0;z-index:60;overflow:auto;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vh,30px);background:radial-gradient(120% 100% at 50% 30%,rgba(255,236,170,.28),rgba(30,24,70,.72))}
+.ein{width:min(1200px,100%);text-align:center;background:rgba(22,18,64,.5);border:1px solid rgba(255,255,255,.25);border-radius:34px;padding:clamp(12px,3vh,36px) clamp(12px,2.4vw,40px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 30px 80px rgba(40,20,0,.35);animation:qin .8s cubic-bezier(.2,1.2,.4,1) both}
+.ek{display:inline-block;font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:clamp(12px,2.2vh,22px);color:#3a2600;background:var(--gold);padding:.3em 1em;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ein h2{margin:clamp(6px,1.6vh,16px) 0 0;font-size:clamp(26px,7.4vh,84px);line-height:1;font-weight:900;text-shadow:0 6px 30px rgba(60,30,0,.5)}
+.ein h2 span{color:#fff2bf}
+.emsg{margin:clamp(6px,1.4vh,14px) auto 0;max-width:900px;font-weight:800;font-size:clamp(14px,2.8vh,30px);line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.emsg b{color:var(--gold);white-space:nowrap}
+.eteams{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(8px,1.4vw,22px);margin-top:clamp(10px,2.6vh,30px)}
+.et{background:var(--c);min-width:clamp(130px,16vw,240px);padding:clamp(8px,1.8vh,20px) clamp(12px,1.4vw,22px);border-radius:24px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 50%,#151a48));border:3px solid rgba(255,255,255,.7);box-shadow:0 16px 40px rgba(0,0,0,.35);animation:tin .7s cubic-bezier(.2,1.5,.4,1) both}
+.et .e{font-size:clamp(36px,8.6vh,96px);line-height:1}
+.et .n{font-weight:900;font-size:clamp(15px,2.8vh,30px);margin-top:4px}
+.et .p{font-weight:900;font-size:clamp(24px,5.8vh,64px);line-height:1.05;color:#fff6d0;text-shadow:0 3px 10px rgba(0,0,0,.25)}
+.et .p small{font-size:.4em;color:#fff;opacity:.85}
+.et .s{font-size:clamp(12px,2vh,20px);font-weight:800;opacity:.92;margin-top:2px}
+.efact{margin:clamp(8px,1.6vh,16px) auto 0;max-width:820px;font-weight:700;font-size:clamp(11px,1.9vh,18px);color:#e6e2ff;opacity:.9}
+.efact b{color:var(--gold)}
+.etot{margin-top:clamp(10px,2.2vh,24px);font-weight:900;font-size:clamp(15px,3vh,32px)}
+.etot span{color:var(--gold)}
+.ebtns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:clamp(12px,2.6vh,28px)}
+.eb{display:inline-flex;align-items:center;gap:8px;padding:clamp(10px,1.8vh,16px) clamp(16px,1.8vw,26px);border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-weight:900;font-size:clamp(14px,2.4vh,22px);text-decoration:none;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.eb.pri{background:linear-gradient(145deg,#ffe08a,#ffb238);color:#3a2300;border:0;box-shadow:0 6px 0 #b56a12}
+
+/* ============ DIÁLOGOS ============ */
+#ask{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(5,8,26,.72)}
+#ask .in{background:#1b2358;border:1px solid var(--line);border-radius:26px;padding:clamp(16px,3vh,30px) clamp(20px,3vw,36px);text-align:center;max-width:92vw;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#ask h3{margin:0 0 6px;font-size:clamp(22px,4vh,36px)}
+#ask p{margin:0 0 16px;color:var(--mut);font-weight:700}
+#ask .bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#ask .bt button,#ask .bt a{padding:12px 18px;border-radius:14px;font-weight:900;background:rgba(255,255,255,.14);text-decoration:none;color:#fff}
+#ask .bt .y{background:var(--gold);color:#2b1a05}
+#rot{position:fixed;inset:0;z-index:99;display:none;place-items:center;text-align:center;background:#141a46;padding:30px;font-weight:900;font-size:22px}
+#rot div{font-size:64px;animation:rt 2s ease-in-out infinite}
+@keyframes rt{50%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (max-width:820px){body.playing #rot{display:grid}}
+@media (max-width:900px){.hbrand{display:none}}
+@media (max-width:760px){.lessons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:500px){.qst{display:none}.opt .k{display:none}.go2 kbd{display:none}.sc{padding-right:8px}}
+@media (max-width:700px){.sc b{font-size:.92em}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<!-- ===== PANTALLA INICIAL ===== -->
+<section id="setup">
+  <div class="stop">
+    <div class="navs"><a class="nl" href="../">← Escuela Sabática</a><a class="nl" href="/">🏠 Recursos Adventistas</a></div>
+    <div class="navs"><button class="ib" id="sSnd" title="Sonido (M)">🔊</button><button class="ib" id="sFs" title="Pantalla completa (F)">⛶</button></div>
+  </div>
+  <div class="sbody">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c8ff"/></linearGradient><radialGradient id="lg3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient></defs><rect width="120" height="120" rx="30" fill="url(#lg1)"/><circle cx="60" cy="34" r="26" fill="url(#lg3)"/><path d="M48 30h24v-6l-12-9-12 9z" fill="#fff8dc"/><rect x="50" y="30" width="20" height="10" fill="#fff1b8"/><path d="M8 104 44 46l14 20 12-16 42 54z" fill="#3a4aa8"/><path d="M44 46l14 20-7 3-7-9-8 7z" fill="url(#lg2)"/><path d="M70 50l10 14-6 2-4-5-5 3z" fill="url(#lg2)"/><path d="M14 104c20-10 30-24 46-26s22 8 32 4" stroke="#ffe6a3" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/></svg>
+      <div><h1>Prosigo <span>a la meta</span></h1><div class="vref">📖 Filipenses 3:14</div><div class="tag">Subid juntos el camino de la montaña hasta la Ciudad Santa. En cada obstáculo, una pregunta de la lección.</div></div>
+    </div>
+    <div class="sec"><b>1</b> Lección</div>
+    <div class="lessons" id="lessons"></div>
+    <div class="sec"><b>2</b> Equipos y ajustes</div>
+    <div class="row2">
+      <div class="box"><div class="lbl">Equipos (responden por turnos) · toca el animal para cambiarlo</div><div class="teams" id="teams"></div></div>
+      <div class="box"><div class="lbl">Obstáculos</div><div class="seg" id="sN"></div><div class="lbl" style="margin-top:10px">Tiempo para responder</div><div class="seg" id="sT"></div></div>
+    </div>
+    <div class="gorow"><button class="go" id="bGo">¡A subir! <span aria-hidden="true">⛰️</span></button><div class="qinfo" id="qinfo"></div></div>
+    <div class="foot">Teclado del maestro: <kbd>1</kbd>–<kbd>4</kbd> responder · <kbd>Espacio</kbd> seguir · <kbd>P</kbd> pausar el tiempo · <kbd>F</kbd> pantalla completa · <kbd>M</kbd> sonido · <kbd>Esc</kbd> salir.<br>Las citas bíblicas aparecen solo como referencia: buscadlas y leedlas en vuestra Biblia. Los equipos y las preguntas ya usadas se guardan solo en este dispositivo.</div>
+  </div>
+</section>
+
+<!-- ===== HUD ===== -->
+<div id="hud" class="hide">
+  <div class="hrow">
+    <div class="hbrand">⛰️ Prosigo <span>a la meta</span></div>
+    <div class="trail"><div class="tin"><i id="tfill"></i><div id="tnodes"></div><div id="tme">🧒🏼</div></div></div>
+    <div id="scores"></div>
+    <button class="ib" id="bSnd" title="Sonido (M)">🔊</button>
+    <button class="ib" id="bFs" title="Pantalla completa (F)">⛶</button>
+    <button class="ib" id="bOut" title="Salir (Esc)">✕</button>
+  </div>
+</div>
+<div id="altc" class="hide"><span class="chip" id="alt"></span><span class="chip" id="lesc"></span></div>
+
+<div id="turn" class="hide"></div>
+<div id="toast"></div>
+
+<!-- ===== PREGUNTA ===== -->
+<div id="qz" class="hide">
+  <div class="qp" id="qp">
+    <div class="qh">
+      <span class="qchip" id="qob"></span>
+      <span class="qchip team" id="qteam"></span>
+      <span class="sp"></span>
+      <span class="qst" id="qst"></span>
+      <button class="timer" id="timer" title="Pausar o seguir (P)"><svg viewBox="0 0 100 100"><circle class="tb" cx="50" cy="50" r="44"/><circle class="tf" id="tf" cx="50" cy="50" r="44"/></svg><span class="tc" id="tc"></span></button>
+    </div>
+    <div class="qt" id="qt"></div>
+    <div class="qgrid" id="qgrid"></div>
+    <div class="fb hide" id="fb"></div>
+  </div>
+</div>
+
+<!-- ===== FINAL ===== -->
+<section id="end" class="hide"></section>
+
+<div id="ask" class="hide"><div class="in"><h3>¿Salir de la partida?</h3><p>Se perderán los puntos de esta partida.</p><div class="bt"><button class="y" id="aNo">Seguir subiendo</button><button id="aYes">Volver al inicio del juego</button><a href="../">← Escuela Sabática</a></div></div></div>
+<div id="rot"><div>📱</div><p>Gira el móvil para jugar en horizontal</p></div>
+<canvas id="fx"></canvas>
+
+<script>
+/* ============================================================
+   BANCO DE PREGUNTAS · «Mi Biblia, mi tesoro» (9-12 años), 4.º trimestre
+   Formato de cada pregunta:
+   ["Pregunta", "respuesta correcta", "distractor", "distractor", "distractor",
+    "explicación corta (se ve al fallar)", "cita bíblica (solo referencia)"]
+   La correcta va siempre en segundo lugar: el juego baraja las opciones.
+   Citas: solo libro capítulo:versículo, comprobadas contra la lección.
+   ============================================================ */
+window.LECCIONES = [
+{
+  id: "dia-que-esperamos", num: 11, titulo: "El día que esperamos", ic: "☁️",
+  c1: "#6d7cff", c2: "#2b2f8f", pdf: "págs. 58-63",
+  final: "Jesús prometió que vendrá otra vez a buscarnos, para que estemos siempre con él.", finalRef: "Juan 14:3",
+  q: [
+["Según la lección, ¿cuál es la promesa más maravillosa de toda la Biblia?","Que Jesús vendrá otra vez a buscarnos","Que Dios nos dará muchas riquezas","Que nunca más habrá inviernos","Que se construirá un templo nuevo en Jerusalén","Jesús dijo que iba a preparar un lugar para nosotros y que volvería a buscarnos para estar juntos.","Juan 14:1-3"],
+["En Juan 14, ¿qué dijo Jesús que iba a hacer antes de volver?","Preparar un lugar para nosotros","Escribir un libro nuevo","Reunir un gran ejército","Visitar todos los países","Jesús se fue al cielo a preparar un lugar para los suyos. Después vendrá a buscarlos.","Juan 14:2-3"],
+["¿Qué es una promesa, según la lección?","Un compromiso solemne de cumplir algo","Un deseo que quizá se cumpla","Un consejo para los demás","Una idea bonita para soñar","Quien promete se compromete con todas sus fuerzas a cumplirlo. Y Dios siempre cumple lo que promete.","Juan 14:3"],
+["La lección dice que, en realidad, la Biblia es un libro de…","Promesas","Batallas","Leyes antiguas","Poemas","Desde Génesis hasta Apocalipsis, la Biblia está llena de promesas de Dios que se han cumplido.","Juan 14:1-3"],
+["Cuando Jesús subió al cielo, ¿qué dijeron los ángeles a los discípulos?","Que volvería de la misma manera que lo vieron irse","Que no volvería nunca más","Que volvería en secreto, sin que nadie lo viera","Que enviaría a otro rey en su lugar","Los ángeles dijeron que ese mismo Jesús volvería tal como lo habían visto subir al cielo.","Hechos 1:11"],
+["Según 1 Tesalonicenses 4:17, ¿dónde nos encontraremos con Jesús?","En el aire, en las nubes","En la ciudad de Jerusalén","En la cima de un monte","En el templo","Los que estén vivos y los resucitados subirán juntos a recibir al Señor en el aire.","1 Tesalonicenses 4:17"],
+["¿Qué pista nos ayuda a distinguir al verdadero Jesús de los falsos cristos?","El verdadero Jesús no pondrá los pies en la Tierra","El verdadero hará grandes milagros","El verdadero hablará de forma muy convincente","El verdadero aparecerá en una ciudad famosa","Nosotros subiremos a encontrarnos con él en el aire. Quien aparezca andando por la Tierra diciendo que es Jesús, no lo es.","1 Tesalonicenses 4:17"],
+["Según Apocalipsis 1:7, ¿quién verá a Jesús cuando vuelva?","Todas las personas","Solo los que creen en él","Solo los que vivan en Jerusalén","Solo los ángeles","Jesús viene con las nubes y todo ojo le verá: será un acontecimiento para todo el mundo.","Apocalipsis 1:7"],
+["¿De qué nos avisó Jesús en Mateo 24:23-24?","De que aparecerían falsos cristos que harían prodigios para engañar","De que nadie intentaría engañarnos","De que los ángeles se esconderían","De que solo los niños verían su venida","Jesús avisó de que habría falsos cristos y falsos profetas con señales y prodigios. Estudiar la Biblia nos ayuda a no dejarnos engañar.","Mateo 24:23-24"],
+["Según 2 Corintios 11:14, ¿cómo se disfraza Satanás?","Como ángel de luz","Como un pastor de ovejas","Como un rey poderoso","Como un niño pequeño","Satanás intenta parecer bueno y luminoso para engañar. Por eso comparamos todo con la Biblia.","2 Corintios 11:14"],
+["¿Con quién vendrá Jesús, según Mateo 25:31?","Con todos sus ángeles","Con los doce discípulos","Con los profetas del Antiguo Testamento","Él solo, en silencio","Jesús vendrá en su gloria y todos los santos ángeles con él. ¡Millones y millones de ángeles!","Mateo 25:31"],
+["Algunos creen que Jesús vendrá en secreto y se llevará a los buenos sin que nadie se entere. ¿Qué enseña la Biblia?","Que será un acontecimiento mundial que todos verán","Que solo lo notarán los creyentes","Que ocurrirá de noche y sin ruido","Que pasará en un solo país","La Biblia dice que todas las naciones verán al Hijo del Hombre venir sobre las nubes con poder y gran gloria.","Mateo 24:30"],
+["Según 1 Tesalonicenses 4:16, ¿qué se oirá cuando el Señor descienda del cielo?","Voz de mando, voz de arcángel y trompeta de Dios","Las campanas de todas las iglesias","Un silencio total","Un fuerte terremoto","¡Será una venida que todos oirán! Sonará la trompeta de Dios.","1 Tesalonicenses 4:16"],
+["¿Quién sabe el día y la hora en que volverá Jesús?","Solo el Padre","Los ángeles del cielo","Los que estudian muy bien la Biblia","Los profetas","Jesús dijo que nadie lo sabe, ni siquiera los ángeles, sino solo el Padre.","Mateo 24:36"],
+["Según la lección, ¿qué les pasa a muchos que anuncian una fecha para la venida de Jesús?","Al ver que se equivocaron se desaniman y algunos dejan de creer","Siempre aciertan","Se convierten en profetas","No les pasa nada","Satanás usa a personas que dicen saber la fecha. Nadie la sabe, y anunciarla solo trae desánimo.","Mateo 24:36"],
+["¿Cómo quiere Jesús que vivamos mientras esperamos su venida?","Preparados, como si llegara hoy mismo","Calculando la fecha exacta","Preocupados y con miedo","Esperando sentados sin hacer nada","Jesús dijo que velemos y estemos preparados, porque vendrá a la hora que no pensamos.","Mateo 24:42, 44"],
+["¿Qué pasará con los que murieron amando a Jesús cuando él vuelva?","Resucitarán primero","Seguirán dormidos para siempre","Ya estaban viviendo en el cielo","Se convertirán en ángeles","Cuando Jesús descienda, los muertos en Cristo resucitarán primero. ¡Qué abrazos habrá ese día!","1 Tesalonicenses 4:16"],
+["Según Eclesiastés 9:5-6, ¿cómo están los muertos?","No saben nada; esperan la resurrección","Nos vigilan desde el cielo","Viven en otro lugar","Pueden hablar con los vivos","La Biblia dice que los muertos nada saben. Volverán a vivir cuando Jesús los resucite.","Eclesiastés 9:5-6"],
+["¿Qué mentira sobre la muerte le gusta contar a Satanás, según la lección?","Que no morimos del todo y una parte de nosotros sigue viva","Que la muerte es como dormir","Que Jesús resucitará a los que lo aman","Que los muertos no saben nada","Satanás dice que un «alma» sigue viviendo. La Biblia enseña que la vida volverá con la resurrección.","Eclesiastés 9:5-6"],
+["Según la lección, si al morir fuéramos directamente al cielo, ¿qué no haría falta?","Que Jesús volviera otra vez","Que leyéramos la Biblia","Que oráramos","Que ayudáramos a los demás","Nuestra esperanza está en la venida de Jesús y en la resurrección: Dios no es Dios de muertos, sino de vivos.","Mateo 22:31-32"],
+["¿Qué mensaje nos da Jesús para cuando veamos guerras, terremotos o catástrofes?","Que no nos preocupemos: él está con nosotros","Que nos escondamos en casa","Que calculemos la fecha de su venida","Que dejemos de ayudar a los demás","Jesús dijo que no nos asustemos al oír de guerras. Él promete estar con nosotros.","Mateo 24:6-7"],
+["¿Qué texto habla de guerras y rumores de guerras?","Mateo 24:6-7","2 Timoteo 3:1-5","Lucas 21:25-28","Daniel 12:4","En Mateo 24 Jesús habló de guerras, hambres y terremotos, y dijo que no nos turbemos.","Mateo 24:6-7"],
+["¿De qué señal habla 2 Timoteo 3:1-5?","De cómo serán las personas: egoístas y amantes del dinero","De señales en el sol, la luna y las estrellas","De que la gente viajará mucho","De que el evangelio llegará a todo el mundo","Pablo describe a personas egoístas, orgullosas y desagradecidas en los últimos días.","2 Timoteo 3:1-5"],
+["En Lucas 21:25-28 Jesús habla de señales en el sol, la luna y las estrellas. ¿Qué dice que hagamos al verlas?","Levantar la cabeza, porque nuestra redención está cerca","Escondernos en los montes","Dejar de mirar al cielo","Cerrar los ojos y dormir","Para los que aman a Jesús, esas señales son una buena noticia: ¡él está cerca!","Lucas 21:28"],
+["Según Daniel 12:4, ¿qué aumentará en el tiempo del fin?","La ciencia y el conocimiento","Las lluvias","El número de reyes","El tamaño de las montañas","Hoy vemos más inventos y descubrimientos que nunca: teléfonos, ordenadores, internet…","Daniel 12:4"],
+["Daniel dice que muchos «correrán de aquí para allá». ¿Qué significa, según la lección?","Que la gente viajaría con facilidad, como nunca antes","Que habría muchas carreras deportivas","Que la gente huiría asustada","Que todos se mudarían al campo","Trenes, aviones, coches, naves espaciales… nunca se había viajado tanto ni tan rápido.","Daniel 12:4"],
+["¿Qué significa que el libro de Daniel estaría sellado hasta el tiempo del fin?","Que cerca de la venida de Jesús se entenderían mejor sus profecías","Que nadie podría leerlo nunca","Que estaba escondido en una cueva","Que estaba escrito en un idioma secreto","Hoy comprendemos las profecías de Daniel y Apocalipsis mucho mejor que hace 200 años.","Daniel 12:4"],
+["Según Mateo 24:14, ¿qué ocurrirá antes de que venga el fin?","El evangelio se predicará en todo el mundo","Todos los países tendrán el mismo rey","Se construirá un gran templo","Desaparecerán los mares","Todo el mundo conocerá la historia de Jesús. ¡Y nosotros podemos ayudar!","Mateo 24:14"],
+["¿Cómo podemos ayudar a que todo el mundo conozca a Jesús, según la lección?","Con la familia y los amigos, viviendo sus normas y ayudando a los misioneros","Solo los pastores pueden hacerlo","Esperando a ser mayores","Calculando cuándo vendrá","Todos podemos colaborar: en casa, con los amigos y apoyando a los misioneros que viajan lejos.","Mateo 24:14"],
+["Según la lección, la segunda venida no será el fin del mundo, sino el fin…","Del pecado","De la naturaleza","De las familias","De la alegría","Jesús vendrá para empezar una vida perfecta, como Dios la planeó desde la creación. ¡Por eso la esperamos con alegría!","Juan 14:1-3"]
+  ]
+},
+{
+  id: "quien-vivira", num: 12, titulo: "¿Quién vivirá eternamente?", ic: "🎁",
+  c1: "#ff8a5c", c2: "#b23a48", pdf: "págs. 64-69",
+  final: "La salvación es un regalo de Dios: la recibimos por gracia, por medio de la fe.", finalRef: "Efesios 2:8",
+  q: [
+["Según Efesios 2:8, ¿cómo somos salvos?","Por gracia, por medio de la fe","Por nuestras buenas obras","Por visitar lugares santos","Por dar muchas ofrendas","La salvación no viene de nosotros: es un regalo de Dios que recibimos confiando en él.","Efesios 2:8"],
+["Según Romanos 3:23, ¿cuántas personas han pecado?","Todas","Solo las personas malas","Casi nadie","Solo los adultos","Todos hemos pecado y estamos lejos de la gloria de Dios. Por eso todos necesitamos a Jesús.","Romanos 3:23"],
+["¿Con qué compara la lección el pecado que nos separa de Dios?","Con una muralla","Con un río profundo","Con una montaña de nieve","Con una noche oscura","El pecado se interpone como una muralla entre nosotros y Dios, y solo Dios puede derribarla.","Romanos 3:23"],
+["¿Cómo se llama el plan de Dios para derribar la muralla del pecado?","El plan de la salvación","Las Normas de la Felicidad","El plan de la creación","La ley del templo","Dios hizo un plan de rescate: envió a Jesús para salvarnos.","Juan 3:16"],
+["Según Juan 3:16, ¿por qué quiso Dios salvar al mundo?","Porque lo amó muchísimo","Porque el mundo se lo merecía","Porque se lo pidieron los ángeles","Porque el mundo era muy bueno","Dios amó tanto al mundo que dio a su Hijo, para que todo el que cree en él tenga vida eterna.","Juan 3:16"],
+["Según Juan 6:47, ¿qué tiene el que cree en Jesús?","Vida eterna","Riquezas en la tierra","Fama y poder","Una vida sin ningún problema","Jesús lo dijo claramente: el que cree en él tiene vida eterna.","Juan 6:47"],
+["¿Quién preguntó a Pablo qué debía hacer para ser salvo?","El carcelero de Filipos","Lidia, la vendedora de púrpura","Timoteo","El rey Agripa","En la cárcel de Filipos, el carcelero preguntó a Pablo qué debía hacer para ser salvo.","Hechos 16:30"],
+["¿Qué le respondió Pablo al carcelero?","Que creyera en el Señor Jesucristo, y sería salvo él y su casa","Que ofreciera un sacrificio en el templo","Que cumpliera todas las leyes durante un año","Que dejara su trabajo y viajara con ellos","Pablo no le pidió méritos ni pagos: solo creer en Jesús.","Hechos 16:31"],
+["¿Qué significa «creer», según la lección?","Aceptar lo que Dios te dice porque confías en él","Saberse toda la Biblia de memoria","No tener nunca ninguna duda","Sentirse bien al cantar","Cuando confías en Dios y crees que Jesús borra tus pecados, la muralla del pecado desaparece.","Hechos 16:31"],
+["La vida eterna es un regalo. Según la lección, ¿cuánto cuesta?","Nada: es gratis","Depende de lo bueno que seas","Una ofrenda cada semana","Un viaje a un lugar santo","Dios nos declara inocentes gratuitamente, por su gracia. Como es un regalo, ¡es gratis!","Romanos 3:24"],
+["¿Qué mentira usa Satanás para que pensemos que no recibiremos el regalo?","Que somos tan malos que tenemos que sufrir o pagar para ganarnos el perdón","Que Dios nos ama tal como somos","Que la salvación es gratis","Que Jesús borra los pecados","Satanás quiere que tengamos miedo de Dios. Pero Dios nos quiere dar la salvación porque nos ama.","Romanos 3:24"],
+["¿Qué dice la lección de quienes intentan «pagar» su sitio en el cielo con viajes u ofrendas?","Que conocen poco el amor de Dios","Que lo están haciendo muy bien","Que tendrán un sitio mejor","Que son más santos que los demás","No hace falta ganarse el perdón ni la Tierra Nueva: Dios nos los quiere dar porque nos ama.","Efesios 2:8"],
+["¿Para qué nos regala Dios las Normas de la Felicidad?","Para enseñarnos a vivir más felices y hacer felices a los demás","Para castigarnos cuando fallamos","Para que solo las cumplan los mayores","Para ganarnos la salvación","La ley de Dios es una ley de libertad: quien la pone en práctica es feliz.","Santiago 1:25"],
+["Según la lección, ¿para qué nos ha regalado Dios la Biblia?","Para conocer mejor a Dios y su voluntad","Para saber la fecha de la venida de Jesús","Para aprender solo historia antigua","Para que solo la lean los sacerdotes","Toda la Escritura es inspirada por Dios y nos enseña. Las Escrituras hablan de Jesús.","2 Timoteo 3:16-17"],
+["Según Efesios 1:7, ¿qué tenemos gracias a la vida que Jesús dio?","El perdón de nuestros pecados","Una casa más grande","Más fuerza física","Buenas notas","En Jesús tenemos redención y perdón de pecados, por su gran gracia.","Efesios 1:7"],
+["Jesús sanó a 10 leprosos. ¿Cuántos volvieron a darle las gracias?","Uno","Diez","Cinco","Ninguno","Solo uno volvió a agradecérselo. Con la salvación pasa igual: no todos se lo agradecen a Dios.","Lucas 17:15-17"],
+["¿Cómo podemos agradecer a Dios la salvación, según la lección?","Dejando que él nos guíe y siguiendo sus consejos","Pagando una gran ofrenda","Haciendo un viaje a un lugar santo","No hace falta agradecerla","Libres del pecado, servimos a Dios con alegría, y el final es la vida eterna.","Romanos 6:22"],
+["Según Romanos 6:22, ¿cuál es el final para quien ha sido liberado del pecado y sirve a Dios?","La vida eterna","La fama","La riqueza","El cansancio","Dios nos libra del pecado, y el resultado final de seguirle es la vida eterna.","Romanos 6:22"],
+["¿Qué pasará con quienes nunca oyeron hablar de Jesús?","El Espíritu Santo les habla por la conciencia, y solo Dios conoce su corazón","Ninguno de ellos se podrá salvar","Se salvarán todos, hagan lo que hagan","Lo decidirá su familia","Dios piensa en todo: el Espíritu Santo habla a todas las personas, aunque no hayan conocido a Jesús.","Romanos 2:14-16"],
+["Según Romanos 2:15, ¿dónde tienen escrita la ley los que no la conocen?","En su corazón","En una tabla de piedra","En un pergamino","En las estrellas","Su conciencia les habla, porque Dios escribió su ley en sus corazones.","Romanos 2:14-16"],
+["¿Quién decide quién será salvo?","Solo Dios, que conoce los corazones","Los pastores de la iglesia","Cada uno decide por los demás","Los ángeles, por votación","Nosotros no podemos juzgar a los demás. Solo Dios conoce los corazones.","1 Samuel 16:7"],
+["Dios dijo a Samuel que las personas miran lo de fuera, pero él mira el corazón. ¿Cuándo se lo dijo?","Cuando Samuel iba a ungir a David como rey","Cuando Samuel era niño en el templo","Cuando Saúl ganó una batalla","Cuando construyeron el templo","Samuel pensó que el elegido sería uno de los hermanos mayores de David, pero Dios mira el corazón.","1 Samuel 16:7"],
+["¿Cuánta gente vio Juan delante del trono en Apocalipsis 7:9?","Una gran multitud que nadie podía contar","Un grupito pequeño","Exactamente doce personas","Solo los apóstoles","¡Una multitud enorme, de todas las naciones! Satanás miente cuando dice que solo se salvarán unos pocos.","Apocalipsis 7:9"],
+["Según Apocalipsis 7:10, ¿a quién daba gracias la multitud por su salvación?","A Dios y al Cordero","A sí mismos, por ser buenos","A los ángeles","A sus maestros","Nadie se salva por sí mismo: la salvación viene de Dios y de Jesús, el Cordero.","Apocalipsis 7:10"],
+["¿Qué mentira cuenta Satanás sobre quiénes se salvarán?","Que solo un grupito de personas muy buenas que se lo han ganado","Que se salvará una gran multitud","Que Dios ama a todas las personas","Que la salvación es un regalo","Nadie puede ganarse la salvación, porque todos hemos pecado. Por eso es un regalo para todos.","Romanos 3:12"],
+["Según Romanos 3:12, ¿por qué no podemos salvarnos nosotros solos?","Porque nadie hace el bien por sí mismo; todos hemos pecado","Porque nos falta estudiar más","Porque no tenemos dinero suficiente","Porque somos demasiado jóvenes","Por eso la salvación tiene que ser un regalo de Dios.","Romanos 3:12"],
+["¿Qué capítulo de la Biblia nombra a personas que son ejemplo de fe y confianza en Dios?","Hebreos 11","Génesis 1","Salmos 23","Apocalipsis 22","Allí aparecen Abel, Noé, Abraham, Sara, Moisés, Rahab, David y muchos más.","Hebreos 11"],
+["¿Cuál de estos personajes NO aparece nombrado en Hebreos 11:4-32?","Jonás","Abel","Rahab","Gedeón","En Hebreos 11 aparecen Abel, Noé, Abraham, Moisés, Rahab, Gedeón, David… pero Jonás no.","Hebreos 11:4-32"],
+["En Hebreos 11, ¿qué mujer de Jericó aparece como ejemplo de fe?","Rahab","Rut","Débora","Ester","Rahab confió en Dios y ayudó a los espías de Israel.","Hebreos 11:31"],
+["Según 2 Timoteo 4:8, ¿qué esperaba recibir Pablo cuando Jesús volviera?","La corona de justicia","Una casa en Roma","Un barco nuevo","La libertad de la cárcel","Y no solo él: también todos los que aman la venida de Jesús.","2 Timoteo 4:8"],
+["Según Isaías 25:9, ¿qué diremos al ver venir a Jesús?","Este es nuestro Dios; lo esperábamos y nos salvará","¿Quién es ese que viene?","Todavía no estamos preparados","Tenemos mucho miedo","Ese día estaremos llenos de alegría por su salvación.","Isaías 25:9"]
+  ]
+},
+{
+  id: "nuevo-mundo", num: 13, titulo: "Un hermoso nuevo mundo", ic: "🌈",
+  c1: "#34c77b", c2: "#0f6b5c", pdf: "págs. 70-75",
+  final: "Dios hará cielos nuevos y tierra nueva, donde ya no habrá llanto, ni dolor, ni muerte.", finalRef: "Apocalipsis 21:4",
+  q: [
+["Según Salmos 37:29, ¿dónde vivirán para siempre los justos?","En la tierra","En las nubes","En otro planeta","En una isla lejana","Dios hizo este planeta para que lo habitaran las personas. ¡Ese era su plan desde el principio!","Salmos 37:29"],
+["Según la lección, ¿qué hará Dios antes de crear la Tierra Nueva?","Una gran limpieza: quitará todo lo malo","Construir un templo enorme","Llevar la Tierra a otra galaxia","Nada: la dejará como está","Desaparecerán la contaminación, el mal y los que no quieren hacer el bien.","Salmos 37:9"],
+["Según la lección, ¿qué pasará con Satanás?","Dejará de existir","Seguirá tentando en la Tierra Nueva","Se irá a vivir a otro planeta","Se convertirá en un ángel bueno","El fuego preparado para el diablo acabará con el mal: nunca más hará daño a nadie.","Mateo 25:41"],
+["Según 2 Pedro 3:13, ¿qué esperamos?","Cielos nuevos y tierra nueva, donde vive la justicia","Un rey nuevo en Jerusalén","Una ciudad bajo el mar","Que la Tierra se quede como está","Es una promesa de Dios: todo será nuevo y justo.","2 Pedro 3:13"],
+["Según Apocalipsis 21:4, ¿qué no habrá más en la Tierra Nueva?","Llanto, muerte ni dolor","Árboles ni flores","Animales","Música","Dios secará toda lágrima. Las cosas tristes de antes habrán pasado.","Apocalipsis 21:4"],
+["Según Isaías 14:7, ¿cómo estará toda la tierra?","En reposo y en paz, cantando","En guerra","Dormida","Vacía","¡Toda la tierra descansará y cantará de alegría!","Isaías 14:7"],
+["Según Isaías 55:12, ¿qué harán los montes y los árboles?","Los montes cantarán y los árboles aplaudirán","Los montes temblarán","Los árboles perderán sus hojas","Todos se quedarán en silencio","Isaías lo dice de forma poética: ¡habrá tanta felicidad que hasta la naturaleza lo celebrará!","Isaías 55:12"],
+["Según Isaías 55:13, ¿qué pasará con las zarzas y las ortigas?","En su lugar crecerán plantas hermosas","Crecerán todavía más","Se volverán de oro","Desaparecerán todas las plantas","Las plantas no tendrán espinas ni pelillos que piquen.","Isaías 55:13"],
+["Según Isaías 11:6, ¿con quién vivirá el lobo?","Con el cordero","Con el león","Con el oso","Con el águila","Los animales salvajes y los domésticos vivirán y jugarán juntos.","Isaías 11:6"],
+["Según Isaías 11:7, ¿qué comerá el león?","Paja, como el buey","Carne","Peces del río","Miel","Ningún animal hará daño a otro: el león comerá paja.","Isaías 11:7"],
+["Según Isaías 33:24, ¿qué no dirá nunca nadie que viva allí?","Que está enfermo","Que está contento","Que quiere aprender","Que tiene amigos","No habrá enfermedades, ni virus, ni fiebre.","Isaías 33:24"],
+["Según Isaías 60:18, ¿qué no se oirá nunca más?","Violencia","Música","Pájaros cantando","Risas de niños","Nadie nos pegará, ni nos insultará, ni nos tratará mal.","Isaías 60:18"],
+["¿De dónde vendrá la Nueva Jerusalén?","Bajará del cielo ya preparada","La construirán los salvos","Saldrá del mar","Estará bajo tierra","Juan la vio en una visión y la describió en los capítulos 21 y 22 de Apocalipsis.","Apocalipsis 21–22"],
+["¿Con qué comparó Juan la ciudad, porque no encontraba palabras?","Con metales y piedras preciosas","Con animales salvajes","Con barcos y puertos","Con nubes de tormenta","Usó cosas que conocía para describir algo tan bonito que no hay palabras.","Apocalipsis 21:11"],
+["Según Apocalipsis 21:11, ¿qué hace brillar la ciudad?","La gloria de Dios","El sol","Lámparas de aceite","Las estrellas","Brilla como una piedra preciosa atravesada por la luz: la gloria de Dios.","Apocalipsis 21:11"],
+["¿Cuántas puertas tiene la muralla de la Nueva Jerusalén?","Doce","Cuatro","Siete","Tres","Tres puertas a cada lado: norte, sur, este y oeste. Y en ellas, doce ángeles.","Apocalipsis 21:12-13"],
+["¿Por qué tiene puertas hacia los cuatro puntos cardinales, según la lección?","Para que vengas de donde vengas puedas entrar","Para defenderse mejor","Para que entre más viento","Para que salgan los ríos","Hay puertas al norte, al sur, al este y al oeste: todos son bienvenidos.","Apocalipsis 21:13"],
+["Según la lección, ¿qué forma tiene la ciudad?","Cuadrada y enorme","Redonda y pequeña","Triangular","Alargada como un río","Su largo y su ancho son iguales, y la lección dice que mide unos 2.200 km. ¡Y sin atascos, ni basura, ni malos olores!","Apocalipsis 21:16"],
+["Si la Nueva Jerusalén bajara sobre Europa, ¿cuánto ocuparía, según la lección?","Casi todo el continente: de Francia a Ucrania y de Dinamarca al sur de España","Solo la ciudad de Madrid","Solo España y Portugal","Lo que ocupa un pueblo pequeño","Búscalo en un mapa: ¡cabe muchísima gente!","Apocalipsis 21:16"],
+["Según la lección, ¿de qué son las calles de la ciudad?","De oro tan puro que parece cristal","De mármol blanco","De plata","De piedra pulida","Y no se rayará por mucho que corras y juegues.","Apocalipsis 21:21"],
+["Según Zacarías 8:5, ¿qué habrá en las calles de la ciudad?","Niños y niñas jugando","Mercados y tiendas","Coches y autobuses","Soldados vigilando","¡Las calles estarán llenas de niños jugando!","Zacarías 8:5"],
+["¿Cuál era la primera piedra de los cimientos de la muralla?","Jaspe","Zafiro","Esmeralda","Amatista","Los cimientos son doce piedras preciosas: jaspe, zafiro, ágata, esmeralda…","Apocalipsis 21:19"],
+["¿Cuál de estas NO es una de las piedras de los cimientos?","Diamante","Zafiro","Esmeralda","Topacio","Las doce son: jaspe, zafiro, ágata, esmeralda, ónice, cornalina, crisólito, berilo, topacio, crisopraso, jacinto y amatista.","Apocalipsis 21:19-20"],
+["Según Apocalipsis 22:2, ¿qué hay junto al río de la vida?","El árbol de la vida","Un templo de oro","Un trono de cristal","Una gran fuente","El río de la vida recorre la ciudad, y allí está el árbol de la vida.","Apocalipsis 22:2"],
+["¿Dónde estaba el árbol de la vida al principio?","En el jardín del Edén","En el templo de Jerusalén","En el monte Sinaí","En Babilonia","Dios lo puso en medio del huerto del Edén. ¡En la Tierra Nueva volverá a estar a nuestro alcance!","Génesis 2:9"],
+["Según Apocalipsis 21:22, ¿qué NO habrá en la Nueva Jerusalén?","Templo","Calles","Puertas","Árboles","No hará falta: Dios y el Cordero son su templo, y le veremos cara a cara.","Apocalipsis 21:22"],
+["Según Isaías 11:9, ¿de qué estará llena la tierra?","Del conocimiento de Dios","De agua","De oro","De ciudades","Seremos más listos de lo que imaginamos: el conocimiento de Dios llenará el mundo.","Isaías 11:9"],
+["¿Trabajaban Adán y Eva en el jardín del Edén?","Sí: cuidaban y cultivaban el huerto","No: el trabajo empezó con el pecado","No: los ángeles lo hacían todo","Solo cuidaban de los animales de noche","El trabajo no es una maldición. En la Tierra Nueva trabajaremos sin cansarnos y disfrutando.","Génesis 2:15"],
+["Según la lección, ¿qué será lo primero que haremos en la Tierra Nueva?","Construir nuestra propia casa","Ir a la escuela","Hacer un largo viaje","Dormir mucho","La haremos a nuestro gusto, con jardín y huerto. Edificaremos casas y viviremos en ellas.","Isaías 65:21-22"],
+["Según Isaías 54:13, ¿quién será nuestro maestro en la Tierra Nueva?","Dios mismo","Un ángel","Moisés","El profesor de este año","¡Aprenderemos del único que lo sabe todo sobre el universo! Y en una escuela sin exámenes.","Isaías 54:13"],
+["Según 1 Corintios 2:9, ¿qué ha preparado Dios para los que lo aman?","Cosas que nadie ha visto ni imaginado","Una casa igual a la que tenemos","Riquezas en esta tierra","Todavía nada","Juan solo intenta explicarlo: ¡será mucho mejor de lo que imaginamos!","1 Corintios 2:9"]
+  ]
+},
+{
+  id: "amor", num: 14, titulo: "Y mientras esperamos… amor", ic: "❤️",
+  c1: "#ff6aa8", c2: "#8e2f7a", pdf: "págs. 76-81",
+  final: "Dios es amor; el que permanece en amor permanece en Dios, y Dios en él.", finalRef: "1 Juan 4:16",
+  q: [
+["Según la lección, ¿qué debería recordarnos la Navidad?","Que Jesús vino a salvarnos y a mostrar el amor de Dios","Que es tiempo de recibir muchos regalos","Que termina el año escolar","Que llega el invierno","Dios envió a su Hijo al mundo para que vivamos por él. ¡Ese es el mejor regalo!","1 Juan 4:9"],
+["¿Cómo eran los dioses de las religiones paganas, según la lección?","Crueles, caprichosos y egoístas","Amables y cercanos","Pacientes y generosos","Alegres y justos","¡Qué diferencia con nuestro Dios! Él es amor.","1 Juan 4:8"],
+["¿En qué habían convertido la religión los dirigentes judíos en tiempos de Jesús?","En una larga lista de normas y ceremonias","En una gran fiesta","En un negocio de pesca","En una escuela de música","Jesús enseñó que lo más importante es amar a Dios y al prójimo.","Marcos 12:28-31"],
+["Lee 1 Juan 4:7-21. ¿Cuál es la palabra principal de ese pasaje?","Amor","Fe","Ley","Obediencia","El amor entusiasma a Dios, motivó a Jesús y debe ser el centro de la vida de los cristianos.","1 Juan 4:7-21"],
+["¿Qué hizo que el cristianismo llegara a todos los rincones del mundo conocido?","Una forma de vivir basada en el amor","Las guerras","El dinero","Unas ceremonias muy bonitas","El amor transformó a muchas personas en los primeros siglos.","Juan 13:35"],
+["Completa 1 Juan 4:16: Dios es…","Amor","Poder","Justicia","Luz","Todo lo que Dios hace, todo lo que él es, es amor.","1 Juan 4:16"],
+["¿Qué describe Pablo en 1 Corintios 13:4-10?","Cómo es el amor","Cómo construir el templo","Sus viajes misioneros","Cómo será la Nueva Jerusalén","Pablo describe el amor; la lección nos invita a ver esas características en Dios.","1 Corintios 13:4-10"],
+["Según 1 Corintios 13, ¿cuál de estas es una característica del amor?","Es paciente y bondadoso","Busca lo suyo","Presume de sí mismo","Guarda rencor","El amor es sufrido y benigno: no tiene envidia ni presume.","1 Corintios 13:4-5"],
+["Según la lección, ¿desde cuándo ama Dios al ser humano?","Desde antes de crearlo","Desde que empezó a obedecerle","Desde que nació Jesús","Desde que vio que era bueno","Como tus padres, que te amaron antes de que nacieras. Él nos amó primero.","1 Juan 4:19"],
+["¿Por qué decidió Dios hacerse humano en Jesús, según la lección?","Para que entendiéramos su amor y acabar con los malentendidos sobre él","Para conocer cómo era la Tierra","Para hacerse famoso","Para fundar un reino en la tierra","Algunos enseñaban que Dios era castigador y caprichoso. Jesús nos mostró cómo es de verdad.","1 Juan 4:9"],
+["Según Deuteronomio 6:5, ¿cómo debemos amar a Dios?","Con todo el corazón, toda el alma y todas las fuerzas","Un poquito cada sábado","Solo cuando las cosas van bien","Con miedo a ser castigados","Es el gran mandamiento que Jesús repitió.","Deuteronomio 6:5"],
+["Según 1 Juan 4:19, ¿por qué amamos a Dios?","Porque él nos amó primero","Porque nos obliga","Porque tenemos miedo","Porque nos da regalos","No se puede amar por obligación. Su amor llegó antes, incluso antes de que lo conociéramos.","1 Juan 4:19"],
+["Según Marcos 12, ¿quién preguntó a Jesús cuál era el mandamiento más importante?","Un escriba","Un soldado romano","Pedro","Un niño","Jesús respondió con dos mandamientos: amar a Dios y amar al prójimo.","Marcos 12:28"],
+["¿Cuáles son los dos mandamientos más importantes, según Jesús?","Amar a Dios y amar al prójimo como a uno mismo","No matar y no robar","Ir al templo y dar ofrendas","Ayunar y orar","Jesús resumió toda la ley en el amor.","Marcos 12:29-31"],
+["Según Levítico 19:34, ¿cómo hay que tratar al extranjero que vive contigo?","Como a uno más del pueblo, amándolo como a ti mismo","Con desconfianza","Solo si habla tu idioma","Pidiéndole que se vaya","Dios ama a los inmigrantes y quiere que los amemos también.","Levítico 19:34"],
+["Según Levítico 19:32, ¿qué hay que hacer ante una persona anciana?","Levantarse y honrarla","No hacerle caso","Pedirle que se dé prisa","Reírse de ella","Respetar a los mayores es una forma de amar.","Levítico 19:32"],
+["¿De qué grupo de personas trata Levítico 19:14?","De las personas con discapacidad, como sordos y ciegos","De los ancianos","De los extranjeros","De los reyes","No hay que burlarse del sordo ni poner tropiezos delante del ciego.","Levítico 19:14"],
+["Según Levítico 19:35-36, ¿cómo deben ser las balanzas y las medidas?","Justas","De oro","Muy grandes","Nuevas","Dios quiere justicia en todo, también al comprar y vender.","Levítico 19:35-36"],
+["Según Isaías 58:7, ¿qué agrada a Dios?","Compartir tu pan con el hambriento y acoger a los pobres","Ayunar sin ayudar a nadie","Llevar ropa especial","Hacer oraciones muy largas","Ayudar a los que lo pasan mal es amar como Dios ama.","Isaías 58:6-8"],
+["Según Lucas 23:34, ¿qué hizo Jesús por quienes lo crucificaban?","Pidió al Padre que los perdonara","Pidió a los ángeles que los castigaran","No les habló","Se enfadó con ellos","Jesús amó incluso a los que le hacían daño.","Lucas 23:34"],
+["Según Juan 13:35, ¿cómo conocerán todos que somos discípulos de Jesús?","Si nos amamos unos a otros","Si nos sabemos toda la Biblia","Si vamos bien vestidos","Si cantamos muy fuerte","El amor es la señal de los seguidores de Jesús.","Juan 13:35"],
+["Según Mateo 22:39, ¿cómo debemos amar al prójimo?","Como a nosotros mismos","Más que a Dios","Solo si nos ama","Menos que a nosotros","¡Para eso también hay que valorarse uno mismo!","Mateo 22:39"],
+["¿Por qué debemos valorarnos y querernos a nosotros mismos, según la lección?","Porque Dios nos ama y tenemos un gran valor para él","Para sentirnos mejores que los demás","Para que nadie nos regañe","Porque lo dicen las revistas","Dios dio a su Hijo por ti. ¡Eres un tesoro para él!","Juan 3:16"],
+["La lección dice que un versículo es el resumen de todo el evangelio. ¿Cuál es?","Juan 3:16","Génesis 1:1","Salmos 23:1","Mateo 22:39","Puedes poner tu nombre en lugar de «el mundo»: Dios te ama a ti.","Juan 3:16"],
+["Según la lección, ¿dónde está el primer mandamiento que Dios dio al ser humano?","En Génesis 1","En Éxodo 20","En Levítico 19","En Mateo 22","Antes de los Diez Mandamientos, Dios pidió llenar la tierra y cuidar la creación.","Génesis 1:26-28"],
+["¿Qué significa «señorear» la creación, según la lección?","Cuidar, como un buen gobernador, que las criaturas y el planeta estén bien","Hacer lo que uno quiera con la naturaleza","Usarlo todo hasta que se gaste","Dejar que manden los animales","Dios nos regaló este planeta para que lo amemos y lo cuidemos.","Génesis 1:26-28"],
+["Según Salmos 16:11, ¿qué hay en la presencia de Dios?","Plenitud de alegría","Silencio y tristeza","Normas difíciles","Miedo","Estar con Dios es la mayor alegría.","Salmos 16:11"],
+["Según Juan 16:22, ¿qué prometió Jesús a sus discípulos?","Que los volvería a ver y nadie les quitaría su alegría","Que nunca tendrían problemas","Que serían reyes en la tierra","Que no volverían a llorar en esta vida","Aunque ahora haya tristezas, tenemos la esperanza de su venida.","Juan 16:22"],
+["Según Romanos 15:13, ¿de qué nos llena el Dios de esperanza?","De alegría y paz","De miedo","De riquezas","De orgullo","Así tendremos tanta esperanza que llegará a otros.","Romanos 15:13"],
+["¿Con qué consejos se despide Pablo en 2 Corintios 13:11?","Estad alegres, animaos unos a otros y vivid en paz","Tened mucho cuidado y desconfiad","Trabajad sin descansar","Guardad silencio","Y el Dios de amor y paz estará con vosotros.","2 Corintios 13:11"]
+  ]
+}
+];
+</script>
+<script>
+(()=>{
+'use strict';
+/* ============================================================
+   UTILIDADES
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
+const sstep=t=>(t=clamp(t,0,1),t*t*(3-2*t));
+const eob=t=>{t=clamp(t,0,1);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const eout=t=>1-Math.pow(1-clamp(t,0,1),3);
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function rng(seed){let s=(seed>>>0)||1;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shuffle=(a,r=Math.random)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const H2R=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const mixA=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const rgba=(a,al=1)=>`rgba(${a[0]|0},${a[1]|0},${a[2]|0},${al})`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const EMO='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+const FONT='"Nunito","Segoe UI Rounded","Segoe UI",system-ui,sans-serif';
+const TAU=Math.PI*2;
+
+const LESSONS=window.LECCIONES||[];
+const ANIMALS=['🦜','🐨','🐟','🦁','🐬','🦊','🐢','🦉','🐝','🦒','🐘','🐧','🦋','🐿️'];
+const TCOL=['#ff8a1f','#8b6cf0','#13a9cf','#ef4f7a','#34b05a','#e6b422'];
+const DEF_TEAMS=[{e:'🦜',n:'Tucanes'},{e:'🐨',n:'Koalas'},{e:'🐟',n:'Peces espada'}];
+const SHAPES=['<svg viewBox="0 0 40 40"><path d="M20 4 37 34H3z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 2 38 20 20 38 2 20z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="4" fill="#fff"/></svg>'];
+const OCOL=['#e21b3c','#1368ce','#c98f00','#26890c'];
+const BOOK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="#c98f00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/></svg>';
+
+/* ============================================================
+   OBSTÁCULOS
+   ============================================================ */
+const OBS={
+  rocas:  {n:'Rocas en el camino', ic:'🪨', hw:105},
+  tronco: {n:'Un tronco caído',    ic:'🪵', hw:115},
+  rio:    {n:'El río',             ic:'🌊', hw:165, gap:300, depth:74, tr:1},
+  grieta: {n:'La grieta',          ic:'🕳️', hw:95,  gap:150, depth:1500, tr:1},
+  tormenta:{n:'La tormenta',       ic:'🌧️', hw:150, tr:1},
+  muro:   {n:'El muro',            ic:'🧱', hw:62,  tr:1},
+  puente: {n:'El puente roto',     ic:'🌉', hw:195, gap:340, depth:1500, tr:1},
+  zarzas: {n:'Las zarzas',         ic:'🌿', hw:135, tr:1},
+  niebla: {n:'La niebla',          ic:'🌫️', hw:165, tr:1},
+  cuesta: {n:'La cuesta empinada', ic:'⛰️', hw:145, tr:1},
+};
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+const sel={les:null,n:store.get('prosigo-n',9),t:store.get('prosigo-t',20)};
+let teams=store.get('prosigo-equipos',null);
+if(!Array.isArray(teams)||!teams.length)teams=DEF_TEAMS.map(x=>({...x}));
+const G={st:'setup',les:null,teams:[],N:9,time:20,i:0,att:0,deck:[],dp:0,used:[],sc:[],ok:[],q:null,qph:'',tm:0,tmax:0,paused:false,stT:0,tok:0,fbReady:false,lastOk:false};
+const K={x:120,y:0,pose:'idle',ph:0,al:1,s:1,segs:null,si:0,st:0,ls:0,mouth:'smile'};
+const cam={x:0,y:0,z:1};
+let C=null,T=0;
+
+/* ============================================================
+   RECORRIDO
+   ============================================================ */
+function buildCourse(n,seed){
+  const r=rng(seed);
+  const keys=shuffle(Object.keys(OBS),r).slice(0,n);
+  const isGap=k=>!!OBS[k].gap;
+  for(let i=1;i<keys.length;i++){ // evita dos huecos seguidos
+    if(isGap(keys[i])&&isGap(keys[i-1])){const j=keys.findIndex((k,m)=>m>i&&!isGap(k));if(j>0)[keys[i],keys[j]]=[keys[j],keys[i]];}
+  }
+  const plats=[{a:-1e9,b:420,y:0}],obs=[];
+  let x=1180,y=0;
+  keys.forEach((k,i)=>{
+    if(i)x+=1130+r()*170;
+    y-=165+r()*75;
+    const D=OBS[k],F=D.hw+210;
+    plats.push({a:x-F,b:x+F,y});
+    obs.push(Object.assign({k,i,c:x,y,s:0,done:false,seed:Math.floor(r()*1000)},D));
+  });
+  x+=1250;y-=250;
+  const sx=x;plats.push({a:sx-280,b:1e9,y});
+  C={plats,obs,sx,sy:y,gate:sx+800,deco:[]};
+  const R=rng(seed+99);
+  for(let xx=-1000;xx<C.gate+1600;){
+    xx+=26+R()*70;
+    if(C.obs.some(o=>Math.abs(xx-o.c)<o.hw+80))continue;
+    if(C.obs.some(o=>Math.abs(xx-(o.c-o.hw-120))<40))continue;
+    const q=clamp(xx/C.gate,0,1),v=R();
+    if(xx>C.gate-700&&xx<C.gate+700){ // jardín delante de la ciudad
+      if(xx>C.gate-130&&xx<C.gate+130)continue;
+      if(v<.55)C.deco.push({x:xx,t:'flower',s:.8+R()*.6,h:R()});else if(v<.75)C.deco.push({x:xx,t:'grass',s:.8+R()*.5,h:R()});
+      continue;
+    }
+    let t=null;
+    if(v<.17-q*.07)t='pine';else if(v<.27)t='bush';else if(v<.27+.13+q*.2)t='flower';else if(v<.72)t='grass';else if(v<.8)t='rock';
+    if(t)C.deco.push({x:xx,t,s:.7+R()*.6,h:R()});
+  }
+  C.deco.sort((a,b)=>(a.t==='pine'?0:1)-(b.t==='pine'?0:1));
+}
+function baseY(x){
+  const P=C.plats;
+  for(let i=0;i<P.length;i++){const p=P[i];
+    if(x<=p.b){if(x>=p.a)return p.y;const q=P[i-1],t=(x-q.b)/(p.a-q.b);
+      return lerp(q.y,p.y,sstep(t))+Math.sin(t*Math.PI)*(Math.sin(x*.013)*9+Math.sin(x*.031)*4);}}
+  return P[P.length-1].y;
+}
+function notch(x){let d=0;for(const o of C.obs){if(!o.gap)continue;const h=o.gap/2,dx=Math.abs(x-o.c);if(dx<h)d=Math.max(d,o.depth*sstep((h-dx)/16));}return d}
+const groundY=x=>baseY(x)+notch(x);
+const deckY=(o,x)=>o.y+3+16*(1-Math.pow(clamp((x-o.c)/170,-1,1),2));
+
+/* ============================================================
+   CANVAS
+   ============================================================ */
+const cv=$('#cv'),c=cv.getContext('2d'),fxc=$('#fx'),fc=fxc.getContext('2d');
+let W=1,H=1,DPR=1,U=1;
+const AX=.36,AY=.7;
+function resize(){
+  W=innerWidth;H=innerHeight;const d=window.devicePixelRatio||1;
+  DPR=Math.min(d,W*H>1.5e6?1.25:2);
+  for(const k of [cv,fxc]){k.width=Math.round(W*DPR);k.height=Math.round(H*DPR);}
+  U=H/720;
+}
+addEventListener('resize',resize);resize();
+
+function ell(x,y,rx,ry,ctx=c){ctx.beginPath();ctx.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,TAU)}
+function rr(x,y,w,h,r,ctx=c){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function lg(x0,y0,x1,y1,stops){const g=c.createLinearGradient(x0,y0,x1,y1);stops.forEach((s,i)=>g.addColorStop(s[0],s[1]));return g}
+function rg(x,y,r0,r1,stops,ctx=c){const g=ctx.createRadialGradient(x,y,r0,x,y,r1);stops.forEach(s=>g.addColorStop(s[0],s[1]));return g}
+
+/* ---------- cielo ---------- */
+const SKY=[[0,'#0f1440','#373a8a','#e0958a'],[.2,'#26449f','#e58c8c','#ffcf98'],[.42,'#2f7fd8','#7cbff2','#d6efff'],[.74,'#3b93ea','#a7d8ff','#fff1cf'],[.86,'#7f9fe8','#ffd9b8','#fff3e0'],[.94,'#e3b4cf','#ffe0b0','#fff6e6'],[1,'#f6c46a','#ffe9b4','#fffaf0']].map(k=>[k[0],H2R(k[1]),H2R(k[2]),H2R(k[3])]);
+function skyAt(p){for(let i=1;i<SKY.length;i++)if(p<=SKY[i][0]){const a=SKY[i-1],b=SKY[i],t=(p-a[0])/(b[0]-a[0]);return[mixA(a[1],b[1],t),mixA(a[2],b[2],t),mixA(a[3],b[3],t)]}const l=SKY[SKY.length-1];return[l[1],l[2],l[3]]}
+const STARS=[...Array(140)].map((_,i)=>[hash(i*3.1),hash(i*7.7)*.62,.5+hash(i*1.3)*1.6,hash(i*9.1)*TAU]);
+const LAYERS=[
+  {f:.05,fy:.1, b:-30,amp:[140,250,60],per:[900,330,120],ph:1.3,col:'#8fa4dc',haze:.55,snow:290},
+  {f:.12,fy:.2, b:50, amp:[100,180,40],per:[700,250,95], ph:4.1,col:'#6680bf',haze:.42,snow:215},
+  {f:.26,fy:.36,b:150,amp:[80,110,26], per:[520,190,80], ph:2.2,col:'#3f6290',haze:.28,trees:1},
+  {f:.5, fy:.62,b:270,amp:[50,62,16],  per:[380,150,60], ph:5.7,col:'#244a52',haze:.14,trees:1},
+];
+const CLOUDS=[...Array(9)].map((_,i)=>({x:i*620+hash(i)*300,y:-170-hash(i+3)*300,s:.38+hash(i+5)*.5,f:.07+hash(i+7)*.12,v:5+hash(i+9)*9,L:i%3}));
+function ridge(L,wx){const a=L.amp,p=L.per;return a[0]*(.5+.5*Math.sin(wx/p[0]+L.ph))+a[1]*Math.pow(1-Math.abs(Math.sin(wx/p[1]+L.ph*2)),1.8)*(.55+.45*Math.sin(wx/(p[1]*2.7)+L.ph))+a[2]*(1-Math.abs(Math.sin(wx/p[2]+L.ph*3)))+7*Math.sin(wx/31+L.ph)}
+
+function drawSky(p,sk){
+  c.fillStyle=lg(0,0,0,H,[[0,rgba(sk[0])],[.55,rgba(sk[1])],[1,rgba(sk[2])]]);c.fillRect(0,0,W,H);
+  const sa=1-p/.2;
+  if(sa>0){for(const s of STARS){const tw=.55+.45*Math.sin(T*1.6+s[3]);c.fillStyle=`rgba(255,255,240,${sa*tw})`;c.beginPath();c.arc(s[0]*W,s[1]*H,s[2]*Math.max(.7,U),0,TAU);c.fill();}}
+  // sol
+  const sp=sstep(p/.55),sx=W*.8,sy=lerp(H*.78,H*.13,sp),sr=H*.055;
+  const warm=mixA([255,170,110],[255,250,225],sp);
+  c.fillStyle=rg(sx,sy,0,H*.55,[[0,rgba(warm,.55)],[.25,rgba(warm,.18)],[1,rgba(warm,0)]]);c.fillRect(0,0,W,H);
+  c.fillStyle=rg(sx,sy,0,sr,[[0,'#fffef5'],[.7,rgba(mixA([255,214,140],[255,252,235],sp))],[1,rgba(warm,.0)]]);c.beginPath();c.arc(sx,sy,sr*1.25,0,TAU);c.fill();
+}
+function drawLayer(L,sk,li){
+  const base=H*AY+(L.b-cam.y*L.fy)*U, col=mixA(H2R(L.col),sk[2],L.haze*(.45+.55*clamp(G.p*3,0,1)));
+  const step=Math.max(4,10*U), pts=[];
+  for(let sx=-step;sx<=W+step;sx+=step){const wx=(sx-W*AX)/U+cam.x*L.f;pts.push([sx,base-ridge(L,wx)*U,wx]);}
+  c.beginPath();c.moveTo(-step,H+10);for(const p of pts)c.lineTo(p[0],p[1]);c.lineTo(W+step,H+10);c.closePath();
+  const top=base-(L.amp[0]+L.amp[1]+L.amp[2])*U;
+  c.fillStyle=lg(0,top,0,base+80*U,[[0,rgba(mixA(col,[255,255,255],.12))],[1,rgba(mixA(col,sk[2],.35))]]);c.fill();
+  if(L.snow){ // nieve en las cumbres
+    c.beginPath();let on=false;
+    for(let i=0;i<pts.length;i++){const h=ridge(L,pts[i][2]);if(h>L.snow){const d=(h-L.snow)*.42+6*Math.sin(pts[i][2]*.08);if(!on){c.moveTo(pts[i][0],pts[i][1]);on=true;}c.lineTo(pts[i][0],pts[i][1]);pts[i].d=d;}else if(on){for(let j=i-1;j>=0&&pts[j].d!==undefined;j--){c.lineTo(pts[j][0],pts[j][1]+pts[j].d*U);}c.closePath();on=false;}pts[i].d=h>L.snow?pts[i].d:undefined;}
+    if(on){for(let j=pts.length-1;j>=0&&pts[j].d!==undefined;j--)c.lineTo(pts[j][0],pts[j][1]+pts[j].d*U);c.closePath();}
+    c.fillStyle=`rgba(255,255,255,${.75-L.haze*.3})`;c.fill();
+  }
+  if(L.trees){ // pinos en silueta
+    const tc=rgba(mixA(col,[10,30,30],.25));c.fillStyle=tc;c.beginPath();
+    const sp=(li===3?16:22);const wx0=Math.floor(((-W*AX)/U+cam.x*L.f)/sp)*sp;
+    for(let wx=wx0;wx<wx0+W/U+sp*2;wx+=sp){const hh=hash(wx*.37+li);if(hh<.25)continue;const sx=W*AX+(wx-cam.x*L.f)*U,gy=base-ridge(L,wx)*U+3*U,th=(li===3?30:22)*(.6+hh*.8)*U,tw=th*.32;
+      c.moveTo(sx-tw,gy);c.lineTo(sx,gy-th);c.lineTo(sx+tw,gy);}
+    c.fill();
+  }
+}
+function cloudShape(x,y,s,col,al,ctx=c){
+  const P=[[-62,4,34],[-28,-16,44],[12,-24,48],[52,-6,36],[80,8,24],[-90,12,22],[10,8,44]];
+  ctx.fillStyle=rgba(col,al);ctx.beginPath();for(const p of P){ctx.moveTo(x+(p[0]+p[2])*s,y+p[1]*s);ctx.arc(x+p[0]*s,y+p[1]*s,p[2]*s,0,TAU);}ctx.fill();
+  ctx.fillStyle=`rgba(255,255,255,${al*.55})`;ctx.beginPath();for(const p of P.slice(1,4)){ctx.moveTo(x+(p[0]+p[2]*.6)*s,y+(p[1]-8)*s);ctx.arc(x+(p[0]-4)*s,y+(p[1]-8)*s,p[2]*.6*s,0,TAU);}ctx.fill();
+}
+function drawClouds(sk,layer){
+  const col=mixA([255,255,255],sk[1],.28);
+  for(const k of CLOUDS){if(k.L!==layer)continue;const span=(W/U)+900;let wx=((k.x+T*k.v-cam.x*k.f)%span+span)%span-300;
+    const sx=wx*U,sy=H*AY+(k.y-cam.y*(k.f*1.8))*U;cloudShape(sx,sy,k.s*U,col,.6+.25*clamp(G.p*3,0,1));}
+}
+
+/* ---------- decorados ---------- */
+function pine(x,y,s,q){c.save();c.translate(x,y);c.scale(s,s);
+  c.fillStyle='#5a3a20';c.fillRect(-5,-26,10,28);
+  for(let i=0;i<4;i++){const w=48-i*10,ty=-20-i*30,h=52;
+    c.beginPath();c.moveTo(-w,ty);c.quadraticCurveTo(0,ty-8,w,ty);c.lineTo(0,ty-h);c.closePath();
+    c.fillStyle=lg(-w,0,w,0,[[0,'#3d9a5a'],[.5,'#277443'],[1,'#17502f']]);c.fill();
+    c.beginPath();c.moveTo(-w*.6,ty-3);c.lineTo(0,ty-h+4);c.lineTo(-w*.15,ty-4);c.closePath();c.fillStyle='rgba(255,255,255,.12)';c.fill();
+    if(q>.55){c.beginPath();c.moveTo(-w*.35,ty-h*.62);c.lineTo(0,ty-h);c.lineTo(w*.35,ty-h*.62);c.quadraticCurveTo(0,ty-h*.5,-w*.35,ty-h*.62);c.fillStyle='rgba(255,255,255,.75)';c.fill();}
+  }c.restore();}
+function bush(x,y,s,h){c.save();c.translate(x,y);c.scale(s,s);
+  const P=[[-22,-16,20],[0,-26,26],[22,-15,19]];
+  for(const p of P){c.fillStyle=rg(p[0]-6,p[1]-8,2,p[2]*1.2,[[0,'#6fcf62'],[1,'#2c7d3a']]);c.beginPath();c.arc(p[0],p[1],p[2],0,TAU);c.fill();}
+  if(h>.5){c.fillStyle='#e94b5a';for(let i=0;i<5;i++){c.beginPath();c.arc(-20+i*10,-20-hash(i+h*9)*16,3,0,TAU);c.fill();}}
+  c.restore();}
+const FCOL=['#ff6b8b','#ffd166','#ffffff','#b48cff','#ff9f43','#6fd3ff'];
+function flower(x,y,s,h){c.save();c.translate(x,y);c.scale(s,s);
+  const sw=Math.sin(T*1.8+x*.03)*2.5,hh=16+h*14;
+  c.strokeStyle='#3c8f3c';c.lineWidth=2.4;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(sw*.5,-hh*.5,sw,-hh);c.stroke();
+  c.fillStyle='#4ea84a';ell(4,-hh*.4,5,2.4);c.fill();
+  const col=FCOL[Math.floor(h*FCOL.length)%FCOL.length];c.fillStyle=col;
+  for(let i=0;i<5;i++){const a=i/5*TAU+h*3;ell(sw+Math.cos(a)*4.6,-hh+Math.sin(a)*4.6,3.6,3.6);c.fill();}
+  c.fillStyle='#ffb703';c.beginPath();c.arc(sw,-hh,2.8,0,TAU);c.fill();c.restore();}
+function tuft(x,y,s,h,col){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=col;c.lineWidth=2.6;c.lineCap='round';c.beginPath();
+  for(let i=-2;i<=2;i++){const hh=10+hash(h*10+i)*12,sw=Math.sin(T*2+x*.05+i)*2.5;c.moveTo(i*3,0);c.quadraticCurveTo(i*4,-hh*.6,i*5+sw,-hh);}c.stroke();c.restore();}
+function boulder(x,y,r,sd,moss=true){
+  const cy=y-r*.8;
+  c.fillStyle='rgba(0,0,0,.22)';ell(x,y+2,r*1.1,r*.2);c.fill();
+  c.beginPath();for(let i=0;i<=20;i++){const a=i/20*TAU,k=r*(1+.08*Math.sin(a*3+sd)+.05*Math.sin(a*5+sd*2));const px=x+Math.cos(a)*k*1.08,py=cy+Math.sin(a)*k*.88;i?c.lineTo(px,py):c.moveTo(px,py);}c.closePath();
+  c.fillStyle=rg(x-r*.35,cy-r*.45,r*.08,r*1.25,[[0,'#d3d9df'],[.45,'#8f98a2'],[1,'#47505a']]);c.fill();
+  c.lineWidth=2.5;c.strokeStyle='rgba(28,32,38,.45)';c.stroke();
+  c.strokeStyle='rgba(40,42,48,.5)';c.lineWidth=2;c.beginPath();c.moveTo(x+r*.12,cy-r*.55);c.lineTo(x+r*.28,cy-r*.12);c.lineTo(x+r*.06,cy+r*.24);c.stroke();
+  if(moss){c.fillStyle='rgba(112,168,72,.9)';ell(x-r*.15,cy-r*.74,r*.46,r*.14);c.fill();c.fillStyle='rgba(150,205,95,.8)';ell(x-r*.25,cy-r*.79,r*.22,r*.06);c.fill();}
+  c.fillStyle='rgba(255,255,255,.28)';ell(x-r*.42,cy-r*.32,r*.2,r*.1);c.fill();
+}
+function sign(x,y,n,ic,done){c.save();c.translate(x,y);
+  c.fillStyle='rgba(0,0,0,.2)';ell(0,2,16,4);c.fill();
+  c.fillStyle=lg(-4,0,4,0,[[0,'#8a5a2c'],[1,'#5d3a18']]);c.fillRect(-4,-74,8,76);
+  c.save();c.rotate(Math.sin(T*1.5+n)*.02);
+  rr(-34,-112,68,44,9);c.fillStyle=done?'#9fdc8f':'#f0cf8c';c.fill();c.lineWidth=4;c.strokeStyle='#7a4f24';c.stroke();
+  c.fillStyle='rgba(255,255,255,.35)';c.fillRect(-28,-106,56,4);
+  c.fillStyle='#4a2c10';c.font=`900 24px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText(done?'✓':n,-13,-89);
+  c.font=`21px ${EMO}`;c.fillText(ic,14,-89);c.restore();c.restore();}
+
+/* ---------- obstáculos ---------- */
+function drawObsBack(o){
+  const x=o.c,y=o.y,s=o.s;
+  switch(o.k){
+  case 'rocas':boulder(x-62,y,42,o.seed);boulder(x+60,y,36,o.seed+3);boulder(x,y,62,o.seed+7);
+    c.fillStyle='#8f98a2';for(let i=0;i<6;i++){ell(x-90+hash(i+o.seed)*180,y-3,5+hash(i)*5,4);c.fill();}break;
+  case 'tronco':{const L=220,R=34,x0=x-L/2;
+    c.fillStyle='rgba(0,0,0,.22)';ell(x,y+2,L*.55,8);c.fill();
+    c.strokeStyle='#5c3a1a';c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(x-40,y-2*R+6);c.quadraticCurveTo(x-50,y-2*R-30,x-30,y-2*R-52);c.stroke();
+    for(let i=0;i<7;i++){c.fillStyle=i%2?'#4f9a45':'#66b455';ell(x-30+Math.cos(i)*16,y-2*R-56+Math.sin(i*1.7)*10,11,7);c.fill();}
+    rr(x0,y-2*R,L,2*R,R);c.fillStyle=lg(0,y-2*R,0,y,[[0,'#a87140'],[.45,'#7a4b24'],[1,'#3f2612']]);c.fill();
+    c.strokeStyle='rgba(40,20,8,.4)';c.lineWidth=2.5;for(let i=0;i<5;i++){const yy=y-2*R+10+i*11;c.beginPath();c.moveTo(x0+16,yy);for(let xx=x0+16;xx<x0+L-20;xx+=18)c.quadraticCurveTo(xx+9,yy+(i%2?4:-4),xx+18,yy);c.stroke();}
+    c.fillStyle='rgba(110,165,70,.85)';ell(x-50,y-2*R+3,30,6);c.fill();ell(x+40,y-2*R+4,18,5);c.fill();
+    ell(x0+L-8,y-R,R*.55,R-1);c.fillStyle='#e7bd80';c.fill();c.strokeStyle='#b07f45';c.lineWidth=2;
+    for(let k=1;k<4;k++){ell(x0+L-8,y-R,R*.55*k/4,(R-1)*k/4);c.stroke();}
+    c.strokeStyle='#6b4220';c.lineWidth=3;ell(x0+L-8,y-R,R*.55,R-1);c.stroke();break;}
+  case 'rio':{const h=o.gap/2,top=y+26,bot=y+o.depth;
+    c.save();c.beginPath();c.rect(x-h,top-14,o.gap,bot-top+14);c.clip();
+    c.fillStyle=lg(0,top,0,bot,[[0,'#6fd2f5'],[1,'#1c6fae']]);c.fillRect(x-h,top,o.gap,bot-top);
+    c.beginPath();c.moveTo(x-h,top);for(let xx=x-h;xx<=x+h;xx+=8)c.lineTo(xx,top+Math.sin(xx*.06+T*3)*3);c.lineTo(x+h,top+10);c.lineTo(x-h,top+10);c.closePath();c.fillStyle='rgba(220,248,255,.75)';c.fill();
+    c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2.5;c.lineCap='round';
+    for(let k=0;k<9;k++){const px=x-h+((k*67+T*70)%o.gap),py=top+12+(k*13)%(o.depth-34);c.beginPath();c.moveTo(px,py);c.lineTo(px+22,py);c.stroke();}
+    for(let k=0;k<6;k++){const a=.5+.5*Math.sin(T*4+k*2);c.fillStyle=`rgba(255,255,255,${a})`;c.beginPath();c.arc(x-h+hash(k+3)*o.gap,top+2+hash(k)*4,1.8,0,TAU);c.fill();}
+    c.restore();
+    if(s>0){for(let k=0;k<3;k++){const pk=eob(s*1.7-k*.28),sx=x-95+k*95,sy=lerp(bot+24,y+12,pk);
+      c.fillStyle='rgba(255,255,255,.4)';ell(sx,top+3,40*pk,5*pk);c.fill();
+      ell(sx,sy+8,36,15);c.fillStyle=lg(0,sy-6,0,sy+22,[[0,'#c3cad2'],[1,'#626b75']]);c.fill();
+      c.fillStyle='rgba(255,255,255,.45)';ell(sx-10,sy+2,13,4);c.fill();}}
+    for(const bx of [x-h-14,x+h+10]){for(let k=0;k<4;k++){const rx=bx+k*7-10,hh=34+hash(k+bx)*20,sw=Math.sin(T*1.6+k)*3;c.strokeStyle='#4f8f3a';c.lineWidth=3;c.beginPath();c.moveTo(rx,y);c.quadraticCurveTo(rx+sw*.5,y-hh*.5,rx+sw,y-hh);c.stroke();if(k%2){c.fillStyle='#7a4a24';rr(rx+sw-3,y-hh-12,6,14,3);c.fill();}}}
+    break;}
+  case 'grieta':case 'puente':{const h=o.gap/2;
+    c.fillStyle=lg(0,y,0,y+520,[[0,'#3b2a1d'],[.5,'#1c130c'],[1,'#0a0704']]);c.fillRect(x-h+2,y+4,o.gap-4,1500);
+    c.fillStyle='#2a1c12';for(const sd of [-1,1]){c.beginPath();c.moveTo(x+sd*h,y);for(let k=0;k<12;k++){const yy=y+12+k*28;c.lineTo(x+sd*(h-10-hash(k+o.seed+sd)*16),yy);c.lineTo(x+sd*h,yy+14);}c.lineTo(x+sd*h,y+400);c.closePath();c.fill();}
+    c.fillStyle=rg(x,y+300,10,o.gap,[[0,'rgba(200,215,235,.22)'],[1,'rgba(200,215,235,0)']]);c.fillRect(x-h,y+150,o.gap,320);
+    if(o.k==='grieta'){if(s>0){const off=(1-eob(s))*-(o.gap+80);c.save();c.globalAlpha=clamp(s*3,0,1);
+        rr(x-h-26+off,y-6,o.gap+52,14,4);c.fillStyle=lg(0,y-6,0,y+8,[[0,'#d6a464'],[1,'#8a5a2c']]);c.fill();c.strokeStyle='#6b4220';c.lineWidth=2;c.stroke();
+        c.fillStyle='#555';for(const nx of [x-h-14,x+h+14]){c.beginPath();c.arc(nx+off,y+1,2.5,0,TAU);c.fill();}
+        c.strokeStyle='rgba(90,55,25,.45)';c.beginPath();c.moveTo(x-h-10+off,y-1);c.lineTo(x+h+10+off,y-1);c.stroke();c.restore();}}
+    else{ // puente
+      const PX=[x-h-14,x+h+14];
+      const rope=(x0,y0,x1,y1,sag)=>{c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo((x0+x1)/2,(y0+y1)/2+sag*2,x1,y1);c.stroke();};
+      c.strokeStyle='#8a6a40';c.lineWidth=3;rope(PX[0],y-78,PX[1],y-78,22);
+      const NP=15,pw=o.gap/NP;
+      for(let k=0;k<NP;k++){const px=x-h+k*pw+pw/2,miss=k>=5&&k<=9;let py=deckY(o,px),ang=0,al=1;
+        if(miss){const pk=eob(s*1.9-(k-5)*.17);if(pk<=0){if(k===6||k===9){const sw=Math.sin(T*2+k)*.15;c.save();c.translate(px-pw/2+(k===9?pw:0),py-4);c.rotate((k===6?1.25:-1.25)+sw);rr(-3,0,8,pw*1.6,2);c.fillStyle='#9b6b38';c.fill();c.restore();}continue;}py=lerp(y-240,py,pk);ang=(1-pk)*2.2;al=pk;}
+        c.save();c.globalAlpha=al;c.translate(px,py);c.rotate(ang);rr(-pw/2+1.5,-5,pw-3,11,2);c.fillStyle=miss&&s<1?'#f3c06e':'#b07a42';c.fill();c.strokeStyle='#5f3d1c';c.lineWidth=1.6;c.stroke();c.restore();}
+      c.strokeStyle='rgba(138,106,64,.9)';c.lineWidth=1.6;
+      for(let k=0;k<=NP;k+=2){const px=x-h+k*pw;if(k>=5&&k<=10&&s<.9)continue;const ty=lerp(y-78,y-78,.5)+22*(1-Math.pow((px-x)/(h+14),2))*1.0;c.beginPath();c.moveTo(px,ty);c.lineTo(px,deckY(o,px)-4);c.stroke();}
+      c.strokeStyle='#7a5a32';c.lineWidth=3;rope(PX[0],y-2,PX[1],y-2,10);
+      for(const p of PX){c.fillStyle=lg(p-6,0,p+6,0,[[0,'#8a5a2c'],[1,'#4d2f14']]);c.fillRect(p-6,y-92,12,96);c.fillStyle='#4d2f14';ell(p,y-92,7,3);c.fill();}
+    }break;}
+  case 'tormenta':{
+    if(s<1){c.fillStyle=`rgba(90,110,150,${.18*(1-s)})`;for(let k=0;k<4;k++){ell(x-120+k*80,y+3,30,5);c.fill();}}
+    if(s>0){const al=Math.min(1,s*1.4)*.75;const RB=['#ff4d4d','#ff9f1c','#ffe14d','#4cd964','#4aa8ff','#5856d6','#b05cff'];
+      c.save();c.beginPath();c.rect(x-400,y-460,800,460);c.clip();c.lineWidth=11;
+      RB.forEach((col,i)=>{c.strokeStyle=col;c.globalAlpha=al;c.beginPath();c.arc(x+40,y+40,320-i*11,Math.PI*1.05,Math.PI*1.95);c.stroke();});c.restore();}
+    break;}
+  case 'muro':{const L=x-45,R=x+45,tp=y-172;
+    c.fillStyle='rgba(0,0,0,.22)';ell(x,y+2,62,8);c.fill();
+    for(let row=0;row<8;row++){const yy=tp+row*21.5;const off=row%2?15:0;
+      for(let bx=L-off;bx<R;bx+=30){const x0=Math.max(L,bx),x1=Math.min(R,bx+30);if(x1-x0<4)continue;const hv=hash(row*7+bx*.1+o.seed);
+        rr(x0+1,yy+1,x1-x0-2,19.5,3);c.fillStyle=`hsl(${28+hv*16},${12+hv*14}%,${48+hv*16}%)`;c.fill();
+        c.fillStyle='rgba(255,255,255,.15)';c.fillRect(x0+3,yy+3,x1-x0-6,3);}}
+    rr(L-6,tp-12,102,14,4);c.fillStyle=lg(0,tp-12,0,tp+2,[[0,'#cfc6b8'],[1,'#8f857a']]);c.fill();
+    c.strokeStyle='#3f7d34';c.lineWidth=3;c.beginPath();c.moveTo(R-14,tp);c.bezierCurveTo(R-30,tp+50,R-4,tp+90,R-20,tp+150);c.stroke();
+    for(let k=0;k<9;k++){const t=k/8;c.fillStyle=k%2?'#4f9a45':'#6cbb55';ell(R-14-16*Math.sin(t*3)+(k%2?6:-6),tp+10+t*140,7,4.5);c.fill();}
+    if(s>0){const dy=(1-eob(s))*-160;c.save();c.globalAlpha=clamp(s*2.5,0,1);c.translate(0,dy);
+      const ax=x-108,ay=y,bx=x-50,by=y-182;c.strokeStyle='#9a6a36';c.lineWidth=7;c.lineCap='round';
+      for(const d of [-11,11]){c.beginPath();c.moveTo(ax+d,ay);c.lineTo(bx+d,by);c.stroke();}
+      c.lineWidth=5;c.strokeStyle='#c08a4e';for(let k=1;k<9;k++){const t=k/9;c.beginPath();c.moveTo(lerp(ax,bx,t)-11,lerp(ay,by,t));c.lineTo(lerp(ax,bx,t)+11,lerp(ay,by,t));c.stroke();}
+      c.restore();}
+    break;}
+  case 'zarzas':{const sh=1-.38*eout(s);
+    const B=[[-100,40],[-50,48],[0,52],[50,46],[100,40]];
+    B.forEach((b,i)=>{const bx=x+b[0],r=b[1],by=y-r*.62*sh;
+      const dark=mixA([40,66,40],[86,170,78],eout(s));
+      c.fillStyle=rg(bx-r*.3,by-r*.4,3,r*1.2,[[0,rgba(mixA(dark,[255,255,255],.25))],[1,rgba(dark)]]);ell(bx,by,r,r*.75*sh);c.fill();
+      if(s<1){c.save();c.globalAlpha=1-s;c.strokeStyle='#4a3420';c.lineWidth=2.4;
+        for(let k=0;k<4;k++){const a=hash(i*9+k)*Math.PI;c.beginPath();c.moveTo(bx-r*.9,by+r*.2);c.quadraticCurveTo(bx+Math.cos(a)*r*.4,by-r*.9,bx+r*.85,by-r*.1+k*5);c.stroke();
+          c.fillStyle='#5b4028';for(let t=.15;t<1;t+=.18){const px=lerp(bx-r*.9,bx+r*.85,t),py=by-r*.5*Math.sin(t*Math.PI)+k*3;c.beginPath();c.moveTo(px,py);c.lineTo(px+3,py-7);c.lineTo(px+6,py);c.fill();}}c.restore();}
+    });
+    if(s>0){for(let j=0;j<18;j++){const b=B[j%5],bx=x+b[0]+(hash(j*3.3)-.5)*b[1]*1.4,by=y-b[1]*.62*sh-(hash(j*5.1)-.3)*b[1]*.6*sh,sc=eob(s*1.6-j*.035);if(sc<=0)continue;
+      c.save();c.translate(bx,by);c.scale(sc,sc);const col=j%3?'#ff8fb3':'#ffffff';c.fillStyle=col;for(let p=0;p<5;p++){const a=p/5*TAU;ell(Math.cos(a)*6,Math.sin(a)*6,5,5);c.fill();}c.fillStyle='#ffc93c';c.beginPath();c.arc(0,0,3.6,0,TAU);c.fill();c.restore();}}
+    break;}
+  case 'cuesta':{
+    c.fillStyle='rgba(0,0,0,.2)';ell(x,y+2,150,9);c.fill();
+    c.beginPath();c.moveTo(x-140,y+2);c.lineTo(x-32,y-150);c.quadraticCurveTo(x+5,y-162,x+44,y-152);c.lineTo(x+82,y-64);c.lineTo(x+128,y+2);c.closePath();
+    c.fillStyle=lg(x-140,y-160,x+120,y,[[0,'#b6aa98'],[.5,'#857a6b'],[1,'#544b40']]);c.fill();c.strokeStyle='rgba(40,34,28,.5)';c.lineWidth=3;c.stroke();
+    c.save();c.clip();c.strokeStyle='rgba(50,42,34,.35)';c.lineWidth=2.2;for(let k=1;k<5;k++){const yy=y-150+k*30;c.beginPath();c.moveTo(x-160,yy);c.lineTo(x+140,yy+4);c.stroke();}
+    for(let k=0;k<9;k++){c.fillStyle='rgba(60,50,40,.25)';ell(x-60+hash(k*3+o.seed)*120,y-20-hash(k*7)*110,6+hash(k)*8,3+hash(k)*3);c.fill();}c.restore();
+    c.fillStyle='#5aa646';c.beginPath();c.moveTo(x-34,y-150);c.quadraticCurveTo(x+5,y-166,x+46,y-152);c.quadraticCurveTo(x+5,y-158,x-34,y-150);c.fill();
+    for(let k=0;k<4;k++)tuft(x-20+k*20,y-154,.7,k,'#4f9a3c');
+    for(let k=0;k<7;k++){c.fillStyle='#8c8274';ell(x-150+hash(k+o.seed)*60,y-2,6+hash(k)*6,4.5);c.fill();}
+    if(s>0){const PG=[[x-132,y-10],[x-96,y-60],[x-62,y-108],[x-30,y-150]];
+      c.strokeStyle='#e4572e';c.lineWidth=4;c.lineCap='round';c.beginPath();
+      const n=Math.floor(clamp(s,0,1)*(PG.length-1)*100)/100*(PG.length-1);
+      c.moveTo(PG[0][0],PG[0][1]-6);for(let k=1;k<PG.length;k++){const t=clamp(s*1.2*(PG.length-1)-(k-1),0,1);if(t<=0)break;c.quadraticCurveTo((PG[k-1][0]+PG[k][0])/2,(PG[k-1][1]+PG[k][1])/2+4-6,lerp(PG[k-1][0],PG[k][0],t),lerp(PG[k-1][1],PG[k][1],t)-6);}c.stroke();
+      for(let k=0;k<PG.length;k++){if(s*1.2*(PG.length-1)<k-.2)break;c.fillStyle='#c8cdd2';c.beginPath();c.arc(PG[k][0],PG[k][1]-6,4.5,0,TAU);c.fill();c.strokeStyle='#555';c.lineWidth=1.5;c.stroke();}}
+    break;}
+  }
+}
+function drawObsFront(o){
+  const x=o.c,y=o.y,s=o.s;
+  if(o.k==='tormenta'){const a=1-s;
+    if(a>.02){c.save();c.beginPath();c.rect(x-200,y-330,400,330);c.clip();c.strokeStyle=`rgba(200,225,255,${.5*a})`;c.lineWidth=2;c.lineCap='round';c.beginPath();
+      for(let i=0;i<70;i++){const rx=x-200+hash(i)*400,ry=y-330+((hash(i+9)*420+T*620)%340);c.moveTo(rx,ry);c.lineTo(rx-5,ry+20);}c.stroke();c.restore();
+      c.fillStyle=`rgba(220,235,255,${.5*a})`;for(let i=0;i<8;i++){const ph=(T*2+i*.37)%1;ell(x-160+hash(i*4)*320,y,ph*14,ph*3);c.fill();}}
+    const cy=y-340-eout(s)*140,col=mixA([88,98,122],[255,255,255],eout(s));
+    for(let k=0;k<3;k++)cloudShape(x-130+k*130+Math.sin(T*.6+k)*8,cy+(k%2)*18,1.25,mixA(col,[60,70,95],.15*(1-s)),(1-s*.75)*.96);
+  }
+  if(o.k==='niebla'){const a=1-eout(s);if(a<=.01)return;
+    for(let i=0;i<18;i++){const bx0=(hash(i*2.3)-.5)*300,by=-20-hash(i*4.1)*270,r=70+hash(i*6.7)*60,drift=Math.sin(T*.4+i)*18;
+      const bx=x+30+bx0*(1+eout(s)*2.2)+drift;c.fillStyle=rg(bx,y+by,4,r,[[0,`rgba(245,248,255,${.62*a})`],[1,'rgba(245,248,255,0)']]);c.fillRect(bx-r,y+by-r,r*2,r*2);}
+  }
+}
+
+/* ---------- la ciudad santa ---------- */
+const GEMS=['#5fbf8f','#2f5fd0','#bfae96','#1fae5b','#3b3b46','#d2433b','#c9d64a','#4fc3c0','#f2b632','#8fd16a','#e2683c','#9b59d0'];
+function drawCity(){
+  const X=C.gate,Y=C.sy,w=1160,hw=w/2,wh=380;
+  c.save();c.translate(X,Y-470);c.rotate(T*.025);
+  for(let i=0;i<18;i++){c.rotate(TAU/18);c.beginPath();c.moveTo(0,0);c.lineTo(1500,-80);c.lineTo(1500,80);c.closePath();c.fillStyle=`rgba(255,240,190,${.06+.03*Math.sin(T+i)})`;c.fill();}c.restore();
+  c.fillStyle=rg(X,Y-470,30,1150,[[0,'rgba(255,252,230,.95)'],[.3,'rgba(255,230,160,.5)'],[1,'rgba(255,220,140,0)']]);c.fillRect(X-1300,Y-1700,2600,1800);
+  for(let i=0;i<15;i++){const d=Math.abs(i-7),bw=64+hash(i+8)*18,bx=X-555+i*74+hash(i)*10,bh=330+hash(i+4)*200+(7-d)*48,top=Y-wh-bh+30,r=bw/2;
+    c.beginPath();c.moveTo(bx,Y-wh+20);c.lineTo(bx,top+r);c.arc(bx+r,top+r,r,Math.PI,0);c.lineTo(bx+bw,Y-wh+20);c.closePath();
+    c.fillStyle=lg(0,top,0,Y-wh,[[0,'rgba(255,253,240,.97)'],[.35,'rgba(255,233,160,.96)'],[1,'rgba(242,190,92,.96)']]);c.fill();
+    c.fillStyle='rgba(255,255,255,.5)';c.fillRect(bx+4,top+r,4,bh-r-10);
+    c.strokeStyle='rgba(214,160,60,.55)';c.lineWidth=2;c.stroke();
+    for(let k=0;k<Math.floor((bh-60)/58);k++){const wy=top+r+18+k*58;c.beginPath();c.moveTo(bx+r-9,wy+30);c.lineTo(bx+r-9,wy+9);c.arc(bx+r,wy+9,9,Math.PI,0);c.lineTo(bx+r+9,wy+30);c.closePath();c.fillStyle='rgba(255,255,250,.9)';c.fill();}
+    c.fillStyle=rg(bx+r,top+4,0,r*1.6,[[0,'rgba(255,255,255,.9)'],[1,'rgba(255,255,255,0)']]);c.beginPath();c.arc(bx+r,top+4,r*1.6,0,TAU);c.fill();}
+  c.fillStyle=lg(0,Y-wh,0,Y-60,[[0,'#d4fff2'],[.4,'#86e0cd'],[1,'#3aa797']]);c.fillRect(X-hw,Y-wh,w,wh-60);
+  c.save();c.beginPath();c.rect(X-hw,Y-wh,w,wh-60);c.clip();
+  for(let k=0;k<9;k++){const sx=X-hw+((k*150+T*30)%(w+300))-150;c.fillStyle='rgba(255,255,255,.16)';c.beginPath();c.moveTo(sx,Y-wh);c.lineTo(sx+60,Y-wh);c.lineTo(sx-60,Y-60);c.lineTo(sx-120,Y-60);c.closePath();c.fill();}
+  c.restore();
+  c.fillStyle=lg(0,Y-wh-16,0,Y-wh+4,[[0,'#fff1b0'],[1,'#d9a52e']]);rr(X-hw-10,Y-wh-16,w+20,22,6);c.fill();
+  const gw=w/12;for(let i=0;i<12;i++){const gx=X-hw+i*gw;c.fillStyle=GEMS[i];c.fillRect(gx,Y-60,gw+.5,60);
+    c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.moveTo(gx+6,Y-56);c.lineTo(gx+gw*.55,Y-56);c.lineTo(gx+6,Y-22);c.closePath();c.fill();
+    c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.moveTo(gx+gw-4,Y-4);c.lineTo(gx+gw*.4,Y-4);c.lineTo(gx+gw-4,Y-36);c.closePath();c.fill();}
+  for(const g of [[X-385,140,220],[X,190,290],[X+385,140,220]]){const gx=g[0],gwid=g[1],gh=g[2],r=gwid/2;
+    const arch=()=>{c.beginPath();c.moveTo(gx-r,Y-60);c.lineTo(gx-r,Y-gh+r);c.arc(gx,Y-gh+r,r,Math.PI,0);c.lineTo(gx+r,Y-60);c.closePath();};
+    arch();c.fillStyle=rg(gx,Y-gh*.45,6,gh,[[0,'#ffffff'],[.45,'#fff3c2'],[1,'#ffcf5a']]);c.fill();
+    c.lineWidth=gwid*.16;c.strokeStyle=lg(gx-r,Y-gh,gx+r,Y,[[0,'#ffffff'],[.35,'#f3e6ff'],[.65,'#e2f4ff'],[1,'#fff0f6']]);arch();c.stroke();
+    c.lineWidth=2;c.strokeStyle='rgba(200,180,220,.7)';arch();c.stroke();
+    c.fillStyle='rgba(255,255,255,.6)';ell(gx-r*.55,Y-gh+r*.6,r*.12,r*.3);c.fill();}
+  c.fillStyle=lg(0,Y-60,0,Y,[[0,'#ffe9a0'],[1,'#f2b632']]);c.beginPath();c.moveTo(X-60,Y-60);c.lineTo(X+60,Y-60);c.lineTo(X+80,Y);c.lineTo(X-80,Y);c.closePath();c.fill();
+}
+function drawCityFront(){
+  const X=C.gate,Y=C.sy;
+  c.fillStyle=lg(0,Y-2,0,Y+16,[[0,'#bff0ff'],[1,'#4cb5e8']]);c.beginPath();c.moveTo(X-70,Y-2);c.quadraticCurveTo(X-360,Y+4,X-760,Y+2);c.lineTo(X-760,Y+16);c.quadraticCurveTo(X-360,Y+18,X-80,Y+14);c.closePath();c.fill();
+  for(let k=0;k<10;k++){const px=X-90-((k*80+T*40)%680);c.fillStyle=`rgba(255,255,255,${.5+.5*Math.sin(T*5+k)})`;c.beginPath();c.arc(px,Y+5,1.8,0,TAU);c.fill();}
+  for(const tx of [X-215,X+215])treeOfLife(tx,Y);
+}
+function treeOfLife(x,y){
+  c.fillStyle='rgba(0,0,0,.15)';ell(x,y+2,80,10);c.fill();
+  c.fillStyle=lg(x-14,0,x+14,0,[[0,'#8a5a2c'],[1,'#5a3818']]);c.beginPath();c.moveTo(x-16,y);c.quadraticCurveTo(x-8,y-80,x-4,y-140);c.lineTo(x+6,y-140);c.quadraticCurveTo(x+10,y-80,x+18,y);c.closePath();c.fill();
+  const P=[[0,-200,70],[-62,-170,54],[62,-168,56],[-30,-238,52],[34,-236,50],[0,-150,50]];
+  for(const p of P){c.fillStyle=rg(x+p[0]-p[2]*.3,y+p[1]-p[2]*.35,4,p[2]*1.15,[[0,'#8ee67a'],[1,'#2f8f45']]);c.beginPath();c.arc(x+p[0],y+p[1],p[2],0,TAU);c.fill();}
+  for(let i=0;i<24;i++){const a=hash(i*2.1)*TAU,rr2=hash(i*3.7)*70,fx=x+Math.cos(a)*rr2,fy=y-195+Math.sin(a)*rr2*.8;c.fillStyle=GEMS[i%12];c.beginPath();c.arc(fx,fy,5.5,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.6)';c.beginPath();c.arc(fx-1.6,fy-1.6,1.6,0,TAU);c.fill();}
+}
+
+/* ---------- el excursionista ---------- */
+function kid(x,y,pose,ph,o={}){
+  const al=o.al??1,s=o.s??1,air=o.air||0,team=o.team;
+  c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=al;
+  c.fillStyle=`rgba(0,0,0,${.24*Math.max(0,1-air/170)})`;ell(3,air+1,27*(1-Math.min(.45,air/320)),6.5);c.fill();
+  let bob=0,L1=0,L2=0,B1=0,B2=0,A1=0,A2=0,E1=.5,E2=.5,mouth='smile';const sw=Math.sin(ph);
+  switch(pose){
+    case 'walk':bob=Math.abs(Math.cos(ph))*3.5;L1=.55*sw;L2=-.55*sw;B1=Math.max(0,Math.cos(ph))*.95+.12;B2=Math.max(0,-Math.cos(ph))*.95+.12;A1=-.62*sw;A2=.62*sw;E1=E2=.65;break;
+    case 'jump':bob=-3;L1=.95;L2=.45;B1=1.7;B2=1.25;A1=-2.55;A2=-2.15;E1=E2=.3;mouth='open';break;
+    case 'cheer':{const w=Math.sin(T*11);bob=-Math.abs(Math.sin(T*5.5))*6;L1=.14;L2=-.12;B1=B2=.12;A1=-2.75+w*.25;A2=-2.5-w*.25;E1=E2=.2;mouth='open';break;}
+    case 'climb':L1=.35*sw+.35;L2=-.35*sw+.35;B1=.9+.5*Math.max(0,Math.cos(ph));B2=.9+.5*Math.max(0,-Math.cos(ph));A1=-2.35+.5*sw;A2=-2.35-.5*sw;E1=E2=.3;break;
+    case 'think':bob=Math.sin(T*2)*1;L1=.08;L2=-.08;B1=B2=.05;A1=.9;E1=2.0;A2=-.12;E2=.35;mouth='hmm';break;
+    default:bob=Math.sin(T*2.2)*1.2;L1=.07;L2=-.07;B1=B2=.05;A1=.12+Math.sin(T*2)*.03;A2=-.12;E1=E2=.35;
+  }
+  c.translate(0,-bob);if(o.lean)c.rotate(o.lean);
+  const hip=[0,-46],sh=[4,-80];c.lineCap='round';c.lineJoin='round';
+  const leg=(a,b,col,bc)=>{const k=[hip[0]+Math.sin(a)*21,hip[1]+Math.cos(a)*21],f=[k[0]+Math.sin(a-b)*22,k[1]+Math.cos(a-b)*22];
+    c.strokeStyle=col;c.lineWidth=11.5;c.beginPath();c.moveTo(hip[0],hip[1]);c.lineTo(k[0],k[1]);c.lineTo(f[0],f[1]);c.stroke();
+    c.save();c.translate(f[0],f[1]);c.rotate(-(a-b)*.5);rr(-7,-5,19,10,4.5);c.fillStyle=bc;c.fill();c.fillStyle='#2a1708';c.fillRect(-7,3,19,3);c.restore();};
+  const arm=(a,e,col,front)=>{const el=[sh[0]+Math.sin(a)*17,sh[1]+Math.cos(a)*17],h=[el[0]+Math.sin(a+e)*16,el[1]+Math.cos(a+e)*16];
+    c.strokeStyle=col;c.lineWidth=9.5;c.beginPath();c.moveTo(sh[0],sh[1]);c.lineTo(el[0],el[1]);c.lineTo(h[0],h[1]);c.stroke();
+    c.fillStyle=front?'#f0c39c':'#dca983';c.beginPath();c.arc(h[0],h[1],5.2,0,TAU);c.fill();};
+  leg(L2,B2,'#26305e','#4a2a12');
+  arm(A2,E2,'#b8432a',false);
+  // mochila y banderín del equipo
+  const fw=Math.sin(T*6)*4;
+  c.strokeStyle='#8a6a3a';c.lineWidth=3;c.beginPath();c.moveTo(-17,-86);c.lineTo(-24,-152);c.stroke();
+  if(team){c.fillStyle=team.c;c.beginPath();c.moveTo(-24,-152);c.quadraticCurveTo(-6,-150+fw*.3,12,-140+fw);c.quadraticCurveTo(-6,-132+fw*.3,-24,-126);c.closePath();c.fill();c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1.5;c.stroke();
+    c.font=`14px ${EMO}`;c.textAlign='center';c.textBaseline='middle';c.fillText(team.e,-12,-139+fw*.4);}
+  rr(-27,-90,19,38,7);c.fillStyle=lg(-27,0,-8,0,[[0,'#1d7f74'],[1,'#2aa89a']]);c.fill();rr(-28,-92,20,12,6);c.fillStyle='#23968a';c.fill();
+  c.fillStyle='#ffd166';c.fillRect(-23,-74,10,3);
+  // cuerpo
+  c.beginPath();c.moveTo(-10,-86);c.quadraticCurveTo(4,-93,16,-86);c.lineTo(14,-50);c.quadraticCurveTo(2,-44,-10,-50);c.closePath();
+  c.fillStyle=lg(-10,0,16,0,[[0,'#c94a2c'],[.6,'#ea6a3c'],[1,'#f08a52']]);c.fill();
+  c.strokeStyle='rgba(120,40,20,.5)';c.lineWidth=1.6;c.beginPath();c.moveTo(7,-85);c.lineTo(6,-52);c.stroke();
+  c.strokeStyle='#145f57';c.lineWidth=3.2;c.beginPath();c.moveTo(-8,-86);c.quadraticCurveTo(4,-74,6,-58);c.stroke();
+  rr(-11,-54,26,8,3);c.fillStyle='#26305e';c.fill();
+  leg(L1,B1,'#33407a','#5a3418');
+  // cabeza
+  c.fillStyle='#e6ad84';rr(3,-94,9,10,3);c.fill();
+  c.fillStyle='#ffcf3a';c.beginPath();c.moveTo(-4,-92);c.quadraticCurveTo(8,-97,21,-91);c.quadraticCurveTo(10,-85,-4,-92);c.fill();
+  c.strokeStyle='#ffcf3a';c.lineWidth=4.5;c.beginPath();c.moveTo(-2,-90);c.quadraticCurveTo(-12,-84+fw*.4,-20,-80+fw*.6);c.stroke();
+  c.fillStyle=rg(4,-110,3,20,[[0,'#fbd7b4'],[1,'#e8b088']]);c.beginPath();c.arc(8,-106,17,0,TAU);c.fill();
+  c.fillStyle='#4a2e1c';c.beginPath();c.arc(8,-107,17.6,Math.PI*.62,Math.PI*1.62);c.quadraticCurveTo(-2,-112,-6,-100);c.closePath();c.fill();
+  c.fillStyle='#d99e78';ell(1,-104,4,5.2);c.fill();
+  c.fillStyle='#2b1b10';ell(16,-106,2.4,3.1);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(16.8,-107.2,.9,0,TAU);c.fill();
+  c.strokeStyle='#4a2e1c';c.lineWidth=1.8;c.beginPath();c.moveTo(13,-112);c.quadraticCurveTo(16.5,-114,20,-112);c.stroke();
+  c.fillStyle='#e7a07c';ell(24.5,-103,2.2,2.6);c.fill();
+  c.fillStyle='rgba(255,120,120,.42)';ell(12,-99,3.8,2.3);c.fill();
+  c.strokeStyle='#7a2e1e';c.lineWidth=1.8;
+  if(mouth==='open'){c.fillStyle='#8a2a1a';c.beginPath();c.arc(18,-98.5,4.2,0,Math.PI);c.closePath();c.fill();}
+  else if(mouth==='hmm'){c.beginPath();c.moveTo(15,-97.5);c.lineTo(20,-98.5);c.stroke();}
+  else{c.beginPath();c.arc(17.5,-100,4,.15*Math.PI,.85*Math.PI);c.stroke();}
+  c.fillStyle='#ffcf3a';c.beginPath();c.arc(8,-109,18.2,Math.PI*1.02,Math.PI*1.98);c.closePath();c.fill();
+  rr(-11,-113,38,7,3.5);c.fillStyle='#f2b21f';c.fill();
+  c.fillStyle='rgba(255,255,255,.35)';ell(2,-121,6,2.6);c.fill();
+  c.fillStyle='#ff7a3d';c.beginPath();c.arc(5,-128,5.6,0,TAU);c.fill();
+  arm(A1,E1,'#e05a36',true);
+  c.restore();
+}
+
+/* ---------- partículas ---------- */
+const PW=[],PF=[];
+function emit(arr,o){arr.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,life:1,max:1,sz:4,col:'#fff',t:'dot',r:0,vr:0,dr:1},o))}
+function sparkBurst(x,y,n=26,cols=['#fff6c8','#ffd166','#ffffff','#a7f3ff']){for(let i=0;i<n;i++){const a=Math.random()*TAU,v=80+Math.random()*260;emit(PW,{x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,g:180,life:.8+Math.random()*.7,max:1.5,sz:5+Math.random()*7,col:cols[i%cols.length],t:'star',r:Math.random()*TAU,vr:(Math.random()-.5)*8});}}
+function dust(x,y,n=3){for(let i=0;i<n;i++)emit(PW,{x:x+(Math.random()-.5)*14,y:y-2,vx:-20-Math.random()*40,vy:-12-Math.random()*20,g:10,life:.5+Math.random()*.4,max:.9,sz:4+Math.random()*4,col:'#d8c3a0',t:'dust'});}
+function confetti(n=160,fromTop=true){const cols=['#ff4d6d','#ffd166','#06d6a0','#4cc9f0','#b388ff','#ff9f1c','#ffffff'];
+  for(let i=0;i<n;i++)emit(PF,{x:fromTop?Math.random()*W:W/2+(Math.random()-.5)*W*.3,y:fromTop?-20-Math.random()*H*.5:H*.45,vx:(Math.random()-.5)*(fromTop?80:900),vy:fromTop?60+Math.random()*120:-300-Math.random()*500,g:fromTop?40:520,life:4+Math.random()*3,max:7,sz:(6+Math.random()*8)*Math.max(.7,U),col:cols[i%cols.length],t:'conf',r:Math.random()*TAU,vr:(Math.random()-.5)*10,dr:Math.random()*TAU});}
+function updParts(arr,dt){for(let i=arr.length-1;i>=0;i--){const p=arr[i];p.life-=dt;if(p.life<=0){arr.splice(i,1);continue;}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;if(p.t==='conf'){p.vx*=.99;p.x+=Math.sin(T*3+p.dr)*30*dt;}if(p.t==='leaf'||p.t==='petal'){p.x+=Math.sin(T*2+p.dr)*20*dt;}}}
+function drawParts(arr,ctx){for(const p of arr){const a=clamp(p.life/Math.min(p.max,.6),0,1);ctx.globalAlpha=a;
+  if(p.t==='star'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.col;ctx.beginPath();for(let k=0;k<8;k++){const rr2=k%2?p.sz*.38:p.sz;ctx.lineTo(Math.cos(k/8*TAU)*rr2,Math.sin(k/8*TAU)*rr2);}ctx.closePath();ctx.fill();ctx.restore();}
+  else if(p.t==='dust'){ctx.fillStyle=p.col;ctx.globalAlpha=a*.6;ctx.beginPath();ctx.arc(p.x,p.y,p.sz*(1.6-a*.6),0,TAU);ctx.fill();}
+  else if(p.t==='conf'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.scale(1,Math.abs(Math.cos(p.r*1.3+p.dr)));ctx.fillStyle=p.col;ctx.fillRect(-p.sz/2,-p.sz*.3,p.sz,p.sz*.6);ctx.restore();}
+  else if(p.t==='leaf'||p.t==='petal'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.col;ctx.beginPath();ctx.ellipse(0,0,p.sz,p.sz*.5,0,0,TAU);ctx.fill();ctx.restore();}
+  else if(p.t==='fly'||p.t==='mote'){const gl=.5+.5*Math.sin(T*4+p.dr);ctx.fillStyle=ctx===c?rg(p.x,p.y,0,p.sz*3,[[0,p.col],[1,'rgba(255,240,150,0)']]):p.col;ctx.globalAlpha=a*gl;ctx.beginPath();ctx.arc(p.x,p.y,p.sz*3,0,TAU);ctx.fill();}
+  else{ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.sz,0,TAU);ctx.fill();}
+  }ctx.globalAlpha=1;}
+let ambT=0;
+function ambient(dt){ambT+=dt;if(ambT<.22)return;ambT=0;const vx0=cam.x-W*AX/U,vw=W/U,p=G.p;
+  if(p<.22&&Math.random()<.7)emit(PW,{x:vx0+Math.random()*vw,y:cam.y-Math.random()*300,vx:(Math.random()-.5)*20,vy:(Math.random()-.5)*14,life:3+Math.random()*2,max:5,sz:2.6,col:'rgba(255,240,150,.95)',t:'fly',dr:Math.random()*TAU});
+  if(p>.15&&p<.85&&Math.random()<.45){const pet=Math.random()<.5;emit(PW,{x:vx0+vw+40,y:cam.y-150-Math.random()*400,vx:-60-Math.random()*70,vy:15+Math.random()*25,life:9,max:9,sz:pet?5:7,col:pet?['#ffc2d6','#fff0f6','#ffd6a5'][Math.floor(Math.random()*3)]:['#8bcf6a','#c5e37a','#f2b84b'][Math.floor(Math.random()*3)],t:pet?'petal':'leaf',r:Math.random()*TAU,vr:(Math.random()-.5)*3,dr:Math.random()*TAU});}
+  if(p>.72)for(let i=0;i<2;i++)emit(PW,{x:vx0+Math.random()*vw,y:cam.y+80-Math.random()*520,vx:(Math.random()-.5)*10,vy:-10-Math.random()*20,life:3+Math.random()*2,max:5,sz:2.2+Math.random()*1.5,col:'rgba(255,236,160,.95)',t:'mote',dr:Math.random()*TAU});
+}
+
+/* ---------- render principal ---------- */
+function render(){
+  const p=G.p=C?clamp((K.x-120)/(C.gate-200),0,1):0;
+  c.setTransform(DPR,0,0,DPR,0,0);
+  const sk=skyAt(p);
+  drawSky(p,sk);
+  drawLayer(LAYERS[0],sk,0);drawClouds(sk,0);
+  drawLayer(LAYERS[1],sk,1);drawClouds(sk,1);
+  drawLayer(LAYERS[2],sk,2);drawClouds(sk,2);
+  drawLayer(LAYERS[3],sk,3);
+  if(!C)return;
+  const S=U*cam.z;
+  c.setTransform(DPR*S,0,0,DPR*S,DPR*(W*AX-cam.x*S),DPR*(H*AY-cam.y*S));
+  const x0=cam.x-W*AX/S-60,x1=cam.x+W*(1-AX)/S+60,bot=cam.y+H*(1-AY)/S+40;
+  if(x1>C.gate-1300)drawCity();
+  drawGround(x0,x1,bot,p);
+  for(const d of C.deco){if(d.x<x0-80||d.x>x1+80)continue;const gy=groundY(d.x),q=d.x/C.gate;
+    if(d.t==='pine')pine(d.x,gy+4,d.s,q);else if(d.t==='bush')bush(d.x,gy+2,d.s,d.h);else if(d.t==='flower')flower(d.x,gy+2,d.s,d.h);else if(d.t==='rock')boulder(d.x,gy+3,8+d.h*10,d.h*50,false);else tuft(d.x,gy+2,d.s,d.h,grassCol(q,-.08));}
+  C.obs.forEach((o,i)=>{const sx=o.c-o.hw-120;if(sx>x0-50&&sx<x1+50)sign(sx,groundY(sx)+2,i+1,o.ic,o.done);});
+  for(const o of C.obs)if(o.c+o.hw+420>x0&&o.c-o.hw-420<x1)drawObsBack(o);
+  if(x1>C.gate-1300)drawCityFront();
+  const team=G.teams.length&&G.st!=='setup'?G.teams[G.i%G.teams.length]:null;
+  const air=Math.max(0,groundY(K.x)-K.y);
+  const sl=(baseY(K.x+12)-baseY(K.x-12))/24;
+  kid(K.x,K.y,K.pose,K.ph,{al:K.al,s:K.s,air,team:team?{e:team.e,c:TCOL[G.i%G.teams.length%TCOL.length]}:null,lean:K.pose==='walk'?clamp(-sl*.45,-.05,.2):0});
+  drawParts(PW,c);
+  for(const o of C.obs)if(o.c+o.hw+420>x0&&o.c-o.hw-420<x1)drawObsFront(o);
+  c.setTransform(DPR,0,0,DPR,0,0);
+  if(p>.9){c.fillStyle=`rgba(255,245,210,${(p-.9)*.8})`;c.fillRect(0,0,W,H);}
+  if(G.flash>0){c.fillStyle=`rgba(255,252,235,${G.flash})`;c.fillRect(0,0,W,H);}
+  c.fillStyle=rg(W/2,H/2,Math.min(W,H)*.35,Math.max(W,H)*.75,[[0,'rgba(0,0,20,0)'],[1,'rgba(0,0,20,.32)']]);c.fillRect(0,0,W,H);
+}
+const GR=[H2R('#3f9b46'),H2R('#6cc04a'),H2R('#8fe06a')];
+function grassCol(q,dk=0){const a=q<.5?mixA(GR[0],GR[1],q*2):mixA(GR[1],GR[2],(q-.5)*2);return rgba(dk<0?mixA(a,[20,50,20],-dk*2.5):mixA(a,[255,255,255],dk))}
+function drawGround(x0,x1,bot,p){
+  const step=6,pts=[];for(let x=x0;x<=x1+step;x+=step)pts.push([x,groundY(x),notch(x)>2]);
+  const q=clamp((x0+x1)/2/C.gate,0,1);
+  const soil=mixA(H2R('#7a5232'),H2R('#80766a'),clamp(q*1.3-.2,0,.7));
+  c.beginPath();c.moveTo(x0,bot+400);for(const p2 of pts)c.lineTo(p2[0],p2[1]);c.lineTo(x1+step,bot+400);c.closePath();c.fillStyle=rgba(mixA(soil,[30,18,10],.55));c.fill();
+  const strokeSurf=(off,lw,col,skipN=true)=>{c.beginPath();let on=false;for(const p2 of pts){if(skipN&&p2[2]){on=false;continue;}on?c.lineTo(p2[0],p2[1]+off):c.moveTo(p2[0],p2[1]+off);on=true;}c.lineWidth=lw;c.strokeStyle=col;c.stroke();};
+  c.lineJoin='round';c.lineCap='butt';
+  c.save();c.beginPath();c.moveTo(x0,bot+400);for(const p2 of pts)c.lineTo(p2[0],p2[1]);c.lineTo(x1+step,bot+400);c.closePath();c.clip();
+  strokeSurf(90,170,rgba(mixA(soil,[30,18,10],.32)),false);
+  strokeSurf(36,64,rgba(soil),false);
+  strokeSurf(16,20,rgba(mixA(soil,[255,230,190],.18)),false);
+  for(const off of [70,130,200])strokeSurf(off,3,'rgba(40,24,12,.22)',false);
+  for(let x=Math.floor(x0/55)*55;x<x1;x+=55){const h=hash(x*.13);if(h<.4)continue;const gy=groundY(x)+30+h*120;c.fillStyle=rgba(mixA(soil,[200,190,180],.35),.8);ell(x+h*30,gy,6+h*10,4+h*6);c.fill();}
+  c.restore();
+  c.lineCap='round';
+  strokeSurf(2,17,grassCol(q,-.12));strokeSurf(-1,10,grassCol(q));strokeSurf(-5,3,grassCol(q,.25));
+  c.strokeStyle=grassCol(q,-.05);c.lineWidth=2.2;c.beginPath();
+  for(let x=Math.floor(x0/9)*9;x<x1;x+=9){if(notch(x)>2)continue;const h=6+hash(x*.71)*12,gy=groundY(x)-3,s2=Math.sin(T*2.1+x*.04)*3;c.moveTo(x,gy);c.quadraticCurveTo(x+s2*.4,gy-h*.6,x+s2,gy-h);}c.stroke();
+}
+
+/* ============================================================
+   AUDIO (Web Audio, todo generado)
+   ============================================================ */
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const AU={c:null,muted:store.get('prosigo-mute',false),
+  init(){try{if(!this.c){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=this.c=new AC();
+      this.m=ac.createGain();this.m.gain.value=this.muted?0:.95;const cp=ac.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=3;this.m.connect(cp);cp.connect(ac.destination);
+      this.mu=ac.createGain();this.mu.gain.value=.5;this.mu.connect(this.m);
+      this.fx=ac.createGain();this.fx.gain.value=.9;this.fx.connect(this.m);
+      this.rv=ac.createConvolver();this.rv.buffer=this.imp(2.8);const rgn=ac.createGain();rgn.gain.value=.55;this.rv.connect(rgn);rgn.connect(this.m);
+      const len=ac.sampleRate*2;this.nb=ac.createBuffer(1,len,ac.sampleRate);const d=this.nb.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+      this.startMusic();}
+    if(this.c.state==='suspended')this.c.resume();}catch(e){this.c=null;}},
+  imp(sec){const ac=this.c,len=Math.floor(ac.sampleRate*sec),b=ac.createBuffer(2,len,ac.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}return b},
+  tone(f,t,d,o={}){if(!this.c)return;const ac=this.c,os=ac.createOscillator(),g=ac.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+(o.gl||d));if(o.det)os.detune.value=o.det;
+    const v=o.v??.1,a=o.a??.005,r=o.r??.25,hold=Math.max(a,d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+hold);g.gain.exponentialRampToValueAtTime(.0001,t+hold+r);
+    let n=os;if(o.lp){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=o.lp;os.connect(fl);n=fl;}n.connect(g);g.connect(o.bus||this.fx);
+    if(o.wet){const s=ac.createGain();s.gain.value=o.wet;g.connect(s);s.connect(this.rv);}os.start(t);os.stop(t+hold+r+.05);},
+  noise(t,d,o={}){if(!this.c)return;const ac=this.c,src=ac.createBufferSource();src.buffer=this.nb;src.loop=!!o.loop;const fl=ac.createBiquadFilter();fl.type=o.ft||'lowpass';fl.frequency.setValueAtTime(o.f||1000,t);if(o.f2)fl.frequency.exponentialRampToValueAtTime(o.f2,t+d);fl.Q.value=o.q||.7;
+    const g=ac.createGain(),v=o.v??.1;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a??.01));if(!o.loop)g.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(fl);fl.connect(g);g.connect(o.bus||this.fx);src.start(t,Math.random());if(!o.loop)src.stop(t+d+.05);return{src,g};},
+  CH:[[50,57,62,66,69],[49,57,61,64,69],[47,54,59,62,66],[43,55,59,62,67],[43,55,59,62,71],[42,57,62,66,69],[40,55,59,64,67],[45,57,61,64,69]],
+  startMusic(){this.beat=60/74;this.nt=this.c.currentTime+.25;this.ms=0;this.iv=setInterval(()=>this.sched(),110);},
+  sched(){const ac=this.c;if(!ac||ac.state!=='running')return;if(this.nt<ac.currentTime-.5)this.nt=ac.currentTime+.05;while(this.nt<ac.currentTime+.45){this.mstep(this.ms,this.nt);this.nt+=this.beat/2;this.ms++;}},
+  mstep(s,t){const e=s%16,ch=this.CH[Math.floor(s/16)%this.CH.length],B=this.mu;
+    if(e===0){ch.slice(1).forEach((m,k)=>this.tone(mtof(m),t,this.beat*8-.4,{type:'triangle',v:.026,a:1.5,r:2.2,lp:1150,bus:B,wet:.7,det:k%2?6:-6}));this.tone(mtof(ch[0]-12),t,this.beat*3,{v:.075,a:.06,r:1.3,bus:B});}
+    if(e===8)this.tone(mtof(ch[0]-12),t,this.beat*3,{v:.06,a:.06,r:1.3,bus:B});
+    const pat=[1,2,3,4,3,2,3,4];if(!(e%8===7&&Math.random()<.5))this.tone(mtof(ch[pat[e%8]]+12),t,.02,{v:.032,a:.004,r:.6,bus:B,wet:.55});
+    if(e%4===2&&Math.random()<.2){const pent=[74,76,78,81,83,86];this.tone(mtof(pent[Math.floor(Math.random()*6)]),t,.02,{type:'triangle',v:.028,a:.004,r:1.6,bus:B,wet:.9});}},
+  duck(on){if(this.c)this.mu.gain.setTargetAtTime(on?.2:.5,this.c.currentTime,.4);},
+  setMute(m){this.muted=m;store.set('prosigo-mute',m);if(this.c)this.m.gain.setTargetAtTime(m?0:.95,this.c.currentTime,.05);},
+  now(){return this.c?this.c.currentTime:0},
+  click(){this.tone(880,this.now(),.02,{v:.05,r:.08});},
+  chime(){const t=this.now();this.tone(784,t,.04,{type:'triangle',v:.09,r:.9,wet:.5});this.tone(1175,t+.13,.04,{type:'triangle',v:.08,r:1.1,wet:.6});},
+  reveal(){const t=this.now();this.noise(t,.45,{ft:'bandpass',f:400,f2:2600,q:1.2,v:.06});this.tone(523,t+.05,.03,{type:'triangle',v:.05,r:.4,wet:.5});},
+  tick(hi){this.tone(hi?1320:990,this.now(),.008,{v:.045,r:.06});},
+  go(){const t=this.now();this.tone(660,t,.04,{type:'triangle',v:.07,r:.25});this.tone(990,t+.09,.04,{type:'triangle',v:.07,r:.35});},
+  ok(){const t=this.now();[72,76,79,84].forEach((m,i)=>{this.tone(mtof(m),t+i*.075,.05,{type:'triangle',v:.09,r:.55,wet:.45});this.tone(mtof(m+12),t+i*.075,.02,{v:.03,r:.4});});},
+  bad(){const t=this.now();this.tone(mtof(67),t,.12,{type:'triangle',v:.08,r:.3});this.tone(mtof(64),t+.2,.22,{type:'triangle',v:.075,r:.5});},
+  timeup(){const t=this.now();this.tone(mtof(57),t,.25,{v:.09,r:1.4,wet:.6});this.tone(mtof(64),t+.02,.25,{v:.06,r:1.4,wet:.6});},
+  jump(){this.tone(360,this.now(),.16,{v:.065,to:820,r:.1});},
+  land(){this.noise(this.now(),.09,{f:420,v:.12});},
+  step(){this.noise(this.now(),.035,{f:900,v:.018});},
+  magic(){const t=this.now(),pent=[86,88,90,93,95,98,100];pent.forEach((m,i)=>this.tone(mtof(m),t+i*.055,.02,{type:'triangle',v:.045,r:.7,wet:.8}));this.noise(t,.8,{ft:'highpass',f:5000,v:.03,a:.2});},
+  fanfare(){const t=this.now();[62,66,69,74,78,81].forEach((m,i)=>this.tone(mtof(m),t+i*.11,.06,{type:'triangle',v:.08,r:.8,wet:.5}));
+    [[62,66,69,74],[64,67,71,76],[66,69,74,78]].forEach((chd,j)=>chd.forEach(m=>this.tone(mtof(m),t+.8+j*.55,.4,{type:'triangle',v:.045,a:.05,r:j===2?2.4:.5,wet:.7})));
+    [86,90,93,98].forEach((m,i)=>this.tone(mtof(m),t+2.1+i*.08,.02,{v:.04,r:1.2,wet:.9}));},
+  rain(on){if(!this.c)return;if(on&&!this.rn){this.rn=this.noise(this.now(),1,{loop:true,ft:'bandpass',f:1400,q:.5,v:.045,a:1.2});}else if(!on&&this.rn){const r=this.rn;this.rn=null;r.g.gain.setTargetAtTime(0,this.now(),.4);setTimeout(()=>{try{r.src.stop()}catch(e){}},1800);}},
+};
+
+/* ============================================================
+   PANTALLA INICIAL
+   ============================================================ */
+function todayISO(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function lessonByDate(){const cal=(window.CALENDARIO||[]).filter(e=>e&&e.sabado&&LESSONS.some(l=>l.id===e.leccion)).sort((a,b)=>a.sabado<b.sabado?-1:1);if(!cal.length)return LESSONS[0]&&LESSONS[0].id;const t=todayISO();const e=cal.find(x=>x.sabado>=t)||cal[cal.length-1];return e.leccion}
+function fmtDate(iso){const[y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','')}
+const qid=q=>strHash(q[0]);
+function renderSetup(){
+  const auto=lessonByDate();if(!sel.les)sel.les=auto;
+  $('#lessons').innerHTML=LESSONS.map(l=>{const ds=(window.CALENDARIO||[]).filter(e=>e.leccion===l.id).map(e=>fmtDate(e.sabado));
+    return`<button class="les${l.id===sel.les?' on':''}" data-id="${l.id}" style="--c1:${l.c1};--c2:${l.c2}"><span class="ic">${l.ic}</span><span class="n">${l.id===sel.les?'✓ ':''}Lección ${l.num}</span><b>${esc(l.titulo)}</b><span class="d">${ds.length?'Sábado '+ds.join(', '):'Sin fecha asignada'}</span>${l.id===auto?'<span class="badge">Esta semana</span>':''}</button>`}).join('');
+  $('#lessons').querySelectorAll('.les').forEach(b=>b.onclick=()=>{sel.les=b.dataset.id;AU.init();AU.click();renderSetup();});
+  $('#teams').innerHTML=teams.map((t,i)=>`<div class="tm" style="--c:${TCOL[i%TCOL.length]}"><button class="an" data-i="${i}" title="Cambiar animal">${t.e}</button><input data-i="${i}" maxlength="18" value="${esc(t.n)}" aria-label="Nombre del equipo">${teams.length>1?`<button class="x" data-i="${i}" title="Quitar equipo">✕</button>`:''}</div>`).join('')+(teams.length<6?'<button class="add" id="addT">+ Equipo</button>':'');
+  $('#teams').querySelectorAll('.an').forEach(b=>b.onclick=()=>{const t=teams[+b.dataset.i];t.e=ANIMALS[(ANIMALS.indexOf(t.e)+1)%ANIMALS.length];saveTeams();renderSetup();AU.init();AU.click();});
+  $('#teams').querySelectorAll('input').forEach(inp=>inp.oninput=()=>{teams[+inp.dataset.i].n=inp.value;saveTeams();});
+  $('#teams').querySelectorAll('.x').forEach(b=>b.onclick=()=>{teams.splice(+b.dataset.i,1);saveTeams();renderSetup();});
+  const add=$('#addT');if(add)add.onclick=()=>{const used=teams.map(t=>t.e);teams.push({e:ANIMALS.find(a=>!used.includes(a))||'🦁',n:'Equipo '+(teams.length+1)});saveTeams();renderSetup();};
+  $('#sN').innerHTML=[8,9,10].map(n=>`<button data-n="${n}" class="${sel.n===n?'on':''}">${n}</button>`).join('');
+  $('#sN').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.n=+b.dataset.n;store.set('prosigo-n',sel.n);renderSetup();});
+  $('#sT').innerHTML=[[15,'15 s'],[20,'20 s'],[30,'30 s'],[45,'45 s'],[0,'Sin límite']].map(o=>`<button data-t="${o[0]}" class="${sel.t===o[0]?'on':''}">${o[1]}</button>`).join('');
+  $('#sT').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel.t=+b.dataset.t;store.set('prosigo-t',sel.t);renderSetup();});
+  const L=LESSONS.find(l=>l.id===sel.les);
+  if(L){const used=store.get('prosigo-usadas-'+L.id,[]),ids=L.q.map(qid),fresh=ids.filter(i=>!used.includes(i)).length;
+    $('#qinfo').innerHTML=`${L.q.length} preguntas en esta lección · ${fresh} sin salir todavía${fresh<L.q.length?' · <button id="rstQ">empezar de cero</button>':''}<br>Unos ${Math.round(sel.n*1.6)} minutos · ${sel.n} obstáculos hasta la meta`;
+    const rb=$('#rstQ');if(rb)rb.onclick=()=>{store.set('prosigo-usadas-'+L.id,[]);renderSetup();};}
+}
+function saveTeams(){store.set('prosigo-equipos',teams);}
+
+/* ============================================================
+   FLUJO DEL JUEGO
+   ============================================================ */
+function show(id,on){$(id).classList.toggle('hide',!on)}
+function startGame(){
+  AU.init();AU.go();
+  const L=LESSONS.find(l=>l.id===sel.les)||LESSONS[0];if(!L)return;
+  G.les=L;G.teams=teams.map(t=>({e:t.e,n:(t.n||'').trim()||'Equipo'}));G.N=sel.n;G.time=sel.t;
+  G.sc=G.teams.map(()=>0);G.ok=G.teams.map(()=>0);G.i=0;G.att=0;G.tok++;G.flash=0;
+  buildDeck();buildCourse(G.N,(Date.now()%1e6)|0);
+  K.x=120;K.y=baseY(120);K.al=1;K.s=1;K.pose='idle';cam.x=K.x;cam.y=K.y-30;PW.length=0;PF.length=0;
+  show('#setup',false);show('#hud',true);show('#altc',true);show('#end',false);document.body.classList.add('playing');
+  $('#lesc').innerHTML=`${L.ic} <small>Lección ${L.num}</small> ${esc(L.titulo)}`;
+  buildTrail();renderHud();
+  G.st='intro';G.stT=0;
+  showCard({e:'⛰️',c:'#3b4cc0',t:'¡Rumbo a la Ciudad Santa!',s:`Lección ${L.num} · ${L.titulo}`,k:`${G.N} obstáculos · responde un equipo en cada uno`});
+}
+function buildDeck(){
+  const L=G.les,key='prosigo-usadas-'+L.id,ids=L.q.map(qid);
+  let used=store.get(key,[]).filter(i=>ids.includes(i));if(used.length>=ids.length)used=[];
+  G.used=used;store.set(key,used);
+  const all=L.q.map((_,i)=>i);
+  G.deck=shuffle(all.filter(i=>!used.includes(ids[i]))).concat(shuffle(all.filter(i=>used.includes(ids[i]))));G.dp=0;
+}
+function nextQ(){
+  const L=G.les;if(G.dp>=G.deck.length){G.deck=shuffle(L.q.map((_,i)=>i));G.dp=0;}
+  const qi=G.deck[G.dp++],id=qid(L.q[qi]);
+  if(!G.used.includes(id)){G.used.push(id);store.set('prosigo-usadas-'+L.id,G.used.length>=L.q.length?[]:G.used);}
+  return qi;
+}
+const teamIdx=()=>G.i%G.teams.length, curTeam=()=>G.teams[teamIdx()], teamCol=i=>TCOL[i%TCOL.length];
+function buildTrail(){
+  $('#tnodes').innerHTML=C.obs.map((o,i)=>`<div class="tn" data-i="${i}" style="left:${(o.c/C.gate*100).toFixed(2)}%">${o.ic}</div>`).join('')+`<div class="tn goal" style="left:100%">✨</div>`;
+}
+function renderHud(){
+  $('#scores').innerHTML=G.teams.map((t,i)=>`<div class="sc${i===teamIdx()&&G.st!=='end'?' cur':''}" id="sc${i}" style="--c:${teamCol(i)}"><i>${t.e}</i><b>${G.sc[i]}</b></div>`).join('');
+  document.querySelectorAll('.tn[data-i]').forEach(n=>{const i=+n.dataset.i;n.classList.toggle('done',C.obs[i].done);n.classList.toggle('next',i===G.i);if(C.obs[i].done)n.textContent='✓';});
+}
+function hudTick(){
+  if(!C||G.st==='setup')return;
+  $('#tme').style.left=(clamp(K.x/C.gate,0,1)*100).toFixed(2)+'%';
+  $('#tfill').style.width=(clamp(K.x/C.gate,0,1)*100).toFixed(2)+'%';
+  const alt=Math.round(900+(-K.y)*.72);const a=$('#alt');const s=`⛰️ ${alt} m`;if(a.textContent!==s)a.textContent=s;
+}
+function showCard(o){
+  const el=$('#turn');el.innerHTML=`<div class="tcard" style="--c:${o.c}"><div class="em">${o.e}</div><div class="tt">${esc(o.t)}</div>${o.s?`<div class="ts">${esc(o.s)}</div>`:''}${o.k?`<div class="tk">${esc(o.k)}</div>`:''}</div>`;
+  show('#turn',true);el.querySelector('.tcard').onclick=()=>{if(G.st==='intro')G.stT=99;else if(G.st==='turn')ask();};
+}
+let toastT=0;
+function toast(msg,ms=2200){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),ms);}
+function arrive(o){
+  G.st='turn';G.stT=0;K.pose='idle';G.att=0;AU.chime();renderHud();
+  if(o.k==='tormenta')AU.rain(true);
+  const t=curTeam(),i=teamIdx();
+  showCard({e:t.e,c:teamCol(i),t:`¡Os toca, ${t.n}!`,s:`Obstáculo ${G.i+1} de ${G.N} · ${o.ic} ${o.n}`,k:'Toca o pulsa espacio para ver la pregunta'});
+}
+function ask(){
+  show('#turn',false);
+  const L=G.les,o=C.obs[G.i],qi=nextQ(),q=L.q[qi],order=shuffle([0,1,2,3]);
+  G.q={q,order,right:order.indexOf(0)};G.st='q';G.fbReady=false;G.paused=false;
+  const t=curTeam(),ti=teamIdx();
+  $('#qob').innerHTML=`<span class="e">${o.ic}</span>${G.i+1}/${G.N} · ${esc(o.n)}`;
+  $('#qteam').style.setProperty('--c',teamCol(ti));
+  $('#qteam').innerHTML=`<span class="e">${t.e}</span>${esc(t.n)}<span class="dots"><i class="${G.att>=0?'on':''}"></i><i class="${G.att>=1?'on':''}"></i></span>`;
+  $('#qt').textContent=q[0];
+  $('#qgrid').innerHTML=order.map((k,pos)=>`<button class="opt" data-p="${pos}" style="--oc:${OCOL[pos]}"><span class="sh">${SHAPES[pos]}</span><span class="ot">${esc(q[1+k])}</span><span class="k">${pos+1}</span></button>`).join('');
+  $('#qgrid').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.p));
+  show('#fb',false);show('#qgrid',true);show('#qz',true);
+  const qp=$('#qp');qp.style.animation='none';void qp.offsetWidth;qp.style.animation='';
+  const words=q[0].split(/\s+/).length;
+  G.qph='read';G.tmax=G.tm=clamp(2.2+words*.24,3.5,7);$('#qp').classList.add('qread');
+  $('#qst').textContent=G.att?'Otra oportunidad · leed con calma':'Leed la pregunta…';
+  AU.duck(true);AU.reveal();timerUI();
+}
+function startAnswer(){
+  if(G.qph!=='read')return;
+  G.qph='ans';$('#qp').classList.remove('qread');G.tmax=G.tm=G.time||0;G.lastTick=99;
+  $('#qst').textContent='¡A responder!';AU.go();timerUI();
+}
+function timerUI(){
+  const el=$('#timer'),tf=$('#tf'),tc=$('#tc'),C0=276.46;
+  el.classList.toggle('read',G.qph==='read');el.classList.toggle('pause',G.paused);
+  if(G.qph==='read'){tf.style.strokeDashoffset=(C0*(G.tm/G.tmax)).toFixed(1);tc.innerHTML=BOOK_SVG;el.classList.remove('soon');return;}
+  if(!G.time){tf.style.strokeDashoffset=0;tc.textContent=G.paused?'II':'∞';el.classList.remove('soon');return;}
+  const fr=clamp(G.tm/G.tmax,0,1);tf.style.strokeDashoffset=(C0*(1-fr)).toFixed(1);
+  tf.style.stroke=fr>.5?'#2bb673':fr>.25?'#f2b632':'#ff7a3d';
+  tc.textContent=G.paused?'II':Math.ceil(Math.max(0,G.tm));el.classList.toggle('soon',G.tm<=5&&G.tm>0&&!G.paused);
+}
+function qUpdate(dt){
+  if(G.paused||G.qph==='done')return;
+  if(G.qph==='read'){G.tm-=dt;if(G.tm<=0)startAnswer();else timerUI();return;}
+  if(!G.time)return;
+  G.tm-=dt;const s=Math.ceil(G.tm);
+  if(s<=5&&s>=1&&s!==G.lastTick){G.lastTick=s;AU.tick(s<=3);}
+  if(G.tm<=0){G.tm=0;timerUI();answer(null);return;}
+  timerUI();
+}
+function togglePause(){if(G.st!=='q'||G.qph==='done')return;G.paused=!G.paused;timerUI();$('#qst').textContent=G.paused?'⏸ En pausa':(G.qph==='read'?'Leed la pregunta…':'¡A responder!');}
+function choose(pos){if(G.st!=='q')return;if(G.qph==='read'){startAnswer();return;}if(G.qph!=='ans')return;answer(pos);}
+function answer(pos){
+  G.qph='done';G.paused=false;const r=G.q.right,ok=pos===r,o=C.obs[G.i],ti=teamIdx(),tok=G.tok;G.lastOk=ok;
+  $('#timer').classList.remove('soon');$('#tc').textContent=ok?'✓':'💡';$('#tf').style.stroke=ok?'#2bb673':'#6c7bd8';
+  const opts=$('#qgrid').querySelectorAll('.opt');
+  opts.forEach((b,p)=>{if(p===r)b.classList.add('right');else{b.classList.add('dim');if(p===pos)b.classList.add('wrong');}});
+  let pts=0;
+  if(ok){pts=G.att===0?100:50;G.sc[ti]+=pts;G.ok[ti]++;AU.ok();confetti(70,false);K.pose='cheer';
+    $('#qst').textContent='¡Correcto!';
+    setTimeout(()=>{if(tok!==G.tok)return;renderHud();const el=$('#sc'+ti);if(el){el.classList.remove('up');void el.offsetWidth;el.classList.add('up');}},400);}
+  else{pos===null?AU.timeup():AU.bad();$('#qst').textContent=pos===null?'Se acabó el tiempo':'¡Casi!';}
+  G.st='fb';
+  setTimeout(()=>{if(tok!==G.tok)return;showFb(ok,pos,pts);},ok?1100:1500);
+}
+function showFb(ok,pos,pts){
+  const q=G.q.q,r=G.q.right,t=curTeam(),last=!ok&&G.att>=1;
+  const fb=$('#fb');
+  const title=ok?(G.att?'¡Ahora sí! ¡Correcto!':'¡Correcto!'):(pos===null?'Se acabó el tiempo':'No era esa…');
+  const sub=ok?`${t.e} ${esc(t.n)} supera el obstáculo`:'La respuesta correcta es:';
+  const btn=ok?'¡Superar el obstáculo!':last?'¡Seguimos subiendo!':'Otra pregunta';
+  fb.innerHTML=`<div class="fbh ${ok?'ok':'no'}"><span class="fbi">${ok?'✔':'💡'}</span><div><b>${title}</b><small>${sub}</small></div>${ok?`<span class="pts">+${pts}</span>`:''}</div>
+    ${ok?'':`<div class="fbc" style="--oc:${OCOL[r]}"><i>${SHAPES[r]}</i><span>${esc(q[1])}</span></div>`}
+    <p class="fbe">${esc(q[5])}</p>
+    <div class="fbf"><span class="ref">📖 ${esc(q[6])}</span>${last?`<span class="enc">¡Ánimo, ${esc(t.n)}! Toda la clase os ayuda a pasar 💪🏼</span>`:(!ok?'<span class="enc">Tenéis otra oportunidad</span>':'')}<button class="go2" id="fbGo">${btn} ➜<kbd>espacio</kbd></button></div>`;
+  show('#qgrid',false);show('#fb',true);
+  $('#fbGo').onclick=fbContinue;
+  setTimeout(()=>{G.fbReady=true;},350);
+}
+function fbContinue(){
+  if(G.st!=='fb'||!G.fbReady)return;G.fbReady=false;AU.click();
+  const o=C.obs[G.i];
+  if(G.lastOk||G.att>=1){show('#qz',false);AU.duck(false);const helped=!G.lastOk;startPass(o,helped);}
+  else{G.att=1;ask();}
+}
+function startPass(o,helped){
+  if(helped)toast(`¡Entre todos lo conseguís! 💪🏼`,2400);
+  sparkBurst(o.c,o.y-90,o.tr?34:16);
+  if(o.tr){AU.magic();G.st='trans';o.s=0;}else{G.st='trav';buildSegs(o);}
+  if(o.k==='tormenta')AU.rain(false);
+}
+function buildSegs(o){
+  const c0=o.c,y=o.y,S=[];let px=K.x,py=K.y;
+  const P=(x1,y1,pose='walk',arc=0,sp=250)=>{S.push({x0:px,y0:py,x1,y1,pose,arc,d:arc?(pose==='hop'?.42:.6):Math.max(.05,Math.hypot(x1-px,y1-py)/sp)});px=x1;py=y1;};
+  switch(o.k){
+    case 'rocas':P(c0-150,y);P(c0+150,y,'jump',200);break;
+    case 'tronco':P(c0-150,y);P(c0+150,y,'jump',150);break;
+    case 'rio':P(c0-162,y);P(c0-95,y+6,'hop',70);P(c0,y+6,'hop',60);P(c0+95,y+6,'hop',60);P(c0+170,y,'hop',70);break;
+    case 'grieta':P(c0+o.hw+30,y-1);break;
+    case 'puente':for(let xx=c0-170;xx<=c0+170;xx+=17)P(xx,deckY(o,xx)-3);P(c0+o.hw+30,y);break;
+    case 'muro':P(c0-62,y);P(c0-54,y-184,'climb',0,95);P(c0+32,y-184);P(c0+130,y,'jump',40);break;
+    case 'cuesta':P(c0-140,y);P(c0-32,y-152,'climb',0,105);P(c0+40,y-154);P(c0+150,y,'jump',50);break;
+    default:P(c0+o.hw+40,y);
+  }
+  K.segs=S;K.si=0;K.st=0;
+}
+function travUpdate(dt){
+  const s=K.segs[K.si];if(!s){passDone();return;}
+  if(K.st===0&&s.arc)AU.jump();
+  K.st+=dt;const t=Math.min(1,K.st/s.d);
+  K.x=lerp(s.x0,s.x1,t);K.y=lerp(s.y0,s.y1,t)-(s.arc?Math.sin(Math.PI*t)*s.arc:0);
+  K.pose=s.pose==='hop'?'jump':s.pose;if(s.pose==='walk'||s.pose==='climb')K.ph+=dt*7.2;
+  if(t>=1){if(s.arc){AU.land();dust(K.x,K.y,5);}K.si++;K.st=0;if(K.si>=K.segs.length)passDone();}
+}
+function passDone(){
+  const o=C.obs[G.i];o.done=true;o.s=Math.max(o.s,1);G.i++;G.att=0;K.segs=null;
+  sparkBurst(K.x,K.y-60,14,['#a7f3c0','#ffffff','#ffd166']);
+  renderHud();G.st='walk';
+}
+function enterCity(){G.st='enter';G.stT=0;K.pose='cheer';AU.fanfare();toast('¡Hemos llegado a la meta! ✨',2600);confetti(120,true);}
+function showEnd(){
+  G.st='end';show('#hud',false);show('#altc',false);AU.duck(false);
+  const L=G.les,tot=G.sc.reduce((a,b)=>a+b,0);
+  $('#end').innerHTML=`<div class="ein"><span class="ek">¡Lo habéis conseguido! · Prosigo a la meta · Filipenses 3:14</span><h2>La clase ha llegado a la <span>Ciudad Santa</span></h2>
+    <p class="emsg">${esc(L.final)} <b>${esc(L.finalRef)}</b></p>
+    <div class="eteams">${G.teams.map((t,i)=>`<div class="et" style="--c:${teamCol(i)};animation-delay:${.15+i*.12}s"><div class="e">${t.e}</div><div class="n">${esc(t.n)}</div><div class="p" data-v="${G.sc[i]}">0<small> pts</small></div><div class="s">${'⭐'.repeat(G.ok[i])||'🌱'} ${G.ok[i]} ${G.ok[i]===1?'acierto':'aciertos'}</div></div>`).join('')}</div>
+    <div class="etot">Entre todos: <span>${tot} puntos</span> · ${G.N} obstáculos superados</div>
+    <p class="efact">🎵 ¿Sabíais que…? Los Salmos 120 a 134 se llaman <b>cánticos graduales</b>: los peregrinos los cantaban mientras subían a Jerusalén.</p>
+    <div class="ebtns"><button class="eb pri" id="eAgain">🔁 Subir otra vez</button><button class="eb" id="eSet">⚙️ Cambiar lección o equipos</button><a class="eb" href="../">← Escuela Sabática</a><a class="eb" href="/">🏠 Recursos Adventistas</a></div></div>`;
+  show('#end',true);
+  document.querySelectorAll('.et .p').forEach(el=>{const v=+el.dataset.v,t0=performance.now();const f=now=>{const k=clamp((now-t0)/1400,0,1);el.innerHTML=`${Math.round(v*eout(k))}<small> pts</small>`;if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});
+  $('#eAgain').onclick=()=>startGame();
+  $('#eSet').onclick=()=>toSetup();
+  confetti(200,true);setTimeout(()=>{if(G.st==='end')confetti(140,true);},1600);
+}
+function toSetup(){
+  G.tok++;G.st='setup';AU.rain(false);AU.duck(false);
+  ['#hud','#altc','#turn','#qz','#end','#ask'].forEach(id=>show(id,false));show('#setup',true);document.body.classList.remove('playing');
+  buildCourse(sel.n,7);K.x=120;K.y=baseY(120);K.al=1;K.s=1;K.pose='idle';PF.length=0;renderSetup();
+}
+function openAsk(){if(G.st==='setup'||G.st==='end')return;show('#ask',true);}
+
+/* ============================================================
+   BUCLE
+   ============================================================ */
+let last=performance.now();
+function update(dt){
+  T+=dt;
+  switch(G.st){
+    case 'setup':K.pose='idle';break;
+    case 'intro':G.stT+=dt;K.pose='idle';if(G.stT>2.8){show('#turn',false);G.st='walk';}break;
+    case 'walk':{const o=C.obs[G.i],target=o?o.c-o.hw-70:C.gate-70,sp=270;
+      K.pose='walk';K.x=Math.min(target,K.x+sp*dt);K.y=baseY(K.x);K.ph+=dt*sp/38;
+      const st=Math.floor(K.ph/Math.PI);if(st!==K.ls){K.ls=st;dust(K.x-4,K.y,2);AU.step();}
+      if(K.x>=target){if(o)arrive(o);else enterCity();}break;}
+    case 'turn':G.stT+=dt;K.pose='idle';if(G.stT>2.6)ask();break;
+    case 'q':qUpdate(dt);K.pose='think';break;
+    case 'fb':K.pose=G.lastOk?'cheer':'idle';break;
+    case 'trans':{const o=C.obs[G.i];o.s=Math.min(1,o.s+dt/1.2);K.pose='cheer';if(o.s>=1){G.st='trav';buildSegs(o);}break;}
+    case 'trav':travUpdate(dt);break;
+    case 'enter':G.stT+=dt;
+      if(G.stT<1.6)K.pose='cheer';
+      else{K.pose='walk';K.x+=70*dt;K.ph+=dt*6;K.al=clamp(1-(G.stT-1.6)/1.3,0,1);K.s=1-(G.stT-1.6)*.08;G.flash=clamp((G.stT-2.2)*.9,0,.85);}
+      if(G.stT>3.2){G.flash=0;K.al=0;showEnd();}break;
+    case 'end':G.flash=Math.max(0,(G.flash||0)-dt);break;
+  }
+  if(C){
+    let tx=K.x,ty=K.y-30,tz=1;
+    if(G.st==='setup'){tx=K.x-(.7-AX)*W/U+Math.sin(T*.12)*40;ty=K.y-60;}
+    else if(G.st==='turn'||G.st==='q'||G.st==='fb'||G.st==='trans'){const o=C.obs[G.i];if(o)tx=K.x+Math.min(220,(o.c-K.x)*.55);}
+    if(G.st==='enter'||G.st==='end'||(G.st==='walk'&&G.i>=G.N&&K.x>C.sx-700)){tz=.6;tx=Math.min(K.x+200,C.gate-(.5-AX)*W/(U*cam.z));ty=C.sy-500+.22*720/cam.z;}
+    const k=Math.min(1,dt*(G.st==='setup'?1.2:3));cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;cam.z+=(tz-cam.z)*Math.min(1,dt*1.1);
+  }
+  updParts(PW,dt);updParts(PF,dt);ambient(dt);
+}
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  update(dt);render();
+  fc.setTransform(DPR,0,0,DPR,0,0);fc.clearRect(0,0,W,H);if(PF.length)drawParts(PF,fc);
+  hudTick();
+  requestAnimationFrame(frame);
+}
+
+/* ============================================================
+   CONTROLES
+   ============================================================ */
+function toggleFs(){const d=document,el=d.documentElement;try{if(!(d.fullscreenElement||d.webkitFullscreenElement)){(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)?.catch?.(()=>{});}else{(d.exitFullscreen||d.webkitExitFullscreen||function(){}).call(d)?.catch?.(()=>{});}}catch(e){}}
+function syncSnd(){const ic=AU.muted?'🔇':'🔊';$('#bSnd').textContent=ic;$('#sSnd').textContent=ic;}
+function toggleMute(){AU.init();AU.setMute(!AU.muted);syncSnd();}
+$('#bGo').onclick=startGame;
+$('#sSnd').onclick=toggleMute;$('#bSnd').onclick=toggleMute;
+$('#sFs').onclick=toggleFs;$('#bFs').onclick=toggleFs;
+$('#bOut').onclick=openAsk;
+$('#aNo').onclick=()=>show('#ask',false);
+$('#aYes').onclick=()=>toSetup();
+$('#timer').onclick=()=>{if(G.qph==='read')startAnswer();else togglePause();};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b)b.blur();});
+document.addEventListener('pointerdown',()=>{if(AU.c&&AU.c.state==='suspended')AU.c.resume();},{passive:true});
+addEventListener('keydown',e=>{
+  const tag=(e.target&&e.target.tagName||'').toLowerCase();if(tag==='input'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='f'||k==='F'){toggleFs();e.preventDefault();return;}
+  if(k==='m'||k==='M'){toggleMute();return;}
+  if(!$('#ask').classList.contains('hide')){if(k==='Escape')show('#ask',false);return;}
+  if(k==='Escape'){openAsk();return;}
+  if(G.st==='q'){if(/^[1-4]$/.test(k)){choose(+k-1);e.preventDefault();}else if(k===' '||k==='Enter'){e.preventDefault();if(G.qph==='read')startAnswer();}else if(k==='p'||k==='P')togglePause();return;}
+  if(k===' '||k==='Enter'){e.preventDefault();
+    if(G.st==='fb')fbContinue();else if(G.st==='turn')ask();else if(G.st==='intro')G.stT=99;else if(G.st==='setup')startGame();}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.st==='q'&&!G.paused&&G.qph!=='done')togglePause();});
+
+/* ============================================================
+   ARRANQUE
+   ============================================================ */
+syncSnd();
+buildCourse(sel.n,7);K.y=baseY(K.x);cam.x=K.x-(.7-AX)*W/U;cam.y=K.y-60;
+renderSetup();
+requestAnimationFrame(frame);
+window.__juego={G,K,C:()=>C,startGame,choose,fbContinue,ask,toSetup};
+})();
+</script>
+</body>
+</html>

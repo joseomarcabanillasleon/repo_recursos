@@ -335,7 +335,7 @@ function audio(){if(!sndOn)return;desbloquea();if(actx){if(actx.state!=="running
     }
     /* al amanecer no hay notas mantenidas (zumban en altavoces pequeños): campanas sueltas y pájaros */
     padG=gan(0);padG.connect(master);cadena(padG,gan(.9),rev);
-    mood();if(!vivo){vivo=true;rachas();olas();gotas();tormenta();campanas();pajaros();}}catch(e){actx=null;}}
+    mood();if(!vivo){vivo=true;rachas();olas();gotas();tormenta();campanas();pajaros();musica();arroyo();}}catch(e){actx=null;}}
 const activo=()=>actx&&sndOn&&!document.hidden&&actx.state==="running";
 function mood(){if(!actx||!wind)return;const r=parseFloat(document.documentElement.style.getPropertyValue("--rain"));AMB=isNaN(r)?1:r;const R=AMB,t=actx.currentTime,on=sndOn?1:0,st=L.tema==="tormenta";const firma=R.toFixed(3)+on;if(firma===mood.f)return;mood.f=firma;
   out.gain.setTargetAtTime(on*.5,t,.4);
@@ -345,10 +345,35 @@ function mood(){if(!actx||!wind)return;const r=parseFloat(document.documentEleme
   if(padG)padG.gain.setTargetAtTime(st?.5*(1-R):.45,t,2);
   if(mudo&&!on&&!mudo.paused)mudo.pause();}
 const NOTAS=[261.63,293.66,329.63,392,440,523.25,587.33];
-function campanas(){const calma=L.tema==="tormenta"?1-AMB:1;
+function campanas(){const calma=L.tema==="tormenta"?1-AMB:0;
   if(activo()&&calma>.3){const t=actx.currentTime,f=NOTAS[Math.floor(Math.random()*NOTAS.length)],o=actx.createOscillator(),g=gan(0);o.type="sine";o.frequency.value=f;
     cadena(o,g,pan(rnd(-.5,.5)),padG);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+2.8);o.start(t);o.stop(t+3);}
   setTimeout(campanas,rnd(1300,3200));}
+/* Música de fondo: pieza original, lenta, al estilo de un himno (arpa suave). Sin notas mantenidas. */
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function punteo(m,t,vol,dur,p){const o=actx.createOscillator(),o2=actx.createOscillator(),g=gan(0),g2=gan(.22);o.type="sine";o2.type="triangle";o.frequency.value=mf(m);o2.frequency.value=mf(m)*2;
+  cadena(o,g,pan(p||0),padG);cadena(o2,g2,g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05);}
+const HIMNO=[/* [bajo, [arpegio], [[pulso, nota]…]] en re mayor, compás de 6 */
+ [38,[50,57,62,66,69,66],[[0,78],[3,81]]],[35,[47,54,59,62,66,62],[[0,78],[3,74]]],
+ [43,[55,59,62,67,71,67],[[0,71],[3,74]]],[45,[57,61,64,69,73,69],[[0,76],[3,73]]],
+ [42,[54,57,62,66,69,66],[[0,74],[3,78]]],[43,[55,59,62,67,71,67],[[0,79],[3,76]]],
+ [45,[57,62,64,69,74,69],[[0,76],[2,74],[4,73]]],[38,[50,57,62,66,69,74],[[0,74]]],
+ null,null];
+let hb=0;
+function musica(){const P=.62;
+  if(L.tema!=="tormenta"&&activo()){const c=HIMNO[hb%HIMNO.length],t=actx.currentTime+.08,v=Math.floor(hb/HIMNO.length)%2;
+    if(c){punteo(c[0],t,.2,3.4,0);c[1].forEach((m,i)=>punteo(m,t+i*P,.075,2.2,i%2?.25:-.25));
+      c[2].forEach(([b,m])=>punteo(v?m-12:m,t+b*P+.01,.2,3.6,v?-.1:.1));}
+    hb++;}
+  setTimeout(musica,P*6*1000);}
+/* Arroyo: agua que corre, muy suave, con pequeños borboteos. */
+let arroyoG=null;
+function arroyo(){if(L.tema==="tormenta")return;
+  if(actx&&!arroyoG){arroyoG=gan(.045);const f=filtro("bandpass",1500,.7);cadena(bucle(blanco,.8),f,arroyoG,pan(.35),master);
+    const lf=actx.createOscillator(),lg=gan(500);lf.frequency.value=.23;cadena(lf,lg,f.frequency);lf.start();}
+  if(activo()){const t=actx.currentTime,o=actx.createOscillator(),g=gan(0),f0=rnd(500,1100);o.type="sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*rnd(1.4,2),t+.07);
+    cadena(o,g,pan(rnd(.1,.6)),padG);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+.09);o.start(t);o.stop(t+.1);}
+  setTimeout(arroyo,rnd(250,1400));}
 function pajaros(){const calma=L.tema==="tormenta"?1-AMB:1;
   if(activo()&&calma>.55){let t=actx.currentTime;const P=pan(rnd(-.9,.9));P.connect(padG);const n=2+Math.floor(rnd(0,4)),base=rnd(2400,3600);
     for(let i=0;i<n;i++){const o=actx.createOscillator(),g=gan(0);o.type="sine";o.frequency.setValueAtTime(base*rnd(.9,1.1),t);o.frequency.exponentialRampToValueAtTime(base*rnd(1.15,1.5),t+.09);
@@ -391,7 +416,7 @@ function eligeVoz(){try{const vs=speechSynthesis.getVoices().filter(v=>/^es/i.te
   voz=vs.sort((a,b)=>nota(b)-nota(a))[0]||null;}catch(e){}}
 const HABLA="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 if(HABLA){eligeVoz();try{speechSynthesis.onvoiceschanged=eligeVoz;}catch(e){}}
-let gT=null,vozOn=true;try{vozOn=localStorage.getItem("libi-voz")!=="0";}catch(e){}
+let gT=null,vozOn=false;try{vozOn=localStorage.getItem("libi-voz2")==="1";}catch(e){}
 function gesto(on){document.querySelectorAll(".lumi").forEach(e=>e.classList.toggle("talk",on));clearTimeout(gT);if(on)gT=setTimeout(()=>gesto(false),15000);else if(actx&&sndOn&&actx.state!=="running"){try{actx.resume();}catch(e){}}}
 /* La voz del navegador puede pausar el sonido de fondo (sobre todo en móviles): lo reanudamos al terminar y lo vigilamos. */
 function revive(){if(!sndOn||!actx||document.hidden)return;try{if(actx.state!=="running")actx.resume();}catch(e){}try{if(mudo&&mudo.paused){const p=mudo.play();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
@@ -717,7 +742,7 @@ function ov(html){$("#ov").innerHTML=`<div class="panel" style="width:min(560px,
 function cov(){$("#ov").classList.remove("on");}
 $("#ov").onclick=e=>{if(e.target.id==="ov")cov();};
 $("#menuBtn").onclick=()=>{ov(`<h2>¿A dónde vamos?</h2><div style="display:flex;flex-direction:column;gap:10px"><button class="btn main" id="mSeg" style="justify-content:center">Seguir aquí</button><button class="btn" id="mIni" style="justify-content:center">Portada del laboratorio</button>${juego?`<a class="btn" style="justify-content:center" href="../juegos/${esc(juego)}/">Juego de la lección</a>`:""}<a class="btn" style="justify-content:center" href="../">Escuela Sabática · Recursos Adventistas</a><button class="btn ghost" id="mVoz" style="justify-content:center">Voz de Lumi: ${vozOn?"activada":"apagada"}</button><button class="btn ghost" id="mFs" style="justify-content:center">Pantalla completa</button><button class="btn ghost" id="mDel" style="justify-content:center">Empezar de cero</button></div>`);
-  $("#mSeg").onclick=cov;$("#mVoz").onclick=()=>{vozOn=!vozOn;try{localStorage.setItem("libi-voz",vozOn?"1":"0");}catch(e){}if(!vozOn&&HABLA){try{speechSynthesis.cancel();}catch(e){}}$("#mVoz").textContent="Voz de Lumi: "+(vozOn?"activada":"apagada");};$("#mIni").onclick=()=>{cov();S.step=0;render();};$("#mDel").onclick=confirmar;
+  $("#mSeg").onclick=cov;$("#mVoz").onclick=()=>{vozOn=!vozOn;try{localStorage.setItem("libi-voz2",vozOn?"1":"0");}catch(e){}if(!vozOn&&HABLA){try{speechSynthesis.cancel();}catch(e){}}$("#mVoz").textContent="Voz de Lumi: "+(vozOn?"activada":"apagada");};$("#mIni").onclick=()=>{cov();S.step=0;render();};$("#mDel").onclick=confirmar;
   $("#mFs").onclick=()=>{cov();const el=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);}catch(e){}};};
 
 /* clics delegados */

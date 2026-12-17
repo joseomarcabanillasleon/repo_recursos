@@ -390,7 +390,11 @@ const HABLA="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 if(HABLA){eligeVoz();try{speechSynthesis.onvoiceschanged=eligeVoz;}catch(e){}}
 let gT=null,vozOn=true;try{vozOn=localStorage.getItem("libi-voz")!=="0";}catch(e){}
 function gesto(on){document.querySelectorAll(".lumi").forEach(e=>e.classList.toggle("talk",on));clearTimeout(gT);if(on)gT=setTimeout(()=>gesto(false),15000);else if(actx&&sndOn&&actx.state!=="running"){try{actx.resume();}catch(e){}}}
-function di(t){if(!t||!sndOn||!vozOn||!HABLA)return;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[«»*]/g,"").replace(/…/g,"..."));u.lang=voz?voz.lang:"es-ES";if(voz)u.voice=voz;u.rate=.96;u.pitch=1.25;u.onstart=()=>gesto(true);u.onend=u.onerror=()=>gesto(false);speechSynthesis.speak(u);}catch(e){}}
+/* La voz del navegador puede pausar el sonido de fondo (sobre todo en móviles): lo reanudamos al terminar y lo vigilamos. */
+function revive(){if(!sndOn||!actx||document.hidden)return;try{if(actx.state!=="running")actx.resume();}catch(e){}try{if(mudo&&mudo.paused){const p=mudo.play();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
+setInterval(()=>{let habla=false;try{habla=HABLA&&speechSynthesis.speaking;}catch(e){}if(!habla)revive();},1500);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)revive();});
+function di(t){if(!t||!sndOn||!vozOn||!HABLA)return;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[«»*]/g,"").replace(/…/g,"..."));u.lang=voz?voz.lang:"es-ES";if(voz)u.voice=voz;u.rate=.96;u.pitch=1.25;u.onstart=()=>gesto(true);u.onend=u.onerror=()=>{gesto(false);revive();setTimeout(revive,400);};speechSynthesis.speak(u);}catch(e){}}
 let gloT=null;
 function globo(t){const g=$("#globo"),b=$("#lumiBtn"),f=$("#foot");clearTimeout(gloT);if(!t||!b){g.classList.remove("on");return;}
   g.querySelector("p").textContent=t;g.style.bottom=(innerHeight-f.getBoundingClientRect().top+16)+"px";g.classList.add("on");

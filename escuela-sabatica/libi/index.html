@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#F4EFE3; --dim:#B9C4D4; --glass:rgba(7,13,24,.74); --line:rgba(244,239,227,.16);
@@ -207,38 +207,35 @@ details li b{color:var(--foam)}
 .evi span{font-size:34px;line-height:1}.evi small{font-size:13px;font-weight:700;color:var(--dim)}.chip.on{background:var(--bolt);color:#1a1300}
 .card{touch-action:manipulation}
 .panel.cierre{width:min(1560px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden;padding:clamp(10px,1.2vw,18px)}
-.pizarra{--z:1;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.7em;font-family:"Patrick Hand","Manrope",system-ui,sans-serif;font-size:calc(var(--z)*clamp(15px,1.45vw,25px));line-height:1.22;color:#F3F0E4;
-  background:radial-gradient(120% 90% at 30% 20%,#2c5a4b 0%,#214638 55%,#1a3a2f 100%);border:clamp(8px,1vw,14px) solid #8A5A2B;border-radius:18px;box-shadow:inset 0 0 0 2px #5f3c1a,inset 0 0 60px rgba(0,0,0,.35);padding:1em 1.3em}
-.pizarra header{flex:none;text-align:center}
-.pz-ref{font-family:"Manrope",system-ui,sans-serif;font-size:.62em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFD86B}
-.pz-texto{margin:.25em auto 0;max-width:60em;font-size:.92em;color:#d9e6df;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pz-texto b{color:#fff}
-.pizarra h2{margin:.18em 0 .1em;font-family:inherit;font-size:2.1em;line-height:1.05;color:#fff;font-weight:400}
-.pz-frase{display:inline-block;margin:.25em 0 0;padding:.12em .8em .2em;border:.12em dashed #FFD86B;border-radius:.6em;font-size:1.55em;color:#FFD86B;line-height:1.1}
-.pz-frase small{display:block;font-family:"Manrope",system-ui,sans-serif;font-size:.36em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3f0e4;opacity:.8}
-.pz-notas{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:.7em;align-content:start;grid-auto-rows:minmax(min-content,auto)}
-.nota{--c:#FFD86B;border-top:.16em solid var(--c);background:rgba(255,255,255,.06);border-radius:.5em;padding:.45em .7em .55em;min-width:0}
-.nota.b{--c:#8FD3FF}.nota.c{--c:#FF9EC0}.nota.d{--c:#9BE28A}.nota.e{--c:#FFB56B}.nota.f{--c:#C9B6FF}
-.nota h3{margin:0 0 .2em;font-family:inherit;font-weight:400;font-size:1.12em;line-height:1.1;color:var(--c)}
-.nota ul{margin:0;padding-left:1em}.nota li{margin:.12em 0;font-size:1em;font-weight:400}
-.pz-chips{display:flex;flex-wrap:wrap;gap:.3em}.pz-chips span{border:.08em solid rgba(255,255,255,.55);border-radius:99px;padding:.02em .6em .08em}
+.pizarra{--z:1;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.75em;font-family:"Manrope",system-ui,sans-serif;font-size:calc(var(--z)*clamp(14px,1.3vw,22px));line-height:1.3;color:#EEF2FB;padding:.2em}
+.pizarra header{flex:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.75em;align-items:stretch;text-align:left}
+.pz-main{background:linear-gradient(135deg,rgba(124,140,255,.28),rgba(124,140,255,.08));border:1px solid rgba(160,172,255,.4);border-radius:1.1em;padding:.9em 1.1em;min-width:0}
+.pz-ref{font-size:.62em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFD86B}
+.pz-texto{margin:.35em 0 0;font-size:.86em;color:#cfd6ee;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pz-texto b{color:#fff}
+.pizarra h2{margin:.25em 0 0;font-family:var(--disp,"Fraunces",serif);font-size:1.9em;line-height:1.08;color:#fff;font-weight:800}
+.pz-frase{margin:0;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#FFD86B,#FFB648);color:#2B1D00;border-radius:1.1em;padding:.8em 1em;font-family:var(--disp,"Fraunces",serif);font-weight:800;font-size:1.45em;line-height:1.12;min-width:0;box-shadow:0 .5em 1.4em rgba(255,190,80,.25)}
+.pz-frase small{display:block;font-family:"Manrope",system-ui,sans-serif;font-size:.4em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:.4em}
+.pz-notas{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:.75em;align-content:start}
+.nota{--c:#FFD86B;position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:1em;padding:.75em .9em .8em 1.15em;min-width:0;overflow:hidden}
+.nota::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.32em;background:var(--c)}
+.nota.b{--c:#7CC8FF}.nota.c{--c:#FF8FB8}.nota.d{--c:#7EE2A8}.nota.e{--c:#FFB56B}.nota.f{--c:#B9A6FF}
+.nota h3{margin:0 0 .35em;font-family:"Manrope",system-ui,sans-serif;font-weight:800;font-size:.74em;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:var(--c)}
+.nota ul{margin:0;padding:0;list-style:none}.nota li{margin:.28em 0;font-size:1em;font-weight:700;padding-left:.9em;position:relative}.nota li::before{content:"";position:absolute;left:0;top:.55em;width:.36em;height:.36em;border-radius:50%;background:var(--c)}
+.pz-chips{display:flex;flex-wrap:wrap;gap:.35em}.pz-chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:.12em .7em;font-weight:700}
 .pz-bar{flex:none;margin-top:10px;justify-content:center}.panel.cierre .coach,.panel.cierre .hello{display:none}
-@media (max-width:759px){.panel.cierre{height:auto;display:block;overflow:auto}.pizarra{overflow:visible}}
-@media print{.pizarra{background:#fff;color:#17212F;border:2px solid #17212F;box-shadow:none;overflow:visible}.pizarra h2,.pz-texto,.pz-texto b{color:#17212F}.pz-frase,.pz-ref,.nota h3{color:#7a4a00}.pz-frase{border-color:#7a4a00}.pz-frase small{color:#17212F}.pz-chips span{border-color:#17212F}.panel.cierre{height:auto;display:block}}
+@media (max-width:759px){.panel.cierre{height:auto;display:block;overflow:auto}.pizarra{overflow:visible}.pizarra header{grid-template-columns:1fr}}
+@media print{.pizarra{color:#17212F;overflow:visible}.pizarra h2,.pz-texto,.pz-texto b,.nota li{color:#17212F}.pz-main,.nota{background:#fff;border:1px solid #999}.pz-ref,.nota h3{color:#7a4a00}.pz-chips span{border-color:#17212F;background:#fff}.panel.cierre{height:auto;display:block}}
 .pizarra{position:relative}
 .pizarra header,.pizarra .nota{animation:tiza .6s both}.pizarra .nota{cursor:zoom-in;transition:transform .18s,opacity .3s,box-shadow .2s}
 .pizarra .nota:nth-child(1){animation-delay:.25s}.pizarra .nota:nth-child(2){animation-delay:.4s}.pizarra .nota:nth-child(3){animation-delay:.55s}.pizarra .nota:nth-child(4){animation-delay:.7s}.pizarra .nota:nth-child(5){animation-delay:.85s}.pizarra .nota:nth-child(6){animation-delay:1s}.pizarra .nota:nth-child(7){animation-delay:1.15s}
-.pizarra .nota:hover{transform:translateY(-2px) rotate(-.4deg);box-shadow:0 .3em .8em rgba(0,0,0,.3)}
+.pizarra .nota:hover{transform:translateY(-2px);box-shadow:0 .4em 1em rgba(0,0,0,.3);border-color:var(--c)}
 @keyframes tiza{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
-.pizarra.con-foco header,.pizarra.con-foco .nota{opacity:.22}.pizarra.con-foco .foco{opacity:1!important;box-shadow:0 0 0 .14em #FFD86B,0 0 1.6em rgba(255,216,107,.35);border-radius:.6em;transform:scale(1.02)}
-.pizarra.con-foco header.foco{padding:.2em .6em .4em}
-.pz-zoom{font-size:clamp(20px,2.6vw,34px);overflow:visible;flex:none}.pz-zoom .nota{animation:none;cursor:default;opacity:1}.pz-zoom .nota:hover{transform:none;box-shadow:none}
+.pizarra.con-foco .pz-main,.pizarra.con-foco .pz-frase,.pizarra.con-foco .nota{opacity:.25;transition:opacity .3s,transform .2s}.pizarra.con-foco .foco{opacity:1!important;box-shadow:0 0 0 .14em #FFD86B,0 0 1.6em rgba(255,216,107,.35);border-radius:.6em;transform:scale(1.02)}
+
+.pz-zoom{font-size:clamp(20px,2.6vw,34px);overflow:visible;flex:none;background:#141a3a;border-radius:1em;padding:.4em}.pz-zoom .nota{animation:none;cursor:default;opacity:1}.pz-zoom .nota:hover{transform:none;box-shadow:none}
 .pz-polvo{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:polvo 1.2s ease-out forwards}
 @keyframes polvo{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--dx),90px) scale(.3)}}
-.pz-repisa{flex:none;height:14px;margin:-2px 3% 0;background:linear-gradient(#9a6a35,#6d4520);border-radius:0 0 8px 8px;position:relative;display:flex;gap:10px;align-items:flex-start;padding-left:8%}
-.pz-repisa i{display:block;width:46px;height:9px;border-radius:5px;background:#fff;margin-top:-7px;transform:rotate(-2deg)}.pz-repisa i:nth-child(2){background:#FFD86B;width:34px;transform:rotate(3deg)}.pz-repisa i:nth-child(3){background:#FF9EC0;width:28px}
-.pz-repisa b{position:absolute;right:9%;top:-13px;width:74px;height:15px;border-radius:4px;background:linear-gradient(#3b3f46 55%,#c9b089 55%)}
 @media (prefers-reduced-motion:reduce){.pizarra header,.pizarra .nota{animation:none}}
-@media (max-width:759px){.pz-repisa{display:none}}
 .lumibtn{position:relative}
 .lumibtn.work::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px dotted #FFD86B;animation:gira 1.8s linear infinite}
 .lumibtn.work::after{content:"✎";position:absolute;right:-8px;top:-6px;font-size:20px;color:#FFD86B;animation:lapiz .5s ease-in-out infinite}
@@ -705,10 +702,10 @@ function vCierre(){
   const R=resumen(),ul=a=>`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`,
     nota=(c,t,a)=>a.length?`<section class="nota ${c}"><h3>${esc(t)}</h3>${ul(a)}</section>`:"";
   return `<div class="pizarra" id="pizarra">
-    <header>
-      <div class="pz-ref">Nuestro LIBI${numero?` · Lección ${numero}`:""}${pasaje()?` · ${esc(pasaje())}`:""}</div>
-      ${R.v?`<p class="pz-texto"><b>${esc(R.v)}</b>${R.vt?` «${esc(R.vt)}»`:""}</p>`:""}
+    <header${R.f?"":' style="grid-template-columns:1fr"'}>
+      <div class="pz-main"><div class="pz-ref">Nuestro LIBI${numero?` · Lección ${numero}`:""}${pasaje()?` · ${esc(pasaje())}`:""}</div>
       <h2>${esc(R.q||titulo)}</h2>
+      ${R.v?`<p class="pz-texto"><b>${esc(R.v)}</b>${R.vt?` «${esc(R.vt)}»`:""}</p>`:""}</div>
       ${R.f?`<p class="pz-frase"><small>Nuestra frase</small>«${esc(R.f)}»</p>`:""}
     </header>
     <div class="pz-notas">
@@ -720,21 +717,20 @@ function vCierre(){
       ${R.ev.length?`<section class="nota a"><h3>Cómo lo hemos vivido</h3><div class="pz-chips">${R.ev.map(t=>`<span>${esc(t)}</span>`).join("")}</div></section>`:""}
     </div>
    </div>
-   <div class="pz-repisa noprint" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-   <div class="row noprint pz-bar"><button class="btn main" id="pzTour">Recorrer la pizarra</button><button class="btn" id="evBtn">Evaluación con imágenes</button><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}</div>`+coach();
+   <div class="row noprint pz-bar"><button class="btn main" id="pzTour">Recorrer el resumen</button><button class="btn" id="evBtn">Evaluación con imágenes</button><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}</div>`+coach();
 }
 /* Recorrido: ilumina cada parte de la pizarra por turno para leerla juntos. Tocar una nota la amplía. */
 let pzI=-1;
-function pzPartes(){return [...document.querySelectorAll("#pizarra header, #pizarra .nota")];}
+function pzPartes(){return [...document.querySelectorAll("#pizarra .pz-main, #pizarra .pz-frase, #pizarra .nota")];}
 function pzFoco(i){const P=pzPartes(),b=$("#pizarra"),bt=$("#pzTour");if(!b)return;pzI=i;P.forEach((p,k)=>p.classList.toggle("foco",k===i));b.classList.toggle("con-foco",i>=0);
-  if(bt)bt.textContent=i<0?"Recorrer la pizarra":i>=P.length-1?"Terminar recorrido":`Siguiente (${i+1} de ${P.length})`;if(i>=0)tone("tick");}
+  if(bt)bt.textContent=i<0?"Recorrer el resumen":i>=P.length-1?"Terminar recorrido":`Siguiente (${i+1} de ${P.length})`;if(i>=0)tone("tick");}
 function pzSig(){const n=pzPartes().length;if(pzI>=n-1){pzFoco(-1);tone("done");confeti();}else pzFoco(pzI+1);}
 function pzAmplia(sec){ov(`<div class="pizarra pz-zoom">${sec.outerHTML}</div><div class="row" style="margin-top:14px;justify-content:center"><button class="btn main" id="zOk">Cerrar</button></div>`);$("#ov .panel").style.width="min(900px,100%)";$("#zOk").onclick=cov;tone("add");}
 function confeti(){const b=$("#pizarra");if(!b||matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let i=0;i<26;i++){const d=document.createElement("i");d.className="pz-polvo";d.style.left=(8+Math.random()*84)+"%";d.style.top=(20+Math.random()*50)+"%";d.style.setProperty("--dx",(Math.random()*120-60)+"px");d.style.background=["#FFD86B","#8FD3FF","#FF9EC0","#9BE28A","#fff"][i%5];b.appendChild(d);setTimeout(()=>d.remove(),1300);}}
 document.addEventListener("click",e=>{const n=e.target.closest("#pizarra .nota");if(n&&!e.target.closest("#ov"))pzAmplia(n);});
 /* La pizarra del cierre debe caber entera: reducimos la letra hasta que no haga falta bajar. */
-function ajustaPizarra(){const b=$("#pizarra");if(!b)return;let z=1;b.style.setProperty("--z",z);if(innerWidth<760)return;
-  while(z>.46&&b.scrollHeight>b.clientHeight+1){z-=.03;b.style.setProperty("--z",z.toFixed(2));}}
+function ajustaPizarra(){const b=$("#pizarra");if(!b)return;const pon=z=>b.style.setProperty("--z",z.toFixed(2)),cabe=()=>b.scrollHeight<=b.clientHeight+1;let z=1;pon(z);if(innerWidth<760)return;
+  if(cabe()){while(z<2.2){pon(z+.05);if(!cabe()){pon(z);break;}z+=.05;}}else{while(z>.46&&!cabe()){z-=.03;pon(z);}}}
 addEventListener("resize",()=>{clearTimeout(ajustaPizarra.t);ajustaPizarra.t=setTimeout(ajustaPizarra,120);});
 function textoResumen(){
   const R=resumen(),sec=(t,a)=>a.length?`\n*${t}*\n${a.map(x=>"• "+x).join("\n")}\n`:"";

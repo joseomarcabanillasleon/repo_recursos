@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#F4EFE3; --dim:#B9C4D4; --glass:rgba(7,13,24,.74); --line:rgba(244,239,227,.16);
@@ -206,6 +206,50 @@ details li b{color:var(--foam)}
 .evi{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.evi button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;border:1px solid var(--line);background:rgba(244,239,227,.08);color:inherit;cursor:pointer}
 .evi span{font-size:34px;line-height:1}.evi small{font-size:13px;font-weight:700;color:var(--dim)}.chip.on{background:var(--bolt);color:#1a1300}
 .card{touch-action:manipulation}
+.panel.cierre{width:min(1560px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden;padding:clamp(10px,1.2vw,18px)}
+.pizarra{--z:1;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.7em;font-family:"Patrick Hand","Manrope",system-ui,sans-serif;font-size:calc(var(--z)*clamp(15px,1.45vw,25px));line-height:1.22;color:#F3F0E4;
+  background:radial-gradient(120% 90% at 30% 20%,#2c5a4b 0%,#214638 55%,#1a3a2f 100%);border:clamp(8px,1vw,14px) solid #8A5A2B;border-radius:18px;box-shadow:inset 0 0 0 2px #5f3c1a,inset 0 0 60px rgba(0,0,0,.35);padding:1em 1.3em}
+.pizarra header{flex:none;text-align:center}
+.pz-ref{font-family:"Manrope",system-ui,sans-serif;font-size:.62em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FFD86B}
+.pz-texto{margin:.25em auto 0;max-width:60em;font-size:.92em;color:#d9e6df;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pz-texto b{color:#fff}
+.pizarra h2{margin:.18em 0 .1em;font-family:inherit;font-size:2.1em;line-height:1.05;color:#fff;font-weight:400}
+.pz-frase{display:inline-block;margin:.25em 0 0;padding:.12em .8em .2em;border:.12em dashed #FFD86B;border-radius:.6em;font-size:1.55em;color:#FFD86B;line-height:1.1}
+.pz-frase small{display:block;font-family:"Manrope",system-ui,sans-serif;font-size:.36em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3f0e4;opacity:.8}
+.pz-notas{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:.7em;align-content:start;grid-auto-rows:minmax(min-content,auto)}
+.nota{--c:#FFD86B;border-top:.16em solid var(--c);background:rgba(255,255,255,.06);border-radius:.5em;padding:.45em .7em .55em;min-width:0}
+.nota.b{--c:#8FD3FF}.nota.c{--c:#FF9EC0}.nota.d{--c:#9BE28A}.nota.e{--c:#FFB56B}.nota.f{--c:#C9B6FF}
+.nota h3{margin:0 0 .2em;font-family:inherit;font-weight:400;font-size:1.12em;line-height:1.1;color:var(--c)}
+.nota ul{margin:0;padding-left:1em}.nota li{margin:.12em 0;font-size:1em;font-weight:400}
+.pz-chips{display:flex;flex-wrap:wrap;gap:.3em}.pz-chips span{border:.08em solid rgba(255,255,255,.55);border-radius:99px;padding:.02em .6em .08em}
+.pz-bar{flex:none;margin-top:10px;justify-content:center}.panel.cierre .coach,.panel.cierre .hello{display:none}
+@media (max-width:759px){.panel.cierre{height:auto;display:block;overflow:auto}.pizarra{overflow:visible}}
+@media print{.pizarra{background:#fff;color:#17212F;border:2px solid #17212F;box-shadow:none;overflow:visible}.pizarra h2,.pz-texto,.pz-texto b{color:#17212F}.pz-frase,.pz-ref,.nota h3{color:#7a4a00}.pz-frase{border-color:#7a4a00}.pz-frase small{color:#17212F}.pz-chips span{border-color:#17212F}.panel.cierre{height:auto;display:block}}
+.pizarra{position:relative}
+.pizarra header,.pizarra .nota{animation:tiza .6s both}.pizarra .nota{cursor:zoom-in;transition:transform .18s,opacity .3s,box-shadow .2s}
+.pizarra .nota:nth-child(1){animation-delay:.25s}.pizarra .nota:nth-child(2){animation-delay:.4s}.pizarra .nota:nth-child(3){animation-delay:.55s}.pizarra .nota:nth-child(4){animation-delay:.7s}.pizarra .nota:nth-child(5){animation-delay:.85s}.pizarra .nota:nth-child(6){animation-delay:1s}.pizarra .nota:nth-child(7){animation-delay:1.15s}
+.pizarra .nota:hover{transform:translateY(-2px) rotate(-.4deg);box-shadow:0 .3em .8em rgba(0,0,0,.3)}
+@keyframes tiza{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.pizarra.con-foco header,.pizarra.con-foco .nota{opacity:.22}.pizarra.con-foco .foco{opacity:1!important;box-shadow:0 0 0 .14em #FFD86B,0 0 1.6em rgba(255,216,107,.35);border-radius:.6em;transform:scale(1.02)}
+.pizarra.con-foco header.foco{padding:.2em .6em .4em}
+.pz-zoom{font-size:clamp(20px,2.6vw,34px);overflow:visible;flex:none}.pz-zoom .nota{animation:none;cursor:default;opacity:1}.pz-zoom .nota:hover{transform:none;box-shadow:none}
+.pz-polvo{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:polvo 1.2s ease-out forwards}
+@keyframes polvo{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--dx),90px) scale(.3)}}
+.pz-repisa{flex:none;height:14px;margin:-2px 3% 0;background:linear-gradient(#9a6a35,#6d4520);border-radius:0 0 8px 8px;position:relative;display:flex;gap:10px;align-items:flex-start;padding-left:8%}
+.pz-repisa i{display:block;width:46px;height:9px;border-radius:5px;background:#fff;margin-top:-7px;transform:rotate(-2deg)}.pz-repisa i:nth-child(2){background:#FFD86B;width:34px;transform:rotate(3deg)}.pz-repisa i:nth-child(3){background:#FF9EC0;width:28px}
+.pz-repisa b{position:absolute;right:9%;top:-13px;width:74px;height:15px;border-radius:4px;background:linear-gradient(#3b3f46 55%,#c9b089 55%)}
+@media (prefers-reduced-motion:reduce){.pizarra header,.pizarra .nota{animation:none}}
+@media (max-width:759px){.pz-repisa{display:none}}
+.lumibtn{position:relative}
+.lumibtn.work::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px dotted #FFD86B;animation:gira 1.8s linear infinite}
+.lumibtn.work::after{content:"✎";position:absolute;right:-8px;top:-6px;font-size:20px;color:#FFD86B;animation:lapiz .5s ease-in-out infinite}
+.lumi.work{animation:cabeza 1.1s ease-in-out infinite}.lumi.work .eye{animation:mira .9s ease-in-out infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes lapiz{50%{transform:translate(-3px,3px) rotate(-12deg)}}
+@keyframes cabeza{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes mira{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.pensando{color:#6b5a3a;font-weight:800}.pensando i{font-style:normal;display:inline-block;animation:punto 1s infinite}.pensando i:nth-child(2){animation-delay:.15s}.pensando i:nth-child(3){animation-delay:.3s}
+@keyframes punto{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+.bubble.escribe::after{content:"▍";animation:punto .7s infinite;margin-left:1px}
 .vchips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 .vchips button{min-width:48px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(244,239,227,.08);font-weight:800;font-size:18px}
 .vchips button.in{background:var(--foam);color:#06202B}
@@ -650,29 +694,48 @@ function resumen(){
   return {dudas:S.ans.filter(a=>a.s===2||a.s===3).map(a=>a.t),ev:Object.entries(S.ev||{}).map(([k,n])=>{const [a,i]=k.split("|");return `${a}: ${EVI[i][0]} ${EVI[i][1]}${n>1?" ×"+n:""}`;}),v:refVerso(),vt:textoVerso(),q:pregunta()?pregunta().t:"",f:frase()?frase().t:"",fr:S.fr.filter(x=>x.id!==S.fpick).map(x=>x.t),ans:S.ans.map(a=>a.t),
     otras:S.qs.filter(x=>x.id!==S.qpick).map(x=>x.t),vida:S.vida.map(v=>v.map(a=>a.t)),retos:S.retos.map(a=>a.t)};
 }
-function vCierre(){
-  const R=resumen(),ul=a=>a.length?`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:"";
-  return `<div class="poster">
-    <div class="eyebrow">Nuestro LIBI${numero?` · Lección ${numero}`:""}${pasaje()?` · ${esc(pasaje())}`:""}</div>
-    ${R.v?`<p style="font-weight:800;color:#12283A;margin:.3em 0 0">Nuestro texto: ${esc(R.v)}${R.vt?` · «${esc(R.vt)}»`:""}</p>`:""}
-    <h2>${esc(R.q||titulo)}</h2>
-    ${R.f?`<p class="verse" style="color:#9A5B00">«${esc(R.f)}»</p>`:""}
-    ${R.fr.length?`<h3>Otras frases importantes</h3>${ul(R.fr)}`:""}
-    ${L.vida.map((b,k)=>R.vida[k].length?`<h3>${esc(tituloVida(k))}</h3>${ul(R.vida[k])}`:"").join("")}
-    ${R.retos.length?`<h3>${esc(L.reto)}</h3>${ul(R.retos)}`:""}
-    ${R.otras.length?`<h3>Preguntas que guardamos</h3>${ul(R.otras)}`:""}
-    ${R.dudas.length?`<h3>Seguimos investigando</h3>${ul(R.dudas)}`:""}
-    ${R.ev.length?`<h3>Cómo lo hemos vivido</h3>${ul(R.ev)}`:""}
-   </div>
-   <div class="scene noprint" style="margin-top:14px"><div class="eyebrow">Evaluación con imágenes</div>
-    <h3 style="margin:.3em 0">¿Cómo lo hemos vivido?</h3>
-    <p style="color:var(--dim);font-size:clamp(15px,1.5vw,19px);margin:.2em 0 .6em">Cada uno elige qué quiere valorar y la imagen que lo representa, y explica en voz alta por qué.</p>
+function evalHTML(){return `<h2>¿Cómo lo hemos vivido?</h2>
+    <p style="color:var(--dim);margin:.2em 0 .7em">Cada uno elige qué quiere valorar y la imagen que lo representa, y explica en voz alta por qué.</p>
     <div class="chips" style="margin-bottom:10px">${EVA.map(a=>`<button type="button" class="chip ${evAsp===a?"on":""}" data-asp="${esc(a)}">${esc(a)}</button>`).join("")}</div>
     <div class="evi">${EVI.map((x,i)=>`<button type="button" data-ev="${esc(evAsp)}|${i}" aria-label="${esc(x[1])}"><span>${x[0]}</span><small>${esc(x[1])}</small></button>`).join("")}</div>
     ${Object.keys(S.ev||{}).length?`<div class="chips" style="margin-top:10px">${Object.entries(S.ev).map(([k,n])=>{const [a,i]=k.split("|");return `<button type="button" class="chip" data-evx="${esc(k)}" title="Quitar uno">${esc(a)} · ${EVI[i][0]} ${n>1?"×"+n:""}</button>`;}).join("")}</div>`:""}
+    <div class="row" style="margin-top:14px"><button class="btn main" id="evOk">Listo</button></div>`;}
+function evalOv(){ov(evalHTML());$("#ov .panel").style.width="min(760px,100%)";$("#evOk").onclick=cov;}
+function vCierre(){
+  const R=resumen(),ul=a=>`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`,
+    nota=(c,t,a)=>a.length?`<section class="nota ${c}"><h3>${esc(t)}</h3>${ul(a)}</section>`:"";
+  return `<div class="pizarra" id="pizarra">
+    <header>
+      <div class="pz-ref">Nuestro LIBI${numero?` · Lección ${numero}`:""}${pasaje()?` · ${esc(pasaje())}`:""}</div>
+      ${R.v?`<p class="pz-texto"><b>${esc(R.v)}</b>${R.vt?` «${esc(R.vt)}»`:""}</p>`:""}
+      <h2>${esc(R.q||titulo)}</h2>
+      ${R.f?`<p class="pz-frase"><small>Nuestra frase</small>«${esc(R.f)}»</p>`:""}
+    </header>
+    <div class="pz-notas">
+      ${R.fr.length?`<section class="nota a"><h3>Otras frases importantes</h3><div class="pz-chips">${R.fr.map(t=>`<span>${esc(t)}</span>`).join("")}</div></section>`:""}
+      ${L.vida.map((b,k)=>nota(k?"c":"b",tituloVida(k),R.vida[k])).join("")}
+      ${nota("d",L.reto,R.retos)}
+      ${nota("e","Preguntas que guardamos",R.otras)}
+      ${nota("f","Seguimos investigando",R.dudas)}
+      ${R.ev.length?`<section class="nota a"><h3>Cómo lo hemos vivido</h3><div class="pz-chips">${R.ev.map(t=>`<span>${esc(t)}</span>`).join("")}</div></section>`:""}
+    </div>
    </div>
-   <div class="row noprint" style="margin-top:14px"><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}</div>`+coach();
+   <div class="pz-repisa noprint" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+   <div class="row noprint pz-bar"><button class="btn main" id="pzTour">Recorrer la pizarra</button><button class="btn" id="evBtn">Evaluación con imágenes</button><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}</div>`+coach();
 }
+/* Recorrido: ilumina cada parte de la pizarra por turno para leerla juntos. Tocar una nota la amplía. */
+let pzI=-1;
+function pzPartes(){return [...document.querySelectorAll("#pizarra header, #pizarra .nota")];}
+function pzFoco(i){const P=pzPartes(),b=$("#pizarra"),bt=$("#pzTour");if(!b)return;pzI=i;P.forEach((p,k)=>p.classList.toggle("foco",k===i));b.classList.toggle("con-foco",i>=0);
+  if(bt)bt.textContent=i<0?"Recorrer la pizarra":i>=P.length-1?"Terminar recorrido":`Siguiente (${i+1} de ${P.length})`;if(i>=0)tone("tick");}
+function pzSig(){const n=pzPartes().length;if(pzI>=n-1){pzFoco(-1);tone("done");confeti();}else pzFoco(pzI+1);}
+function pzAmplia(sec){ov(`<div class="pizarra pz-zoom">${sec.outerHTML}</div><div class="row" style="margin-top:14px;justify-content:center"><button class="btn main" id="zOk">Cerrar</button></div>`);$("#ov .panel").style.width="min(900px,100%)";$("#zOk").onclick=cov;tone("add");}
+function confeti(){const b=$("#pizarra");if(!b||matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let i=0;i<26;i++){const d=document.createElement("i");d.className="pz-polvo";d.style.left=(8+Math.random()*84)+"%";d.style.top=(20+Math.random()*50)+"%";d.style.setProperty("--dx",(Math.random()*120-60)+"px");d.style.background=["#FFD86B","#8FD3FF","#FF9EC0","#9BE28A","#fff"][i%5];b.appendChild(d);setTimeout(()=>d.remove(),1300);}}
+document.addEventListener("click",e=>{const n=e.target.closest("#pizarra .nota");if(n&&!e.target.closest("#ov"))pzAmplia(n);});
+/* La pizarra del cierre debe caber entera: reducimos la letra hasta que no haga falta bajar. */
+function ajustaPizarra(){const b=$("#pizarra");if(!b)return;let z=1;b.style.setProperty("--z",z);if(innerWidth<760)return;
+  while(z>.46&&b.scrollHeight>b.clientHeight+1){z-=.03;b.style.setProperty("--z",z.toFixed(2));}}
+addEventListener("resize",()=>{clearTimeout(ajustaPizarra.t);ajustaPizarra.t=setTimeout(ajustaPizarra,120);});
 function textoResumen(){
   const R=resumen(),sec=(t,a)=>a.length?`\n*${t}*\n${a.map(x=>"• "+x).join("\n")}\n`:"";
   return `*LIBI${numero?` · Lección ${numero}`:""} · ${titulo}*${pasaje()?`\n${pasaje()}`:""}\n${R.v?`\nNuestro texto: ${R.v}\n`:""}${R.q?`Pregunta: ${R.q}\n`:""}${R.f?`Nuestra frase: «${R.f}»\n`:""}`+sec("Otras frases importantes",R.fr)+L.vida.map((b,k)=>sec(tituloVida(k),R.vida[k])).join("")+sec(L.reto,R.retos)+sec("Todas las respuestas",R.ans)+sec("Preguntas que guardamos",R.otras)+sec("Seguimos investigando",R.dudas)+sec("Cómo lo hemos vivido",R.ev)+"\n_"+CREDITO+"_";
@@ -683,7 +746,7 @@ const VIEWS=[vPortada,vLeer,vTexto,vPreguntas,vRespuestas,vFrases,vVida,vCierre]
 const falta=n=>n>2&&!verso()?2:n>3&&!pregunta()?3:n>4&&!S.ans.length?4:n>5&&!frase()?5:0;
 function render(keep){
   save();const p=$("#panel"),top=p.scrollTop;tmStop();
-  p.innerHTML=VIEWS[S.step]();if(!keep){p.style.animation="none";void p.offsetWidth;p.style.animation="";p.scrollTop=0;}else p.scrollTop=top;
+  p.classList.toggle("cierre",S.step===7);p.innerHTML=VIEWS[S.step]();if(!keep){p.style.animation="none";void p.offsetWidth;p.style.animation="";p.scrollTop=0;}else p.scrollTop=top;
   $("#steps").innerHTML=STEPS.map((n,i)=>`<button type="button" data-step="${i+1}" class="${S.step===i+1?"on":S.step>i+1?"done":""}" ${S.step===i+1?'aria-current="step"':""}><i>${i+1}</i><span>${n}</span></button>`).join("");
   $("#steps").style.visibility=S.step?"visible":"hidden";
   if(S.step)analiza();
@@ -694,8 +757,17 @@ function render(keep){
   $("#foot").innerHTML=S.step===0?`<a class="btn ghost" href="../">${BACK} Escuela Sabática</a><span></span>`:
     `<button class="btn" id="prev">${BACK} Atrás</button><div class="lumibar noprint"><button class="lumibtn" id="lumiBtn" type="button" aria-label="Lumi repite lo que ha dicho" title="Tócame y lo repito">${LUMI}</button><div class="bubble" id="bubble">${esc(COACH.kid)}</div><button class="tipbtn" id="hintBtn" type="button"><span class="lg">Consejos</span><span class="sm">Ayuda</span>${COACH.tips.length?` · ${COACH.tips.length}`:""}</button></div>${S.step<NSTEP?`<button class="btn main" id="next" ${block?"disabled":""}><span class="lg">${nextLabel}</span><span class="sm">Seguir</span> ${ARROW}</button>`:`<a class="btn ghost" href="../"><span class="lg">Escuela Sabática</span><span class="sm">Salir</span></a>`}`;
   sky();bind();save();
-  if(!S.step)globo("");else if(COACH.kid!==lastKid){lastKid=COACH.kid;di(lastKid);globo(lastKid);}
+  if(!S.step){pens.txt=null;clearTimeout(pens.t);globo("");}else if(COACH.kid!==lastKid){lastKid=COACH.kid;piensa(lastKid);}else if(pens.txt)pintaPensando();
 }
+/* Lumi «trabaja»: mira el texto, piensa un momento y escribe su mensaje letra a letra. */
+const pens={txt:null,t:null,w:null};
+function pintaPensando(){const b=$("#bubble"),l=$("#lumiBtn");if(!b||!l)return;l.classList.add("work");l.querySelector(".lumi").classList.add("work");b.innerHTML='<span class="pensando">Lumi está pensando<i>.</i><i>.</i><i>.</i></span>';}
+function piensa(t){clearTimeout(pens.t);clearInterval(pens.w);globo("");
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){pens.txt=null;di(t);globo(t);return;}
+  pens.txt=t;pintaPensando();
+  pens.t=setTimeout(()=>{pens.txt=null;const b=$("#bubble"),l=$("#lumiBtn");if(l){l.classList.remove("work");l.querySelector(".lumi").classList.remove("work");}
+    di(t);globo(t);if(!b)return;let i=0;b.textContent="";b.classList.add("escribe");
+    pens.w=setInterval(()=>{const x=$("#bubble");if(x!==b){clearInterval(pens.w);return;}i+=2;b.textContent=t.slice(0,i);if(i>=t.length){clearInterval(pens.w);b.classList.remove("escribe");}},22);},1100);}
 function go(n){const from=S.step;n=Math.max(0,Math.min(NSTEP,n));const f=falta(n);if(f){n=f;toast(["","","Primero elegid un versículo","Primero elegid una pregunta","Primero escribid alguna respuesta","Primero elegid una frase"][f]);}
   S.step=n;pend=null;if(S.step!==from){S.ts=Date.now();if(S.step>from&&S.step<5)lightning();else if(S.step===NSTEP)tone("done");else tone("tick");}render();}
 function bind(){
@@ -709,7 +781,7 @@ function bind(){
   on("topV",()=>{audio();const id=topVoted(S.vs);if(id){S.vpick=id;lightning();tone("win");render(true);}});
   on("topQ",()=>{audio();const id=topVoted(S.qs);if(id){S.qpick=id;lightning();tone("win");render(true);}});
   on("copy",()=>{const t=textoResumen();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Resumen copiado")).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Resumen copiado");}catch(e){}a.remove();});});
-  on("print",()=>window.print());
+  on("print",()=>window.print());on("evBtn",evalOv);on("pzTour",pzSig);pzI=-1;ajustaPizarra();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustaPizarra);
   on("lumiBtn",()=>{audio();di(COACH.kid);globo(COACH.kid);});
   on("hintBtn",()=>{ov(coachHTML());$("#ov .panel").style.width="min(760px,100%)";$("#hOk").onclick=cov;});
   const pB=$("#pB");if(pB){
@@ -764,9 +836,9 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-step],[data-del],[data-v],[data-pick],[data-vn],[data-merge],[data-sem],[data-ev],[data-evx],[data-asp],.w");if(!t)return;
   if(t.dataset.step){go(+t.dataset.step);return;}
   if(t.dataset.sem){const [id,n]=t.dataset.sem.split(",").map(Number),a=byId(S.ans,id);if(a){a.s=a.s===n?0:n;tone("vote");save();render(true);}return;}
-  if(t.dataset.ev){const k=t.dataset.ev;S.ev[k]=(S.ev[k]||0)+1;tone("add");save();render(true);return;}
-  if(t.dataset.evx){const k=t.dataset.evx;if(S.ev[k]>1)S.ev[k]--;else delete S.ev[k];tone("tick");save();render(true);return;}
-  if(t.dataset.asp){evAsp=t.dataset.asp;render(true);return;}
+  if(t.dataset.ev){const k=t.dataset.ev;S.ev[k]=(S.ev[k]||0)+1;tone("add");save();render(true);if($("#ov").classList.contains("on"))evalOv();return;}
+  if(t.dataset.evx){const k=t.dataset.evx;if(S.ev[k]>1)S.ev[k]--;else delete S.ev[k];tone("tick");save();render(true);if($("#ov").classList.contains("on"))evalOv();return;}
+  if(t.dataset.asp){evAsp=t.dataset.asp;if($("#ov").classList.contains("on"))evalOv();else render(true);return;}
   audio();
   if(t.dataset.del){const id=+t.dataset.del,k=t.dataset.k,a=LISTA(k),i=a.findIndex(x=>x.id===id);if(i>=0)a.splice(i,1);
     if(k==="vs"&&S.vpick===id)S.vpick=null;if(k==="qs"&&S.qpick===id)S.qpick=null;if(k==="fr"&&S.fpick===id)S.fpick=null;

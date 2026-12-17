@@ -226,7 +226,7 @@ details li b{color:var(--foam)}
 @media (max-width:759px){.panel.cierre{height:auto;display:block;overflow:auto}.pizarra{overflow:visible}.pizarra header{grid-template-columns:1fr}}
 @media print{.pizarra{color:#17212F;overflow:visible}.pizarra h2,.pz-texto,.pz-texto b,.nota li{color:#17212F}.pz-main,.nota{background:#fff;border:1px solid #999}.pz-ref,.nota h3{color:#7a4a00}.pz-chips span{border-color:#17212F;background:#fff}.panel.cierre{height:auto;display:block}}
 .pizarra{position:relative}
-.pizarra header,.pizarra .nota{animation:tiza .6s both}.pizarra .nota{cursor:zoom-in;transition:transform .18s,opacity .3s,box-shadow .2s}
+.pizarra header,.pizarra .nota{animation:tiza .6s both}.pizarra .nota{cursor:pointer;transition:transform .18s,opacity .3s,box-shadow .2s}
 .pizarra .nota:nth-child(1){animation-delay:.25s}.pizarra .nota:nth-child(2){animation-delay:.4s}.pizarra .nota:nth-child(3){animation-delay:.55s}.pizarra .nota:nth-child(4){animation-delay:.7s}.pizarra .nota:nth-child(5){animation-delay:.85s}.pizarra .nota:nth-child(6){animation-delay:1s}.pizarra .nota:nth-child(7){animation-delay:1.15s}
 .pizarra .nota:hover{transform:translateY(-2px);box-shadow:0 .4em 1em rgba(0,0,0,.3);border-color:var(--c)}
 @keyframes tiza{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
@@ -235,6 +235,15 @@ details li b{color:var(--foam)}
 .pz-zoom{font-size:clamp(20px,2.6vw,34px);overflow:visible;flex:none;background:#141a3a;border-radius:1em;padding:.4em}.pz-zoom .nota{animation:none;cursor:default;opacity:1}.pz-zoom .nota:hover{transform:none;box-shadow:none}
 .pz-polvo{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:polvo 1.2s ease-out forwards}
 @keyframes polvo{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--dx),90px) scale(.3)}}
+.pizarra [data-b]{cursor:pointer}.pizarra .pz-frase[data-b]:hover,.pizarra .pz-main[data-b]:hover{filter:brightness(1.08)}
+.pz-mas{position:absolute;right:.5em;top:.4em;font-style:normal;font-weight:800;font-size:.9em;line-height:1;width:1.3em;height:1.3em;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12);color:var(--c);opacity:.75}
+.nota:hover .pz-mas,.nota:focus-visible .pz-mas{opacity:1;background:var(--c);color:#141a3a}.nota:focus-visible{outline:.14em solid var(--c);outline-offset:.1em}
+.nota h3{padding-right:1.6em}.nota.vacia{background:rgba(255,255,255,.03);border-style:dashed}.pz-hueco{margin:0;font-size:.85em;font-weight:600;opacity:.55}
+.pz-ayuda{flex-basis:100%;text-align:center;color:var(--dim);font-size:13px;margin-top:-2px}
+.pz-ed{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}.pz-fila{display:flex;gap:8px;align-items:stretch}
+.pz-fila textarea{flex:1;min-width:0;font:inherit;font-size:19px;padding:10px 12px;border-radius:12px;border:2px solid var(--bolt);background:#fff;color:#17212F;resize:vertical}
+.pz-x{flex:none;width:46px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font-size:24px;line-height:1;cursor:pointer}.pz-x:hover{background:#c0392b;color:#fff}
+@media print{.nota.vacia,.pz-mas,.pz-hueco{display:none!important}}
 @media (prefers-reduced-motion:reduce){.pizarra header,.pizarra .nota{animation:none}}
 .lumibtn{position:relative}
 .lumibtn.work::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px dotted #FFD86B;animation:gira 1.8s linear infinite}
@@ -309,7 +318,7 @@ if(semana)document.title=`LIBI · ${titulo}`;
 
 /* ---------- estado (solo en este dispositivo) ---------- */
 const KEY="libi3-libre";
-const S0={step:0,sc:0,pasaje:"",bk:0,cap:0,v1:0,v2:0,txt:[],vs:[],vpick:null,vtext:"",qs:[],qpick:null,ans:[],fr:[],fpick:null,vida:[[],[]],retos:[],rev:{},t0:0,ts:0,ev:{}};
+const S0={step:0,sc:0,pasaje:"",bk:0,cap:0,v1:0,v2:0,txt:[],vs:[],vpick:null,vtext:"",qs:[],qpick:null,ans:[],fr:[],fpick:null,vida:[[],[]],retos:[],rev:{},t0:0,ts:0,ev:{},abiertas:[]};
 let S;try{S=Object.assign(JSON.parse(JSON.stringify(S0)),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=JSON.parse(JSON.stringify(S0));}if(!S.ev||typeof S.ev!=="object")S.ev={};if(!Array.isArray(S.txt))S.txt=[];
 if(!Array.isArray(S.vida)||S.vida.length<2)S.vida=[[],[]];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -688,7 +697,7 @@ function vVida(){
      <div class="board">${S.retos.map(a=>`<div class="card s1">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="retos" aria-label="Quitar">×</button></div>`).join("")}</div></details>`+coach();
 }
 function resumen(){
-  return {dudas:S.ans.filter(a=>a.s===2||a.s===3).map(a=>a.t),ev:Object.entries(S.ev||{}).map(([k,n])=>{const [a,i]=k.split("|");return `${a}: ${EVI[i][0]} ${EVI[i][1]}${n>1?" ×"+n:""}`;}),v:refVerso(),vt:textoVerso(),q:pregunta()?pregunta().t:"",f:frase()?frase().t:"",fr:S.fr.filter(x=>x.id!==S.fpick).map(x=>x.t),ans:S.ans.map(a=>a.t),
+  return {dudas:S.ans.filter(a=>a.s===2||a.s===3).map(a=>a.t).concat((S.abiertas||[]).map(a=>a.t)),ev:Object.entries(S.ev||{}).map(([k,n])=>{const [a,i]=k.split("|");return `${a}: ${EVI[i][0]} ${EVI[i][1]}${n>1?" ×"+n:""}`;}),v:refVerso(),vt:textoVerso(),q:pregunta()?pregunta().t:"",f:frase()?frase().t:"",fr:S.fr.filter(x=>x.id!==S.fpick).map(x=>x.t),ans:S.ans.map(a=>a.t),
     otras:S.qs.filter(x=>x.id!==S.qpick).map(x=>x.t),vida:S.vida.map(v=>v.map(a=>a.t)),retos:S.retos.map(a=>a.t)};
 }
 function evalHTML(){return `<h2>¿Cómo lo hemos vivido?</h2>
@@ -699,35 +708,65 @@ function evalHTML(){return `<h2>¿Cómo lo hemos vivido?</h2>
     <div class="row" style="margin-top:14px"><button class="btn main" id="evOk">Listo</button></div>`;}
 function evalOv(){ov(evalHTML());$("#ov .panel").style.width="min(760px,100%)";$("#evOk").onclick=cov;}
 function vCierre(){
-  const R=resumen(),ul=a=>`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`,
-    nota=(c,t,a)=>a.length?`<section class="nota ${c}"><h3>${esc(t)}</h3>${ul(a)}</section>`:"";
+  const R=resumen(),ul=a=>`<ul>${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`,mas=`<i class="pz-mas noprint" aria-hidden="true">＋</i>`,
+    hueco=`<p class="pz-hueco noprint">Toca para añadir</p>`,
+    nota=(c,t,a,b,chips)=>`<section class="nota ${c}${a.length?"":" vacia"}" data-b="${b}" tabindex="0" role="button" aria-label="${esc(t)}: añadir o corregir"><h3>${esc(t)}</h3>${mas}${a.length?(chips?`<div class="pz-chips">${a.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:ul(a)):hueco}</section>`;
   return `<div class="pizarra" id="pizarra">
     <header${R.f?"":' style="grid-template-columns:1fr"'}>
-      <div class="pz-main"><div class="pz-ref">Nuestro LIBI${numero?` · Lección ${numero}`:""}${pasaje()?` · ${esc(pasaje())}`:""}</div>
+      <div class="pz-main"${R.q?' data-b="q"':""}><div class="pz-ref">Nuestro LIBI${numero?` · Lección ${numero}`:""}${pasaje()?` · ${esc(pasaje())}`:""}</div>
       <h2>${esc(R.q||titulo)}</h2>
       ${R.v?`<p class="pz-texto"><b>${esc(R.v)}</b>${R.vt?` «${esc(R.vt)}»`:""}</p>`:""}</div>
-      ${R.f?`<p class="pz-frase"><small>Nuestra frase</small>«${esc(R.f)}»</p>`:""}
+      ${R.f?`<p class="pz-frase" data-b="f"><small>Nuestra frase</small>«${esc(R.f)}»</p>`:""}
     </header>
     <div class="pz-notas">
-      ${R.fr.length?`<section class="nota a"><h3>Otras frases importantes</h3><div class="pz-chips">${R.fr.map(t=>`<span>${esc(t)}</span>`).join("")}</div></section>`:""}
-      ${L.vida.map((b,k)=>nota(k?"c":"b",tituloVida(k),R.vida[k])).join("")}
-      ${nota("d",L.reto,R.retos)}
-      ${nota("e","Preguntas que guardamos",R.otras)}
-      ${nota("f","Seguimos investigando",R.dudas)}
-      ${R.ev.length?`<section class="nota a"><h3>Cómo lo hemos vivido</h3><div class="pz-chips">${R.ev.map(t=>`<span>${esc(t)}</span>`).join("")}</div></section>`:""}
+      ${nota("a","Otras frases importantes",R.fr,"fr",true)}
+      ${L.vida.map((b,k)=>nota(k?"c":"b",tituloVida(k),R.vida[k],"v"+k)).join("")}
+      ${nota("d",L.reto,R.retos,"retos")}
+      ${nota("e","Preguntas que guardamos",R.otras,"qs")}
+      ${nota("f","Seguimos investigando",R.dudas,"dudas")}
+      ${nota("a","Cómo lo hemos vivido",R.ev,"ev",true)}
     </div>
    </div>
-   <div class="row noprint pz-bar"><button class="btn main" id="pzTour">Recorrer el resumen</button><button class="btn" id="evBtn">Evaluación con imágenes</button><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}</div>`+coach();
+   <div class="row noprint pz-bar"><button class="btn main" id="pzTour">Recorrer el resumen</button><button class="btn" id="evBtn">Evaluación con imágenes</button><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}<small class="pz-ayuda">Toca un bloque para añadir o corregir</small></div>`+coach();
+}
+/* Cada bloque del cierre se puede abrir para añadir, corregir o quitar lo escrito. */
+function pzBloque(b){
+  S.abiertas=S.abiertas||[];const nuevo=t=>Object.assign(item(t),{v:0}),fuera=(a,x)=>{const i=a.indexOf(x);if(i>=0)a.splice(i,1);};
+  if(b==="q"){const q=pregunta();return q&&{t:"Nuestra pregunta",ph:"",its:[q],fijo:true};}
+  if(b==="f"){const f=frase();return f&&{t:"Nuestra frase",ph:"",its:[f],fijo:true};}
+  if(b==="fr")return {t:"Otras frases importantes",ph:"Otra frase importante…",its:S.fr.filter(x=>x.id!==S.fpick),add:t=>S.fr.push(nuevo(t)),del:x=>fuera(S.fr,x)};
+  if(b==="v0"||b==="v1"){const k=+b[1];if(!L.vida[k])return null;return {t:tituloVida(k),ph:"Añadir…",its:S.vida[k],add:t=>S.vida[k].push(nuevo(t)),del:x=>fuera(S.vida[k],x)};}
+  if(b==="retos")return {t:L.reto,ph:"Otro compromiso…",its:S.retos,add:t=>S.retos.push(nuevo(t)),del:x=>fuera(S.retos,x)};
+  if(b==="qs")return {t:"Preguntas que guardamos",ph:"Otra pregunta para guardar…",its:S.qs.filter(x=>x.id!==S.qpick),add:t=>S.qs.push(nuevo(t)),del:x=>fuera(S.qs,x)};
+  if(b==="dudas")return {t:"Seguimos investigando",ph:"Una pregunta que nos llevamos abierta…",its:S.ans.filter(a=>a.s===2||a.s===3).concat(S.abiertas),add:t=>S.abiertas.push(item(t)),del:x=>{if(S.abiertas.includes(x))fuera(S.abiertas,x);else x.s=0;}};
+  return null;
+}
+function pzEdita(b,foco){
+  if(b==="ev"){evalOv();return;}
+  const B=pzBloque(b);if(!B)return;
+  ov(`<h2>${esc(B.t)}</h2><div class="pz-ed">${B.its.map((x,i)=>`<div class="pz-fila"><textarea rows="2" maxlength="300" data-i="${i}" aria-label="Texto ${i+1}">${esc(x.t)}</textarea>${B.fijo?"":`<button type="button" class="pz-x" data-x="${i}" aria-label="Quitar" title="Quitar">×</button>`}</div>`).join("")}${B.its.length?"":`<p style="color:var(--dim);margin:.2em 0">Todavía no hay nada escrito aquí.</p>`}</div>
+    ${B.fijo?"":`<form class="add" id="pzAdd" autocomplete="off" style="margin-top:12px"><input type="text" maxlength="220" placeholder="${esc(B.ph)}" aria-label="${esc(B.ph)}" enterkeyhint="done"><button class="btn main" type="submit">Añadir</button></form>`}
+    <div class="row" style="margin-top:14px"><button class="btn main" id="pzOk">Listo</button></div>`);
+  const P=$("#ov .panel");P.style.width="min(760px,100%)";
+  const limpia=v=>v.replace(/\s+/g," ").trim(),pinta=()=>{save();render(true);};
+  P.querySelectorAll("textarea[data-i]").forEach(a=>{const x=B.its[+a.dataset.i];
+    a.onchange=()=>{const v=limpia(a.value);if(!v){a.value=x.t;toast("Para borrarlo, usa la ×");return;}if(v!==x.t){x.t=v;tone("add");pinta();toast("Corregido");}};
+    a.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();a.blur();}e.stopPropagation();};});
+  P.querySelectorAll("[data-x]").forEach(x=>x.onclick=()=>{B.del(B.its[+x.dataset.x]);tone("tick");pinta();pzEdita(b);});
+  const f=$("#pzAdd");if(f){const inp=f.querySelector("input");inp.onkeydown=e=>e.stopPropagation();
+    f.onsubmit=e=>{e.preventDefault();const v=limpia(inp.value);if(!v)return;B.add(v);tone("add");pinta();pzEdita(b,true);};
+    if(foco||!B.its.length)setTimeout(()=>{try{inp.focus();}catch(e){}},30);}
+  $("#pzOk").onclick=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();cov();};
 }
 /* Recorrido: ilumina cada parte de la pizarra por turno para leerla juntos. Tocar una nota la amplía. */
 let pzI=-1;
-function pzPartes(){return [...document.querySelectorAll("#pizarra .pz-main, #pizarra .pz-frase, #pizarra .nota")];}
+function pzPartes(){return [...document.querySelectorAll("#pizarra .pz-main, #pizarra .pz-frase, #pizarra .nota:not(.vacia)")];}
 function pzFoco(i){const P=pzPartes(),b=$("#pizarra"),bt=$("#pzTour");if(!b)return;pzI=i;P.forEach((p,k)=>p.classList.toggle("foco",k===i));b.classList.toggle("con-foco",i>=0);
   if(bt)bt.textContent=i<0?"Recorrer el resumen":i>=P.length-1?"Terminar recorrido":`Siguiente (${i+1} de ${P.length})`;if(i>=0)tone("tick");}
 function pzSig(){const n=pzPartes().length;if(pzI>=n-1){pzFoco(-1);tone("done");confeti();}else pzFoco(pzI+1);}
-function pzAmplia(sec){ov(`<div class="pizarra pz-zoom">${sec.outerHTML}</div><div class="row" style="margin-top:14px;justify-content:center"><button class="btn main" id="zOk">Cerrar</button></div>`);$("#ov .panel").style.width="min(900px,100%)";$("#zOk").onclick=cov;tone("add");}
 function confeti(){const b=$("#pizarra");if(!b||matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let i=0;i<26;i++){const d=document.createElement("i");d.className="pz-polvo";d.style.left=(8+Math.random()*84)+"%";d.style.top=(20+Math.random()*50)+"%";d.style.setProperty("--dx",(Math.random()*120-60)+"px");d.style.background=["#FFD86B","#8FD3FF","#FF9EC0","#9BE28A","#fff"][i%5];b.appendChild(d);setTimeout(()=>d.remove(),1300);}}
-document.addEventListener("click",e=>{const n=e.target.closest("#pizarra .nota");if(n&&!e.target.closest("#ov"))pzAmplia(n);});
+document.addEventListener("click",e=>{const n=e.target.closest("#pizarra [data-b]");if(n&&!e.target.closest("#ov"))pzEdita(n.dataset.b);});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("#pizarra .nota[data-b]")){e.preventDefault();pzEdita(e.target.dataset.b);}});
 /* La pizarra del cierre debe caber entera: reducimos la letra hasta que no haga falta bajar. */
 function ajustaPizarra(){const b=$("#pizarra");if(!b)return;const pon=z=>b.style.setProperty("--z",z.toFixed(2)),cabe=()=>b.scrollHeight<=b.clientHeight+1;let z=1;pon(z);if(innerWidth<760)return;
   if(cabe()){while(z<2.2){pon(z+.05);if(!cabe()){pon(z);break;}z+=.05;}}else{while(z>.46&&!cabe()){z-=.03;pon(z);}}}

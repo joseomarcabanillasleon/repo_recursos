@@ -235,6 +235,11 @@ details li b{color:var(--foam)}
 .pz-zoom{font-size:clamp(20px,2.6vw,34px);overflow:visible;flex:none;background:#141a3a;border-radius:1em;padding:.4em}.pz-zoom .nota{animation:none;cursor:default;opacity:1}.pz-zoom .nota:hover{transform:none;box-shadow:none}
 .pz-polvo{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:polvo 1.2s ease-out forwards}
 @keyframes polvo{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--dx),90px) scale(.3)}}
+.vbar{display:flex;gap:.6em;align-items:baseline;width:100%;text-align:left;margin:8px 0 10px;padding:.5em .8em;border-radius:12px;border:1px solid rgba(255,216,107,.35);border-left:4px solid var(--bolt);background:rgba(255,216,107,.08);color:inherit;font:inherit;font-size:clamp(14px,1.45vw,20px);line-height:1.3;cursor:pointer}
+.vbar b{flex:none;color:var(--bolt);white-space:nowrap}.vbar span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vbar.ab span{display:block}
+@media (max-width:620px){.vbar{flex-direction:column;gap:.15em}}
+.qs-fr{display:flex;flex-wrap:wrap;gap:.4em .5em;margin:.2em 0 .6em}.qs-fr span{font-family:var(--disp);font-weight:800;color:var(--bolt);font-size:clamp(18px,2.2vw,30px);line-height:1.15;background:rgba(255,216,107,.1);border:1px solid rgba(255,216,107,.35);border-radius:.6em;padding:.2em .55em}
+.pz-frase span{display:block}.pz-frase.varias span{font-size:.72em;line-height:1.2;margin-top:.25em}
 .pizarra [data-b]{cursor:pointer}.pizarra .pz-frase[data-b]:hover,.pizarra .pz-main[data-b]:hover{filter:brightness(1.08)}
 .pz-mas{position:absolute;right:.5em;top:.4em;font-style:normal;font-weight:800;font-size:.9em;line-height:1;width:1.3em;height:1.3em;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12);color:var(--c);opacity:.75}
 .nota:hover .pz-mas,.nota:focus-visible .pz-mas{opacity:1;background:var(--c);color:#141a3a}.nota:focus-visible{outline:.14em solid var(--c);outline-offset:.1em}
@@ -318,8 +323,8 @@ if(semana)document.title=`LIBI · ${titulo}`;
 
 /* ---------- estado (solo en este dispositivo) ---------- */
 const KEY="libi3-libre";
-const S0={step:0,sc:0,pasaje:"",bk:0,cap:0,v1:0,v2:0,txt:[],vs:[],vpick:null,vtext:"",qs:[],qpick:null,ans:[],fr:[],fpick:null,vida:[[],[]],retos:[],rev:{},t0:0,ts:0,ev:{},abiertas:[]};
-let S;try{S=Object.assign(JSON.parse(JSON.stringify(S0)),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=JSON.parse(JSON.stringify(S0));}if(!S.ev||typeof S.ev!=="object")S.ev={};if(!Array.isArray(S.txt))S.txt=[];
+const S0={step:0,sc:0,pasaje:"",bk:0,cap:0,v1:0,v2:0,txt:[],vs:[],vpick:null,vtext:"",qs:[],qpick:null,ans:[],fr:[],fpick:null,fpicks:[],vida:[[],[]],retos:[],rev:{},t0:0,ts:0,ev:{},abiertas:[]};
+let S;try{S=Object.assign(JSON.parse(JSON.stringify(S0)),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=JSON.parse(JSON.stringify(S0));}if(!S.ev||typeof S.ev!=="object")S.ev={};if(!Array.isArray(S.txt))S.txt=[];if(!Array.isArray(S.fpicks))S.fpicks=[];if(S.fpick){if(!S.fpicks.includes(S.fpick))S.fpicks.push(S.fpick);S.fpick=null;}
 if(!Array.isArray(S.vida)||S.vida.length<2)S.vida=[[],[]];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const pasaje=()=>L.pasaje||S.pasaje||"";
@@ -332,13 +337,18 @@ function ESC(){const T=TXT();if(!T.length)return L.escenas;const b=LIBROS[S.bk-1
   return out;}
 const _lib={};async function libro(n){if(_lib[n])return _lib[n];try{const r=await fetch(`biblia/${n}.json`);if(!r.ok)return null;_lib[n]=await r.json();return _lib[n];}catch(e){return null;}}
 const EVA=["El clima del grupo","Cómo participamos","Cómo nos escuchamos","Lo que entendimos","Lo que me llevo"];
-const EVI=[["🌱","Semilla que crece"],["☀️","Sol"],["🌈","Arcoíris"],["⛅","Algunas nubes"],["🌧️","Lluvia"],["🧩","Piezas que encajan"],["🌉","Puente"],["🔥","Fuego"]];
+const EVI=[["🌱","Semilla que crece"],["☀️","Sol"],["🌈","Arcoíris"],["⛅","Algunas nubes"],["🌧️","Lluvia"],["🧩","Piezas que encajan"],["🌉","Puente"],["🔥","Fuego"],["⛈️","Tormenta"],["⚡","Rayo"],["🌪️","Tornado"],["🌋","Volcán"]];
 let evAsp=EVA[0];
 const CREDITO="Basado en el método LIBI (Laboratorio de Investigación Bíblica), Manual ESI 2026, Unión Adventista Española. Texto bíblico: Reina-Valera 1909 (dominio público).";
 let uid=Date.now(), pend=null;
 const item=t=>({id:++uid,t});
 const byId=(a,id)=>a.find(x=>x.id===id)||null;
-const verso=()=>byId(S.vs,S.vpick), pregunta=()=>byId(S.qs,S.qpick), frase=()=>byId(S.fr,S.fpick);
+const verso=()=>byId(S.vs,S.vpick), pregunta=()=>byId(S.qs,S.qpick), frase=()=>elegidas()[0];
+/* Frases del paso 5: se pueden destacar una o varias. Si no se destaca ninguna, valen todas las marcadas. */
+function elegidas(){const p=S.fpicks||[],a=S.fr.filter(f=>p.includes(f.id));return a.length?a:S.fr.slice();}
+const limpiaPicks=()=>{S.fpicks=(S.fpicks||[]).filter(id=>S.fr.some(f=>f.id===id));};
+/* El versículo elegido sigue a la vista en los pasos siguientes. Tocarlo lo despliega entero. */
+function versoBar(){const v=verso();if(!v)return "";const tx=textoVerso();return `<button type="button" class="vbar" aria-label="Nuestro versículo: tocar para verlo entero"><b>${BOOK} ${esc(refVerso())}</b>${tx?`<span>«${esc(tx)}»</span>`:""}</button>`;}
 function rango(){if(S.txt&&S.txt.length)return S.txt.map(x=>x.n);const m=/(\d+)\s*[:.,]\s*(\d+)\s*[-–a]+\s*(\d+)/.exec(pasaje());if(!m)return [];const a=+m[2],b=+m[3];if(b<a||b-a>60)return [];return Array.from({length:b-a+1},(_,i)=>a+i);}
 function textoVerso(){const v=verso();if(!v)return "";if(/^\d+$/.test(v.t)&&txtDe(v.t))return txtDe(v.t);if(L.clave){const m=/:(\d+)\s*$/.exec(L.clave.ref);if(m&&String(v.t).replace(/\D/g,"")===m[1])return L.clave.texto;}return S.vtext||"";}
 const refEl=()=>{const v=verso();if(!v)return "";return /^\d+$/.test(v.t)?"el versículo "+v.t:v.t;};
@@ -552,10 +562,10 @@ function analiza(){
   if(st===5){say="«De todo lo que hemos dicho, ¿qué frases son las más importantes?»";
     if(!S.fr.length)tips.push("Toca la primera y la última palabra de una frase para marcarla. Toca dos veces la misma palabra para marcar solo esa.");
     const sg=sugeridas();if(sg.length&&S.fr.length<2)tips.push("Subrayadas con puntos: frases donde aparecen las ideas que más se repiten. Son solo una sugerencia.");
-    if(S.fr.length>4)tips.push("Hay muchas frases marcadas. Quedaos con dos o tres antes de elegir una.");
-    if(S.fr.length&&!S.fpick)tips.push("Ahora elegid una: la que resume mejor lo descubierto. Será la base del último paso.");
-    if(S.fpick&&cw(frase().t).length>14)tips.push("La frase elegida es larga. Si podéis, acortadla a lo esencial.");}
-  if(st===6){say=`«Partimos de nuestra frase. Primero hablamos de nosotros como grupo; después, cada uno de sí mismo.»`;
+    if(S.fr.length>5)tips.push("Hay muchas frases marcadas. Destacad con «Elegir» las dos o tres más importantes.");
+    if(S.fr.length>1&&!S.fpicks.length)tips.push("Podéis destacar una o varias con «Elegir». Si no destacáis ninguna, todas pasan al paso siguiente.");
+    if(S.fpicks.length===1&&frase()&&cw(frase().t).length>14)tips.push("La frase elegida es larga. Si podéis, acortadla a lo esencial.");}
+  if(st===6){say=`«Partimos de nuestras frases. Primero hablamos de nosotros como grupo; después, cada uno de sí mismo.»`;
     const a=S.vida[0].length,b=S.vida[1].length;
     if(!a)tips.push("Empieza por el primer cuadro. Pide situaciones concretas: lugar y momento.");
     else if(a<4)tips.push(`Van ${a} en el primer cuadro. Busca variedad: casa, cole, iglesia, amigos, barrio.`);
@@ -590,8 +600,8 @@ function kid(){
     if(na<4)return "¿Qué piensa alguien que todavía no ha hablado?";
     return "¡Cuántas ideas! Cuando queráis, marcamos las frases más importantes.";}
   if(st===5){if(!S.fr.length)return "De todo lo que habéis dicho, ¿qué frase os parece la más importante?";
-    if(!S.fpick)return "Ahora elegimos una sola frase: la que mejor resume lo descubierto.";
-    return `Nuestra frase es: ${frase().t}. ¿La llevamos a nuestra vida?`;}
+    if(S.fr.length>1&&!S.fpicks.length)return "Podéis destacar una o varias frases. ¡O seguir con todas!";
+    return elegidas().length>1?"Ya tenemos nuestras frases. ¿Las llevamos a nuestra vida?":`Nuestra frase es: ${frase().t}. ¿La llevamos a nuestra vida?`;}
   if(st===6){const a=S.vida[0].length,b=S.vida[1].length;
     if(!a)return `Con nuestra frase en mente: ${L.vida[0].titulo}`;
     if(a<3&&!b)return "¿Y en qué otro lugar? Pensad en casa, en el cole, con los amigos.";
@@ -669,7 +679,7 @@ function vPreguntas(){
 }
 function vRespuestas(){
   const q=pregunta();
-  return `<div class="eyebrow">Paso 4 · Intentamos responder</div>
+  return `<div class="eyebrow">Paso 4 · Intentamos responder</div>${versoBar()}
    <div class="q">${esc(q?q.t:"")}</div>
    ${addBox("fA","Escribe la respuesta tal como la dicen")}
    <div class="board" style="margin-top:8px">${S.ans.length?S.ans.map(a=>`<div class="card ${a.s?"s"+a.s:""}">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="ans" aria-label="Quitar">×</button><div class="sem" role="group" aria-label="Semáforo: ¿cómo de seguros estamos?">${[[1,"Seguros"],[2,"Alguna duda"],[3,"Muchas dudas"]].map(([n,l])=>`<button type="button" class="d d${n} ${a.s===n?"on":""}" data-sem="${a.id},${n}" aria-label="${l}" title="${l}"></button>`).join("")}<small>${a.s?["","Seguros","Alguna duda","Muchas dudas"][a.s]:"¿Seguros?"}</small></div></div>`).join(""):`<div class="empty">Quien modera no da su opinión: pregunta, escucha y apunta. Todos somos investigadores.</div>`}</div>
@@ -680,24 +690,24 @@ function vFrases(){
   const sg=new Set(sugeridas());
   const ans=S.ans.map(a=>{const ws=a.t.split(/\s+/);return `<div class="ans">${ws.map((w,i)=>{const f=S.fr.find(x=>x.a===a.id&&i>=x.from&&i<=x.to);const pd=pend&&pend.a===a.id&&pend.i===i;
     return `<span class="w ${f?"hl":""} ${pd?"pend":""} ${!f&&sg.has(a.id)?"sug":""}" data-a="${a.id}" data-i="${i}">${esc(w)}</span>`;}).join(" ")}</div>`;}).join("");
-  return `<div class="eyebrow">Paso 5 · Marcamos las frases importantes</div>
+  return `<div class="eyebrow">Paso 5 · Marcamos las frases importantes</div>${versoBar()}
    <div class="q" style="font-size:clamp(20px,2.6vw,34px)">${esc(pregunta()?pregunta().t:"")}</div>
    <p class="lead">Quien modera toca la primera y la última palabra de cada frase que el grupo considere importante.</p>
    ${ans||`<div class="empty">No hay respuestas todavía. Volved al paso 4.</div>`}
-   ${S.fr.length?`<h3 style="margin-top:16px">Frases marcadas: elegid una</h3><div class="board">${S.fr.map(f=>`<div class="card ${f.id===S.fpick?"win":""}">«${esc(f.t)}»<button class="x" data-del="${f.id}" data-k="fr" aria-label="Quitar">×</button><div class="vote"><button class="pick" data-pick="${f.id}" data-k="fr" style="margin-left:0">${f.id===S.fpick?"Elegida":"Elegir esta"}</button></div></div>`).join("")}</div>`:""}`+coach();
+   ${S.fr.length?`<h3 style="margin-top:16px">Frases marcadas: podéis destacar una o varias</h3><div class="board">${S.fr.map(f=>`<div class="card ${S.fpicks.includes(f.id)?"win":""}">«${esc(f.t)}»<button class="x" data-del="${f.id}" data-k="fr" aria-label="Quitar">×</button><div class="vote"><button class="pick" data-pick="${f.id}" data-k="fr" style="margin-left:0">${S.fpicks.includes(f.id)?"Elegida ✓":"Elegir"}</button></div></div>`).join("")}</div>`:""}`+coach();
 }
 function tituloVida(k){const b=L.vida[k];return b.titulo;}
 function vVida(){
-  const f=frase();
-  return `<div class="eyebrow">Paso 6 · Lo llevamos a nuestra vida</div>
-   ${f?`<div class="q">«${esc(f.t)}»</div>`:""}
+  const F=elegidas();
+  return `<div class="eyebrow">Paso 6 · Lo llevamos a nuestra vida</div>${versoBar()}
+   ${F.length===1?`<div class="q">«${esc(F[0].t)}»</div>`:F.length?`<div class="qs-fr">${F.map(f=>`<span>«${esc(f.t)}»</span>`).join("")}</div>`:""}
    <div class="cols">${L.vida.map((b,k)=>`<div><h3>${esc(tituloVida(k))}</h3>${b.pregunta?`<p style="font-size:clamp(15px,1.5vw,19px);color:var(--dim)">${esc(b.pregunta)}</p>`:""}${addBox("fV"+k,b.ejemplo)}
      <div class="board" style="grid-template-columns:1fr">${S.vida[k].map(a=>`<div class="card">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="v${k}" aria-label="Quitar">×</button></div>`).join("")}</div></div>`).join("")}</div>
    <details ${S.retos.length?"open":""}><summary>${esc(L.reto)} (compromiso de la semana)</summary><p style="font-size:clamp(15px,1.5vw,19px);color:var(--dim)">Algo pequeño y concreto. Sin nombres: «un compañero», «mi hermana», «un vecino».</p>${addBox("fR","…y lo haré así")}
      <div class="board">${S.retos.map(a=>`<div class="card s1">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="retos" aria-label="Quitar">×</button></div>`).join("")}</div></details>`+coach();
 }
 function resumen(){
-  return {dudas:S.ans.filter(a=>a.s===2||a.s===3).map(a=>a.t).concat((S.abiertas||[]).map(a=>a.t)),ev:Object.entries(S.ev||{}).map(([k,n])=>{const [a,i]=k.split("|");return `${a}: ${EVI[i][0]} ${EVI[i][1]}${n>1?" ×"+n:""}`;}),v:refVerso(),vt:textoVerso(),q:pregunta()?pregunta().t:"",f:frase()?frase().t:"",fr:S.fr.filter(x=>x.id!==S.fpick).map(x=>x.t),ans:S.ans.map(a=>a.t),
+  return {dudas:S.ans.filter(a=>a.s===2||a.s===3).map(a=>a.t).concat((S.abiertas||[]).map(a=>a.t)),ev:Object.entries(S.ev||{}).map(([k,n])=>{const [a,i]=k.split("|");return `${a}: ${EVI[i][0]} ${EVI[i][1]}${n>1?" ×"+n:""}`;}),v:refVerso(),vt:textoVerso(),q:pregunta()?pregunta().t:"",f:elegidas().map(x=>x.t).join(" · "),fs:elegidas().map(x=>x.t),fr:S.fr.filter(x=>!elegidas().includes(x)).map(x=>x.t),ans:S.ans.map(a=>a.t),
     otras:S.qs.filter(x=>x.id!==S.qpick).map(x=>x.t),vida:S.vida.map(v=>v.map(a=>a.t)),retos:S.retos.map(a=>a.t)};
 }
 function evalHTML(){return `<h2>¿Cómo lo hemos vivido?</h2>
@@ -716,7 +726,7 @@ function vCierre(){
       <div class="pz-main"${R.q?' data-b="q"':""}><div class="pz-ref">Nuestro LIBI${numero?` · Lección ${numero}`:""}${pasaje()?` · ${esc(pasaje())}`:""}</div>
       <h2>${esc(R.q||titulo)}</h2>
       ${R.v?`<p class="pz-texto"><b>${esc(R.v)}</b>${R.vt?` «${esc(R.vt)}»`:""}</p>`:""}</div>
-      ${R.f?`<p class="pz-frase" data-b="f"><small>Nuestra frase</small>«${esc(R.f)}»</p>`:""}
+      ${R.f?`<p class="pz-frase${R.fs.length>1?" varias":""}" data-b="f"><small>${R.fs.length>1?"Nuestras frases":"Nuestra frase"}</small>${R.fs.map(t=>`<span>«${esc(t)}»</span>`).join("")}</p>`:""}
     </header>
     <div class="pz-notas">
       ${nota("a","Otras frases importantes",R.fr,"fr",true)}
@@ -733,8 +743,8 @@ function vCierre(){
 function pzBloque(b){
   S.abiertas=S.abiertas||[];const nuevo=t=>Object.assign(item(t),{v:0}),fuera=(a,x)=>{const i=a.indexOf(x);if(i>=0)a.splice(i,1);};
   if(b==="q"){const q=pregunta();return q&&{t:"Nuestra pregunta",ph:"",its:[q],fijo:true};}
-  if(b==="f"){const f=frase();return f&&{t:"Nuestra frase",ph:"",its:[f],fijo:true};}
-  if(b==="fr")return {t:"Otras frases importantes",ph:"Otra frase importante…",its:S.fr.filter(x=>x.id!==S.fpick),add:t=>S.fr.push(nuevo(t)),del:x=>fuera(S.fr,x)};
+  if(b==="f"){const F=elegidas();return F.length?{t:F.length>1?"Nuestras frases":"Nuestra frase",ph:"",its:F,fijo:true}:null;}
+  if(b==="fr")return {t:"Otras frases importantes",ph:"Otra frase importante…",its:S.fr.filter(x=>!elegidas().includes(x)),add:t=>{if(!S.fpicks.length)S.fpicks=S.fr.map(f=>f.id);S.fr.push(nuevo(t));},del:x=>{fuera(S.fr,x);limpiaPicks();}};
   if(b==="v0"||b==="v1"){const k=+b[1];if(!L.vida[k])return null;return {t:tituloVida(k),ph:"Añadir…",its:S.vida[k],add:t=>S.vida[k].push(nuevo(t)),del:x=>fuera(S.vida[k],x)};}
   if(b==="retos")return {t:L.reto,ph:"Otro compromiso…",its:S.retos,add:t=>S.retos.push(nuevo(t)),del:x=>fuera(S.retos,x)};
   if(b==="qs")return {t:"Preguntas que guardamos",ph:"Otra pregunta para guardar…",its:S.qs.filter(x=>x.id!==S.qpick),add:t=>S.qs.push(nuevo(t)),del:x=>fuera(S.qs,x)};
@@ -773,12 +783,12 @@ function ajustaPizarra(){const b=$("#pizarra");if(!b)return;const pon=z=>b.style
 addEventListener("resize",()=>{clearTimeout(ajustaPizarra.t);ajustaPizarra.t=setTimeout(ajustaPizarra,120);});
 function textoResumen(){
   const R=resumen(),sec=(t,a)=>a.length?`\n*${t}*\n${a.map(x=>"• "+x).join("\n")}\n`:"";
-  return `*LIBI${numero?` · Lección ${numero}`:""} · ${titulo}*${pasaje()?`\n${pasaje()}`:""}\n${R.v?`\nNuestro texto: ${R.v}\n`:""}${R.q?`Pregunta: ${R.q}\n`:""}${R.f?`Nuestra frase: «${R.f}»\n`:""}`+sec("Otras frases importantes",R.fr)+L.vida.map((b,k)=>sec(tituloVida(k),R.vida[k])).join("")+sec(L.reto,R.retos)+sec("Todas las respuestas",R.ans)+sec("Preguntas que guardamos",R.otras)+sec("Seguimos investigando",R.dudas)+sec("Cómo lo hemos vivido",R.ev)+"\n_"+CREDITO+"_";
+  return `*LIBI${numero?` · Lección ${numero}`:""} · ${titulo}*${pasaje()?`\n${pasaje()}`:""}\n${R.v?`\nNuestro texto: ${R.v}\n`:""}${R.q?`Pregunta: ${R.q}\n`:""}${R.f?`${R.fs.length>1?"Nuestras frases":"Nuestra frase"}: ${R.fs.map(t=>"«"+t+"»").join(" · ")}\n`:""}`+sec("Otras frases importantes",R.fr)+L.vida.map((b,k)=>sec(tituloVida(k),R.vida[k])).join("")+sec(L.reto,R.retos)+sec("Todas las respuestas",R.ans)+sec("Preguntas que guardamos",R.otras)+sec("Seguimos investigando",R.dudas)+sec("Cómo lo hemos vivido",R.ev)+"\n_"+CREDITO+"_";
 }
 
 /* ---------- pintar ---------- */
 const VIEWS=[vPortada,vLeer,vTexto,vPreguntas,vRespuestas,vFrases,vVida,vCierre];
-const falta=n=>n>2&&!verso()?2:n>3&&!pregunta()?3:n>4&&!S.ans.length?4:n>5&&!frase()?5:0;
+const falta=n=>n>2&&!verso()?2:n>3&&!pregunta()?3:n>4&&!S.ans.length?4:n>5&&!S.fr.length?5:0;
 function render(keep){
   save();const p=$("#panel"),top=p.scrollTop;tmStop();
   p.classList.toggle("cierre",S.step===7);p.innerHTML=VIEWS[S.step]();if(!keep){p.style.animation="none";void p.offsetWidth;p.style.animation="";p.scrollTop=0;}else p.scrollTop=top;
@@ -863,6 +873,7 @@ function editar(k,id){const it=byId(LISTA(k),id);if(!it)return;
   const a=$("#eTxt");a.value=it.t;setTimeout(()=>{try{a.focus();a.setSelectionRange(a.value.length,a.value.length);}catch(e){}},30);
   const ok=()=>{const v=a.value.replace(/\s+/g," ").trim();if(!v){toast("Escribe algo, o cancela");return;}it.t=v;cov();tone("add");save();render(true);toast("Corregido");};
   $("#eOk").onclick=ok;$("#eNo").onclick=cov;a.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ok();}else if(e.key==="Escape"){cov();}e.stopPropagation();};}
+document.addEventListener("click",e=>{const b=e.target.closest(".vbar");if(b)b.classList.toggle("ab");});
 document.addEventListener("dblclick",e=>{const c=tarjeta(e.target);if(c){e.preventDefault();editar(c.k,c.id);}});
 let _tap={t:0,k:"",id:0};
 document.addEventListener("touchend",e=>{const c=tarjeta(e.target);if(!c){_tap.t=0;return;}const now=Date.now();
@@ -883,17 +894,17 @@ document.addEventListener("click",e=>{
   if(t.dataset.asp){evAsp=t.dataset.asp;if($("#ov").classList.contains("on"))evalOv();else render(true);return;}
   audio();
   if(t.dataset.del){const id=+t.dataset.del,k=t.dataset.k,a=LISTA(k),i=a.findIndex(x=>x.id===id);if(i>=0)a.splice(i,1);
-    if(k==="vs"&&S.vpick===id)S.vpick=null;if(k==="qs"&&S.qpick===id)S.qpick=null;if(k==="fr"&&S.fpick===id)S.fpick=null;
-    if(k==="ans"){S.fr=S.fr.filter(f=>f.a!==id);if(!frase())S.fpick=null;}render(true);return;}
+    if(k==="vs"&&S.vpick===id)S.vpick=null;if(k==="qs"&&S.qpick===id)S.qpick=null;if(k==="fr")limpiaPicks();
+    if(k==="ans"){S.fr=S.fr.filter(f=>f.a!==id);limpiaPicks();}render(true);return;}
   if(t.dataset.v){const q=byId(LISTA(t.dataset.k),+t.dataset.id);q.v=Math.max(0,(q.v||0)+(+t.dataset.v));tone("vote");render(true);return;}
-  if(t.dataset.pick){const k=t.dataset.k,id=+t.dataset.pick;if(k==="vs")S.vpick=id;else if(k==="qs")S.qpick=id;else S.fpick=id;lightning();tone("win");render(true);return;}
+  if(t.dataset.pick){const k=t.dataset.k,id=+t.dataset.pick;if(k==="fr"){const i=S.fpicks.indexOf(id);if(i>=0){S.fpicks.splice(i,1);tone("tick");}else{S.fpicks.push(id);lightning();tone("win");}render(true);return;}if(k==="vs")S.vpick=id;else S.qpick=id;lightning();tone("win");render(true);return;}
   if(t.dataset.vn){const n=t.dataset.vn,i=S.vs.findIndex(x=>x.t===n);if(i>=0){if(S.vpick===S.vs[i].id)S.vpick=null;S.vs.splice(i,1);}else S.vs.push(Object.assign(item(n),{v:0}));tone("add");render(true);return;}
   if(t.dataset.merge){const [a,b]=t.dataset.merge.split(",").map(Number),A=byId(S.qs,a),B=byId(S.qs,b);if(A&&B){A.v=(A.v||0)+(B.v||0);S.qs=S.qs.filter(x=>x.id!==b);if(S.qpick===b)S.qpick=a;toast("Preguntas juntadas");}cov();render(true);return;}
   if(t.classList.contains("w")){const a=+t.dataset.a,i=+t.dataset.i,ex=S.fr.find(x=>x.a===a&&i>=x.from&&i<=x.to);
-    if(ex){S.fr=S.fr.filter(x=>x!==ex);if(S.fpick===ex.id)S.fpick=null;pend=null;tone("tick");render(true);return;}
+    if(ex){S.fr=S.fr.filter(x=>x!==ex);limpiaPicks();pend=null;tone("tick");render(true);return;}
     if(pend&&pend.a===a){const from=Math.min(pend.i,i),to=Math.max(pend.i,i),ws=byId(S.ans,a).t.split(/\s+/);
       S.fr=S.fr.filter(x=>!(x.a===a&&x.from<=to&&x.to>=from));
-      const f=Object.assign(item(ws.slice(from,to+1).join(" ").replace(/^[«"“(]+|[.,;:»"”)]+$/g,"")),{a,from,to});S.fr.push(f);if(!frase())S.fpick=null;if(S.fr.length===1)S.fpick=f.id;pend=null;tone("add");render(true);return;}
+      const f=Object.assign(item(ws.slice(from,to+1).join(" ").replace(/^[«"“(]+|[.,;:»"”)]+$/g,"")),{a,from,to});S.fr.push(f);limpiaPicks();pend=null;tone("add");render(true);return;}
     pend={a,i};tone("tick");render(true);}
 });
 document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;if(e.key==="ArrowRight"){const n=$("#next")||$("#go");if(n&&!n.disabled)n.click();}if(e.key==="ArrowLeft"){const p=$("#prev");if(p)p.click();}if(e.key==="Escape")cov();});

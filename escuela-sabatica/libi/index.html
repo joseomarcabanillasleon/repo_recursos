@@ -385,7 +385,10 @@ paintSnd();
 /* ---------- Lumi, el búho del laboratorio: habla con la clase ---------- */
 const LUMI='<svg class="lumi" viewBox="0 0 120 120" aria-hidden="true"><path d="M24 74q-10 14 2 26M96 74q10 14-2 26" fill="none" stroke="#2A1B10" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="68" rx="36" ry="40" fill="#8B5E3C" stroke="#2A1B10" stroke-width="4"/><path d="M28 40l6-22 16 14M92 40l-6-22-16 14" fill="#8B5E3C" stroke="#2A1B10" stroke-width="4" stroke-linejoin="round"/><ellipse cx="60" cy="82" rx="22" ry="23" fill="#F1E3C4"/><circle cx="45" cy="56" r="15" fill="#fff" stroke="#2A1B10" stroke-width="4"/><circle cx="75" cy="56" r="15" fill="#fff" stroke="#2A1B10" stroke-width="4"/><g class="eye"><circle cx="47" cy="57" r="7" fill="#2A1B10"/><circle cx="73" cy="57" r="7" fill="#2A1B10"/><circle cx="49" cy="54" r="2.4" fill="#fff"/><circle cx="75" cy="54" r="2.4" fill="#fff"/></g><path class="mouth" d="M53 66h14l-7 10z" fill="#F2A33A" stroke="#2A1B10" stroke-width="3" stroke-linejoin="round"/><path d="M48 107v7M72 107v7" stroke="#F2A33A" stroke-width="5" stroke-linecap="round"/></svg>';
 let voz=null,lastKid="";
-function eligeVoz(){try{const vs=speechSynthesis.getVoices();voz=vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null;}catch(e){}}
+function eligeVoz(){try{const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));
+  /* Preferimos las voces naturales del sistema; las básicas suenan a robot. */
+  const nota=v=>(/natural|neural|online|premium|enhanced|mejorada|siri/i.test(v.name)?50:0)+(/google/i.test(v.name)?30:0)+(/m[oó]nica|elvira|paulina|marisol|dalia|helena|laura|luc[ií]a/i.test(v.name)?15:0)+(/^es[-_]ES/i.test(v.lang)?10:0)+(/compact|espeak|eloquence|rocko|grandma|grandpa|flo|eddy|reed|sandy|shelley/i.test(v.name)?-60:0);
+  voz=vs.sort((a,b)=>nota(b)-nota(a))[0]||null;}catch(e){}}
 const HABLA="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 if(HABLA){eligeVoz();try{speechSynthesis.onvoiceschanged=eligeVoz;}catch(e){}}
 let gT=null,vozOn=true;try{vozOn=localStorage.getItem("libi-voz")!=="0";}catch(e){}
@@ -394,7 +397,7 @@ function gesto(on){document.querySelectorAll(".lumi").forEach(e=>e.classList.tog
 function revive(){if(!sndOn||!actx||document.hidden)return;try{if(actx.state!=="running")actx.resume();}catch(e){}try{if(mudo&&mudo.paused){const p=mudo.play();if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
 setInterval(()=>{let habla=false;try{habla=HABLA&&speechSynthesis.speaking;}catch(e){}if(!habla)revive();},1500);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)revive();});
-function di(t){if(!t||!sndOn||!vozOn||!HABLA)return;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[«»*]/g,"").replace(/…/g,"..."));u.lang=voz?voz.lang:"es-ES";if(voz)u.voice=voz;u.rate=.96;u.pitch=1.25;u.onstart=()=>gesto(true);u.onend=u.onerror=()=>{gesto(false);revive();setTimeout(revive,400);};speechSynthesis.speak(u);}catch(e){}}
+function di(t){if(!t||!sndOn||!vozOn||!HABLA)return;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[«»*]/g,"").replace(/…/g,"..."));u.lang=voz?voz.lang:"es-ES";if(voz)u.voice=voz;u.rate=1;u.pitch=1.08;u.onstart=()=>gesto(true);u.onend=u.onerror=()=>{gesto(false);revive();setTimeout(revive,400);};speechSynthesis.speak(u);}catch(e){}}
 let gloT=null;
 function globo(t){const g=$("#globo"),b=$("#lumiBtn"),f=$("#foot");clearTimeout(gloT);if(!t||!b){g.classList.remove("on");return;}
   g.querySelector("p").textContent=t;g.style.bottom=(innerHeight-f.getBoundingClientRect().top+16)+"px";g.classList.add("on");

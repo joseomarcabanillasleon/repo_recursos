@@ -339,7 +339,7 @@ let uid=Date.now(), pend=null;
 const item=t=>({id:++uid,t});
 const byId=(a,id)=>a.find(x=>x.id===id)||null;
 const verso=()=>byId(S.vs,S.vpick), pregunta=()=>byId(S.qs,S.qpick), frase=()=>byId(S.fr,S.fpick);
-function rango(){const m=/(\d+)\s*[:.,]\s*(\d+)\s*[-–a]+\s*(\d+)/.exec(pasaje());if(!m)return [];const a=+m[2],b=+m[3];if(b<a||b-a>60)return [];return Array.from({length:b-a+1},(_,i)=>a+i);}
+function rango(){if(S.txt&&S.txt.length)return S.txt.map(x=>x.n);const m=/(\d+)\s*[:.,]\s*(\d+)\s*[-–a]+\s*(\d+)/.exec(pasaje());if(!m)return [];const a=+m[2],b=+m[3];if(b<a||b-a>60)return [];return Array.from({length:b-a+1},(_,i)=>a+i);}
 function textoVerso(){const v=verso();if(!v)return "";if(/^\d+$/.test(v.t)&&txtDe(v.t))return txtDe(v.t);if(L.clave){const m=/:(\d+)\s*$/.exec(L.clave.ref);if(m&&String(v.t).replace(/\D/g,"")===m[1])return L.clave.texto;}return S.vtext||"";}
 const refEl=()=>{const v=verso();if(!v)return "";return /^\d+$/.test(v.t)?"el versículo "+v.t:v.t;};
 const refVerso=()=>{const v=verso();if(!v)return "";if(/^\d+$/.test(v.t))return S.bk&&S.cap?`${LIBROS[S.bk-1][0]} ${S.cap}:${v.t}`:"versículo "+v.t;return v.t;};
@@ -807,7 +807,10 @@ function go(n){const from=S.step;n=Math.max(0,Math.min(NSTEP,n));const f=falta(n
   S.step=n;pend=null;if(S.step!==from){S.ts=Date.now();if(S.step>from&&S.step<5)lightning();else if(S.step===NSTEP)tone("done");else tone("tick");}render();}
 function bind(){
   const on=(id,fn)=>{const e=$("#"+id);if(e)e.onclick=fn;};
-  on("go",()=>{audio();lastKid="";if(!S.t0)S.t0=Date.now();if(!(S.vs.length||S.qs.length))S.sc=0;go(1);});
+  on("go",async()=>{audio();lastKid="";
+    /* Si se eligió libro y capítulo pero no se pulsó «Preparar», lo preparamos aquí para que el texto y los números de versículo salgan. */
+    if(S.bk&&S.cap&&!(S.qs.length||S.ans.length)){const e=eleccion(),igual=TXT().length&&(!e.v2?S.pasaje.startsWith(`${LIBROS[S.bk-1][0]} ${S.cap}:`):S.pasaje===nombrePasaje(e.v1,e.v2));if(!igual&&!(await prepara()))return;}
+    if(!S.t0)S.t0=Date.now();if(!(S.vs.length||S.qs.length))S.sc=0;go(1);});
   on("wipe",confirmar);
   on("prev",()=>{if(S.step===1&&S.sc>0){S.sc--;render();}else go(S.step-1);});
   on("next",()=>{audio();if(S.step===1&&S.sc<ESC().length-1){S.sc++;tone("tick");render();}else go(S.step+1);});
@@ -827,10 +830,7 @@ function bind(){
    const pC=$("#pC");pC.onchange=()=>{S.cap=+pC.value||0;S.v1=S.v2=0;render(true);};
    $("#pV1").onchange=e=>{S.v1=+e.target.value||0;const v2=$("#pV2");if(+v2.value<S.v1){v2.value=S.v1;}};
    $("#pV2").onchange=e=>{S.v2=+e.target.value||0;};
-   $("#pOk").onclick=async()=>{audio();if((S.qs.length||S.ans.length)&&TXT().length&&!window._okCambio){ov(`<h2>¿Cambiar de pasaje?</h2><p>Se borran las preguntas y respuestas de esta sesión.</p><div class="row" style="margin-top:14px"><button class="btn main" id="oNo">No, seguir</button><button class="btn" id="oYes">Sí, cambiar</button></div>`);$("#oNo").onclick=cov;$("#oYes").onclick=()=>{const keep={bk:S.bk,cap:S.cap,v1:+$("#pV1").value||0,v2:+$("#pV2").value||0};S=JSON.parse(JSON.stringify(S0));Object.assign(S,keep);cov();window._okCambio=1;render(true);setTimeout(()=>{$("#pOk")&&$("#pOk").click();window._okCambio=0;},200);};return;}const v1=+$("#pV1").value||1,v2=Math.max(v1,+$("#pV2").value||v1);if(v2-v1>40){toast("Elegid como mucho 40 versículos");return;}
-     const d=await libro(S.bk);if(!d){toast("No se pudo cargar el texto");return;}const ch=d.c[S.cap-1]||[];
-     S.v1=v1;S.v2=v2;S.txt=[];for(let n=v1;n<=v2&&n<=ch.length;n++)S.txt.push({n,t:ch[n-1]});
-     S.pasaje=`${LIBROS[S.bk-1][0]} ${S.cap}:${v1}${v2>v1?"-"+v2:""}`;S.sc=0;S.rev={};S.vs=[];S.vpick=null;tone("add");render(true);toast("Pasaje preparado");};
+   $("#pOk").onclick=async()=>{audio();if((S.qs.length||S.ans.length)&&TXT().length&&!window._okCambio){ov(`<h2>¿Cambiar de pasaje?</h2><p>Se borran las preguntas y respuestas de esta sesión.</p><div class="row" style="margin-top:14px"><button class="btn main" id="oNo">No, seguir</button><button class="btn" id="oYes">Sí, cambiar</button></div>`);$("#oNo").onclick=cov;$("#oYes").onclick=()=>{const keep={bk:S.bk,cap:S.cap,v1:+$("#pV1").value||0,v2:+$("#pV2").value||0};S=JSON.parse(JSON.stringify(S0));Object.assign(S,keep);cov();window._okCambio=1;render(true);setTimeout(()=>{$("#pOk")&&$("#pOk").click();window._okCambio=0;},200);};return;}if(await prepara()){tone("add");render(true);toast("Pasaje preparado");}};
    if(S.cap)fillV();}
   const fv=$("#fVt");if(fv)fv.onsubmit=e=>{e.preventDefault();S.vtext=fv.querySelector("input").value.trim();render(true);};
   const o=$("#otra");if(o)o.onchange=()=>{location.search=o.value==="libre"?"?libre":o.value?"?fecha="+o.value:"";};
@@ -848,6 +848,13 @@ function confirmar(){
 }
 function ov(html){$("#ov").innerHTML=`<div class="panel" style="width:min(560px,100%)">${html}</div>`;$("#ov").classList.add("on");}
 function cov(){$("#ov").classList.remove("on");}
+/* Carga en pantalla el pasaje elegido en la portada. Devuelve false si no se pudo. */
+function eleccion(){const a=$("#pV1"),b=$("#pV2"),v1=(a&&+a.value)||S.v1||1,v2=(b&&+b.value)||S.v2||0;return {v1,v2:v2?Math.max(v1,v2):0};}
+const nombrePasaje=(v1,v2)=>`${LIBROS[S.bk-1][0]} ${S.cap}:${v1}${v2>v1?"-"+v2:""}`;
+async function prepara(){if(!S.bk||!S.cap)return false;const d=await libro(S.bk);if(!d){toast("No se pudo cargar el texto. Revisa la conexión.");return false;}const ch=d.c[S.cap-1]||[];
+  let {v1,v2}=eleccion();v1=Math.min(v1,ch.length||1);if(!v2)v2=Math.min(ch.length,v1+11);v2=Math.min(v2,ch.length);if(v2-v1>40){toast("Elegid como mucho 40 versículos");return false;}
+  S.v1=v1;S.v2=v2;S.txt=[];for(let n=v1;n<=v2;n++)S.txt.push({n,t:ch[n-1]});
+  S.pasaje=nombrePasaje(v1,v2);S.sc=0;S.rev={};S.vs=[];S.vpick=null;S.vtext="";return true;}
 /* Corregir un texto ya escrito: doble clic, o doble toque en tableta. */
 const EDITA={qs:"la pregunta",ans:"la respuesta",v0:"el texto",v1:"el texto",retos:"el compromiso"};
 function tarjeta(el){if(!el||el.closest("button,input,textarea,select,a,.w"))return null;const c=el.closest(".card"),x=c&&c.querySelector(".x[data-del]");if(!x||!EDITA[x.dataset.k])return null;return {k:x.dataset.k,id:+x.dataset.del};}

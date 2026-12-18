@@ -41,7 +41,7 @@ a.modo:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
 .cred{color:var(--dim);font-size:13px;line-height:1.45;max-width:720px;margin:8px auto 0}
 
 /* Pantalla */
-.es-pantalla{overflow:hidden}.es-pantalla #app{height:100vh;height:100dvh}
+.es-pantalla{overflow:hidden}.es-pantalla #app{height:100vh;height:100dvh;min-height:0}
 .cab{position:relative;display:flex;align-items:center;gap:2vmin;padding:1.6vmin 2.4vmin;font-size:clamp(12px,2vmin,24px)}
 .marca{font-family:var(--disp);font-weight:800;color:var(--oro);white-space:nowrap}.ronda{color:var(--dim);font-weight:700;white-space:nowrap}
 .chips{margin-left:auto;display:flex;gap:1vmin;flex-wrap:wrap;justify-content:flex-end}
@@ -81,7 +81,7 @@ a.modo:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
 .fallo{margin-top:2.4vmin;border-radius:2.6vmin;padding:1.6vmin 3vmin;display:flex;align-items:center;gap:3vmin;font-size:clamp(14px,2.8vmin,36px);background:rgba(255,255,255,.1);border:.3vmin solid rgba(255,255,255,.25);animation:entra .4s both}
 .fallo b{font-family:var(--disp);font-size:1.5em;white-space:nowrap}.fallo.bien b{color:#7CF0B2}.fallo.mal b{color:#FFB3A1}.fallo em{color:var(--oro);font-style:normal;font-weight:800;white-space:nowrap}
 .barras{display:grid;gap:2.2vmin;width:min(100%,150vmin);margin:4vmin auto 0}
-.barra{display:grid;grid-template-columns:34vmin 1fr 16vmin;align-items:center;gap:2vmin;font-size:clamp(16px,4vmin,50px);font-weight:800;text-align:left}
+.barra{display:grid;grid-template-columns:34vmin 1fr 20vmin;align-items:center;gap:2vmin;font-size:clamp(16px,4vmin,50px);font-weight:800;text-align:left}
 .b-r{height:6.4vmin;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}.b-r i{display:block;height:100%;background:var(--c);border-radius:99px;animation:crece 1s cubic-bezier(.2,.9,.3,1) both}
 @keyframes crece{from{width:0!important}}.barra b{font-family:var(--disp);color:var(--c);text-align:right;font-size:1.2em}
 .cajones{display:flex;gap:2.4vmin;justify-content:center;align-items:flex-end;margin:3vmin 0 2vmin;height:44vmin}
@@ -92,6 +92,40 @@ a.modo:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
 .confeti{position:fixed;inset:0;pointer-events:none;overflow:hidden}.confeti i{position:absolute;top:-4vh;width:1.4vmin;height:2.2vmin;border-radius:.3vmin;animation:cae linear infinite}
 @keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
 
+#altavoz{position:fixed;left:50%;top:7.5vmin;transform:translateX(-50%);z-index:8;border:0;border-radius:99px;padding:.7em 1.4em;font-weight:800;font-size:clamp(15px,2.6vmin,30px);background:#FF6B6B;color:#fff;cursor:pointer;box-shadow:0 .6vmin 0 rgba(0,0,0,.3);animation:late 1.2s ease-in-out infinite}
+#altavoz.ok{background:rgba(255,255,255,.1);color:#7CF0B2;box-shadow:none;animation:none;font-size:clamp(11px,1.5vmin,18px);padding:.3em .9em;left:auto;right:1.2vmin;top:auto;bottom:1.2vmin;transform:none;opacity:.7}
+.es-solo #altavoz.ok{bottom:140px}
+@keyframes late{50%{transform:translateX(-50%) scale(1.06)}}
+/* El camino de los pastores: franja fija abajo, la escena avanza con cada pregunta */
+:root{--p:0;--alto:22vh;--pie:0px}
+#camino{position:fixed;left:0;right:0;bottom:var(--pie);height:var(--alto);display:none;pointer-events:none;z-index:2}
+.con-camino #camino{display:block}.con-camino.es-pantalla #app{height:calc(100vh - var(--alto) - var(--pie));height:calc(100dvh - var(--alto) - var(--pie))}
+.con-camino .colinas{display:none}
+#gloria{position:fixed;inset:0;z-index:-1;opacity:0;transition:opacity 3s,background 3s;background:radial-gradient(60% 50% at 50% 0%,rgba(255,226,150,.0),transparent)}
+body[data-etapa="1"] #gloria{opacity:1;background:radial-gradient(70% 60% at 50% -5%,rgba(255,232,160,.42),rgba(255,201,74,.12) 45%,transparent 70%)}
+body[data-etapa="2"] #gloria{opacity:1;background:radial-gradient(60% 70% at 90% 100%,rgba(120,150,255,.25),transparent 70%)}
+body[data-etapa="3"] #gloria{opacity:1;background:radial-gradient(55% 80% at 88% 100%,rgba(255,196,110,.5),rgba(255,160,90,.14) 50%,transparent 75%)}
+.con-camino .cielo .estrella{right:9%;top:auto;bottom:calc(var(--alto) + var(--pie) + 3vh);transform:scale(calc(.7 + var(--p)*1.5));transition:transform 2.5s ease}
+.suelo{position:absolute;inset:auto 0 0 0;height:78%;background:radial-gradient(90% 120% at 18% 100%,#16351F 58%,transparent 59%),radial-gradient(90% 130% at 70% 100%,#1B4226 60%,transparent 61%),linear-gradient(#143019,#0E2413);border-radius:50% 50% 0 0/26% 26% 0 0}
+.senda{position:absolute;left:3%;right:10%;bottom:16%;height:.5vh;background:repeating-linear-gradient(90deg,rgba(255,236,180,.55) 0 1.2vh,transparent 1.2vh 2.6vh);border-radius:9px}
+.hitos span{position:absolute;bottom:calc(16% - 1.3vh);width:3vh;height:3vh;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.6vh;background:#0B1437;color:var(--dim);border:.3vh solid rgba(255,236,180,.4);transition:.8s}
+.hitos span:nth-child(1){left:24%}.hitos span:nth-child(2){left:42%}.hitos span:nth-child(3){left:60%}.hitos span:nth-child(4){left:78%}
+.hitos span.on{background:var(--oro);color:#2a1c00;border-color:#fff}
+.establo{position:absolute;right:2.5%;bottom:10%;height:92%;aspect-ratio:200/150;filter:drop-shadow(0 0 3vh rgba(255,201,74,.45))}.establo svg,.pastores svg{width:100%;height:100%;display:block}
+.rebano{position:absolute;bottom:14%;left:calc(var(--p)*58%);width:26%;height:74%;display:flex;align-items:flex-end;justify-content:flex-end;gap:.4vw;transition:left 2.2s cubic-bezier(.4,.1,.3,1)}
+.pastores{height:100%;aspect-ratio:120/110;flex:none;animation:anda 1.2s ease-in-out infinite}
+@keyframes anda{50%{transform:translateY(-.5vh) rotate(-1.2deg)}}
+.ovejas{flex:1;min-width:0;display:flex;flex-wrap:wrap-reverse;justify-content:flex-end;align-content:flex-start;gap:.2vh .15vw;max-height:100%}
+.ovejas i{font-style:normal;font-size:3vh;line-height:1;border-bottom:.5vh solid var(--c);border-radius:.4vh;padding-bottom:.1vh;animation:bala 1.6s ease-in-out infinite}
+.ovejas i:nth-child(odd){animation-delay:.4s}.ovejas i.nueva{animation:llega .9s cubic-bezier(.2,1.4,.4,1) both,bala 1.6s ease-in-out .9s infinite}
+@keyframes bala{50%{transform:translateY(-.35vh)}}@keyframes llega{from{opacity:0;transform:translateY(-9vh) scale(2.2)}}
+.llegada .pastores{animation:none}
+.con-camino .pant{padding-bottom:1vmin}
+.con-camino .q-t{font-size:clamp(20px,4.8vmin,64px);margin:.6vmin 0 1.6vmin}.con-camino .q-top{min-height:9vmin}.con-camino .reloj{width:9vmin;height:9vmin}.con-camino .reloj b{font-size:4.2vmin}
+.con-camino .dibujo{font-size:clamp(40px,11vmin,150px)}.con-camino .ops{grid-auto-rows:minmax(0,1fr);gap:1.4vmin}.con-camino .op{font-size:clamp(16px,3.9vmin,52px);padding:1vmin 2.4vmin;min-height:0}.con-camino .fallo{margin-top:1.6vmin;padding:1vmin 2.4vmin}
+.con-camino .centro h1{font-size:clamp(36px,9vmin,120px)}.con-camino .turno .emo{font-size:19vmin}.con-camino .cajones{height:34vmin}.con-camino .barras{gap:1.5vmin;margin-top:2.5vmin}.con-camino .b-r{height:5vmin}
+.con-camino .confeti{bottom:var(--alto)}
+.es-solo{--pie:132px}
 /* Mando */
 .es-mando{background:#0B1437}.mando{position:relative;max-width:560px;margin:0 auto;padding:14px 14px 28px;display:flex;flex-direction:column;gap:12px}
 .mando h2{font-size:26px;margin-top:4px}
@@ -113,7 +147,7 @@ a.modo:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
 #aviso{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#fff;color:#14183a;font-weight:800;padding:10px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:92vw;text-align:center}#aviso.on{opacity:1;transform:translate(-50%,0)}
 
 /* Todo en una pantalla: panel de control abajo */
-.es-solo #app{height:calc(100vh - 132px);height:calc(100dvh - 132px)}
+.es-solo:not(.con-camino) #app{height:calc(100vh - 132px);height:calc(100dvh - 132px)}
 .barra-solo{position:fixed;left:0;right:0;bottom:0;height:132px;max-width:none;margin:0;padding:8px 12px;background:#070D26;border-top:1px solid rgba(255,255,255,.18);flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;overflow:auto;z-index:5}
 .barra-solo h2{font-size:18px;width:auto}.barra-solo .m-et,.barra-solo .m-nota,.barra-solo .m-cred,.barra-solo .m-q .m-ref{display:none}
 .barra-solo .m-btn{width:auto;min-height:48px;padding:8px 18px;font-size:16px;box-shadow:none}.barra-solo .m-dos{display:flex}.barra-solo .m-q{padding:6px 12px;max-width:46vw}.barra-solo .m-q p{font-size:14px;margin:0}
@@ -126,6 +160,6 @@ a.modo:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
 <body>
 <div id="app"></div>
 <noscript>Este concurso necesita JavaScript.</noscript>
-<script type="module" src="app.js?v=1"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

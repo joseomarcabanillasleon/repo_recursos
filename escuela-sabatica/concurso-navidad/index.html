@@ -129,6 +129,9 @@ body[data-fase="podio"] #velo,body[data-fase="marcador"] #velo{background:linear
 .fallo{background:rgba(6,10,30,.72)}
 #sinmando{position:fixed;left:1.4vmin;bottom:calc(var(--pie) + 1.2vmin);z-index:6;background:rgba(6,10,30,.88);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:.5em 1.1em;font-size:clamp(12px,1.9vmin,22px);font-weight:700;color:var(--dim);display:none}#sinmando.on{display:block}#sinmando b{color:#fff;letter-spacing:.14em;font-family:var(--disp)}
 .volver{display:block;margin-top:10px;width:100%;padding:12px;border-radius:14px;background:#7CF0B2;color:#0b2a1a;font-weight:800;text-decoration:none}
+.elige{display:flex;gap:3vmin;justify-content:center;flex-wrap:wrap;margin-top:5vmin}
+.e-btn{border:.3vmin solid rgba(255,255,255,.4);background:rgba(6,10,30,.7);color:var(--tinta);border-radius:3vmin;padding:2.4vmin 4vmin;font-weight:800;font-size:clamp(18px,3.6vmin,44px);cursor:pointer;min-width:38vmin}
+.e-btn.main{background:var(--oro);color:#2a1c00;border-color:var(--oro);box-shadow:0 .8vmin 0 #b58300}.e-btn small{display:block;font-weight:600;font-size:.5em;opacity:.8;margin-top:.4em}
 /* Mando */
 .es-mando{background:#0B1437}.mando{position:relative;max-width:560px;margin:0 auto;padding:14px 14px 28px;display:flex;flex-direction:column;gap:12px}
 .mando h2{font-size:26px;margin-top:4px}
@@ -163,6 +166,6 @@ body[data-fase="podio"] #velo,body[data-fase="marcador"] #velo{background:linear
 <body>
 <div id="app"></div>
 <noscript>Este concurso necesita JavaScript.</noscript>
-<script type="module" src="app.js?v=9"></script>
+<script type="module" src="app.js?v=11"></script>
 </body>
 </html>

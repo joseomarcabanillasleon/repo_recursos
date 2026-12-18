@@ -129,6 +129,11 @@
       if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length], true);
     });
   });
+  /* Los botones de la cabecera abren la pestaña correspondiente, sin salir de la página */
+  document.querySelectorAll("a[data-tab]").forEach((a) => a.addEventListener("click", (e) => {
+    const t = document.getElementById("tab-" + a.dataset.tab); if (!t) return;
+    e.preventDefault(); select(t); document.getElementById("semanas").scrollIntoView({ behavior: "smooth" });
+  }));
   const inicial = tabs.find((b) => "#" + b.id.replace("tab-", "") === location.hash);
   if (inicial) { select(inicial); document.getElementById("semanas").scrollIntoView(); }
 })();

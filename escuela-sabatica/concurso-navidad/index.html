@@ -106,6 +106,13 @@ body[data-fase="turno"] #velo,body[data-fase="inicio"] #velo{background:linear-g
 body[data-fase="podio"] #velo,body[data-fase="marcador"] #velo{background:linear-gradient(180deg,rgba(6,10,30,.68) 0%,rgba(6,10,30,.38) 55%,rgba(6,10,30,.66) 100%)}
 .es-pantalla #app{position:relative;z-index:1}.es-pantalla .cab,.es-pantalla .pant{text-shadow:0 .2vmin .8vmin rgba(0,0,0,.55)}
 .es-pantalla .op,.es-pantalla .chip,.es-pantalla .codigo b,.es-pantalla .q-clase,.es-pantalla .equipo,.es-pantalla .cajon{text-shadow:none}
+/* Presentación de la etapa: el vídeo solo, en primer plano */
+.es-pantalla #app,#camino,#velo{transition:opacity 1.2s ease}
+.cine.es-pantalla #app,.cine #camino,.cine #velo{opacity:0}
+#rotulo{position:fixed;left:0;right:0;bottom:var(--pie);z-index:3;padding:10vh 5vw 5vh;background:linear-gradient(180deg,transparent,rgba(6,10,30,.82));opacity:0;transition:opacity 1.2s ease;pointer-events:none;text-shadow:0 .3vmin 1vmin rgba(0,0,0,.7)}
+.cine #rotulo{opacity:1}
+#rotulo small{display:block;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);font-size:clamp(13px,2.2vmin,28px)}
+#rotulo b{display:block;font-family:var(--disp);font-weight:800;color:#fff;font-size:clamp(30px,8vmin,110px);line-height:1.05}
 /* Barra fina del camino */
 #camino{position:fixed;left:0;right:0;bottom:var(--pie);height:var(--alto);display:none;pointer-events:none;z-index:2;background:linear-gradient(180deg,transparent,rgba(6,10,30,.75))}
 .con-camino #camino{display:block}.con-camino.es-pantalla #app{height:calc(100vh - var(--alto) - var(--pie));height:calc(100dvh - var(--alto) - var(--pie))}
@@ -154,6 +161,6 @@ body[data-fase="podio"] #velo,body[data-fase="marcador"] #velo{background:linear
 <body>
 <div id="app"></div>
 <noscript>Este concurso necesita JavaScript.</noscript>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>

@@ -174,7 +174,7 @@ body.tv{background:radial-gradient(130% 100% at 50% 0%,#2c437a,#0d1428 70%);colo
 #tv .col .tower{width:100%;max-width:22vw;border-radius:2.4vh 2.4vh 1vh 1vh;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 45%,#000));box-shadow:0 2vh 6vh rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35);transition:height 1.6s cubic-bezier(.2,.9,.3,1);position:relative;min-height:6vh;display:flex;justify-content:center}
 #tv .col .tower::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 2vh,transparent 2vh 4vh)}
 #tv .col .em{width:14vh;height:14vh;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:9vh;position:absolute;top:-7vh;box-shadow:0 1vh 3vh rgba(0,0,0,.35);border:.8vh solid var(--c);z-index:2}
-#tv .col .name{margin-top:1.4vh;font-size:4vh;font-weight:900}
+#tv .col .name{margin-top:1.4vh;font-size:min(4vh,5vw);font-weight:900;line-height:1.1;height:2.2em;text-align:center;overflow:hidden;text-wrap:balance}
 #tv .col .burst{position:absolute;top:10%;font-size:8vh;font-weight:900;color:#7dffa8;text-shadow:0 0 30px rgba(80,255,150,.6);animation:burst 2.4s ease-out forwards;z-index:3}
 @keyframes burst{0%{transform:scale(.4);opacity:0}15%{transform:scale(1.15);opacity:1}100%{transform:translateY(-14vh);opacity:0}}
 #tv .foot{display:flex;justify-content:space-between;font-size:2vh;opacity:.65}
@@ -283,6 +283,6 @@ body.fam{min-height:100vh}
 <section id="tv" class="hide"></section>
 <section id="fam" class="hide"></section>
 <canvas id="fx"></canvas>
-<script type="module" src="./app.js?v=4"></script>
+<script type="module" src="./app.js?v=5"></script>
 </body>
 </html>

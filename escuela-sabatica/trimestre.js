@@ -258,3 +258,261 @@ window.SEMANAS = [
 ];
 
 window.LECCIONES_PENDIENTES = [];
+
+/* ===== 1.er trimestre 2027 · Año A ===== 
+   Lecciones: índice del folleto oficial «Mi Biblia, mi tesoro» 9 a 12 (Aula7activa). 
+   Misionero: «Misión Adventista: Niños», División Africana Centro-Occidental.
+   Aquí solo van títulos y enlaces a la fuente; los folletos no se suben a esta web.
+   La página cambia sola a este trimestre el domingo 27 de diciembre de 2026. */
+(function () {
+  var T2027_1 = {
+    titulo: "Mi Biblia, mi tesoro",
+    periodo: "1.er trimestre 2027",
+    grupo: "Menores · 9 a 12 años · Año A",
+    desde: "2027-01-02",
+    hasta: "2027-03-27",
+    descargas: {
+      lecciones: { archivo: "https://a7activa.blogspot.com/", formato: "PDF", peso: "", detalles: "Descárgalo en el blog de Aula7activa", fuente: "Aula7activa", portada: "../assets/img/es-lecciones.webp" },
+      mision:    { archivo: "https://www.adventistmission.org/", formato: "PDF", peso: "", detalles: "División Africana Centro-Occidental · se reparte en tu iglesia", fuente: "Misión Adventista", portada: "../assets/img/es-mision.webp" }
+    }
+  };
+  var S2027_1 = [
+  {
+    "semana": 1,
+    "fecha": "2027-01-02",
+    "leccion": {
+      "numero": 1,
+      "titulo": "¿Qué es la Biblia?",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Guinea Ecuatorial",
+      "titulo": "«Soy Conquistador fuerte y fiel»",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 2,
+    "fecha": "2027-01-09",
+    "leccion": {
+      "numero": 2,
+      "titulo": "¿Cómo es Dios?",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "Un Dios muy especial",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 3,
+    "fecha": "2027-01-16",
+    "leccion": {
+      "numero": 3,
+      "titulo": "Dios crea un nuevo mundo",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "Una vida transformada",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 4,
+    "fecha": "2027-01-23",
+    "leccion": {
+      "numero": 4,
+      "titulo": "Los primeros seres humanos",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "Conocer mejor a Jesús",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 5,
+    "fecha": "2027-01-30",
+    "leccion": {
+      "numero": 5,
+      "titulo": "El regalo especial de Dios",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "No hay por qué discutir",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 6,
+    "fecha": "2027-02-06",
+    "leccion": {
+      "numero": 6,
+      "titulo": "El primer engaño",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "Rescatados por una anciana",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 7,
+    "fecha": "2027-02-13",
+    "leccion": {
+      "numero": 7,
+      "titulo": "Dos hermanos muy distintos",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "Una invitación a la Escuela Bíblica de Vacaciones",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 8,
+    "fecha": "2027-02-20",
+    "leccion": {
+      "numero": 8,
+      "titulo": "Noé construye un barco",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "Dios responde las oraciones",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 9,
+    "fecha": "2027-02-27",
+    "leccion": {
+      "numero": 9,
+      "titulo": "Una promesa de colores",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "Un milagro de Dios",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 10,
+    "fecha": "2027-03-06",
+    "leccion": {
+      "numero": 10,
+      "titulo": "Constructores egoístas",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "«No necesito copiar»",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 11,
+    "fecha": "2027-03-13",
+    "leccion": {
+      "numero": 11,
+      "titulo": "Un viaje muy largo",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Costa de Marfil",
+      "titulo": "Orar por los problemas «pequeños»",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 12,
+    "fecha": "2027-03-20",
+    "leccion": {
+      "numero": 12,
+      "titulo": "De vuelta en Canaán",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "Cabo Verde",
+      "titulo": "Una escuela como en casa",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  },
+  {
+    "semana": 13,
+    "fecha": "2027-03-27",
+    "leccion": {
+      "numero": 13,
+      "titulo": "Ángeles al rescate",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    },
+    "mision": {
+      "pais": "13.er sábado",
+      "titulo": "Un lugar seguro",
+      "juego": null,
+      "juegoTitulo": "",
+      "juegoDesc": ""
+    }
+  }
+];
+  var h = new Date(), iso = h.getFullYear() + "-" + String(h.getMonth() + 1).padStart(2, "0") + "-" + String(h.getDate()).padStart(2, "0");
+  window.TRIMESTRES = { "2026-4": { T: window.TRIMESTRE, S: window.SEMANAS }, "2027-1": { T: T2027_1, S: S2027_1 } };
+  if (iso >= "2026-12-27" || /[?&]trimestre=2027-1/.test(location.search)) { window.TRIMESTRE = T2027_1; window.SEMANAS = S2027_1; window.LECCIONES_PENDIENTES = []; }
+})();

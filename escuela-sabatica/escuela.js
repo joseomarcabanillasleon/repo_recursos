@@ -46,21 +46,21 @@
       </div>
       <div class="today__grid">
         <div class="today__item today__item--mision">
-          <img src="${icono(actual.mision.juego)}" alt="" width="88" height="88">
+          ${actual.mision.juego ? `<img src="${icono(actual.mision.juego)}" alt="" width="88" height="88">` : `<span class="today__ico" aria-hidden="true">🌍</span>`}
           <div>
             <span class="kind">Misionero · ${esc(actual.mision.pais)}</span>
             <h3>${esc(actual.mision.titulo)}</h3>
-            <p>Juego: «${esc(actual.mision.juegoTitulo)}». ${esc(actual.mision.juegoDesc)}.</p>
-            <a class="btn btn--primary" href="juegos/${esc(actual.mision.juego)}/">Jugar la misión</a>
+            ${actual.mision.juego ? `<p>Juego: «${esc(actual.mision.juegoTitulo)}». ${esc(actual.mision.juegoDesc)}.</p>
+            <a class="btn btn--primary" href="juegos/${esc(actual.mision.juego)}/">Jugar la misión</a>` : `<p class="muted">${esc(actual.mision.nota || "Historia del folleto misionero infantil.")}</p>`}
           </div>
         </div>
         <div class="today__item today__item--leccion">
-          <img src="${icono(actual.leccion.juego)}" alt="" width="88" height="88">
+          ${actual.leccion.juego ? `<img src="${icono(actual.leccion.juego)}" alt="" width="88" height="88">` : `<span class="today__ico" aria-hidden="true">📖</span>`}
           <div>
             <span class="kind">Lección ${actual.leccion.numero}</span>
             <h3>${esc(actual.leccion.titulo)}</h3>
-            <p>Juego: «${esc(actual.leccion.juegoTitulo)}». ${esc(actual.leccion.juegoDesc)}.</p>
-            <a class="btn btn--primary" href="juegos/${esc(actual.leccion.juego)}/">Jugar la lección</a>
+            ${actual.leccion.juego ? `<p>Juego: «${esc(actual.leccion.juegoTitulo)}». ${esc(actual.leccion.juegoDesc)}.</p>
+            <a class="btn btn--primary" href="juegos/${esc(actual.leccion.juego)}/">Jugar la lección</a>` : `<p class="muted">${esc(actual.leccion.nota || "Lección del folleto de este trimestre.")}</p><a class="btn btn--primary" href="libi/">Estudiarla con LIBI</a>`}
             ${actual.fecha==="2026-12-05"?'<a class="btn" href="viaje-de-pablo/?proyeccion">Fondo para el barco (pantalla)</a> <a class="btn" href="viaje-de-pablo/?control">Mando del fondo</a>':""}
           </div>
         </div>
@@ -82,7 +82,7 @@
   };
   $("#dl-lecciones").innerHTML = dl(T.descargas.lecciones, `Libro de lecciones «${T.titulo}»`);
   $("#dl-misioneros").innerHTML = dl(T.descargas.mision, "Misión para niños · historias del trimestre")
-    + dl(T.descargas.presentacion, "Aventura misionera en Croacia (presentación)");
+    + (T.descargas.presentacion ? dl(T.descargas.presentacion, T.descargas.presentacion.titulo || "Aventura misionera en Croacia (presentación)") : "");
 
   /* Listas */
   const fecha = (w) => { const c = corta(w.fecha); return `<div class="week__date"><strong>${c.d} ${c.m}</strong>Semana ${w.semana}</div>`; };
@@ -96,20 +96,21 @@
     <li class="week ${estado(w)}">
       ${fecha(w)}
       <div class="week__main"><span class="tag">${esc(w.mision.pais)}</span>${marca(w)}<h3>${esc(w.mision.titulo)}</h3></div>
-      <a class="btn btn--ghost" href="juegos/${esc(w.mision.juego)}/">Juego ▶</a>
+      ${w.mision.juego ? `<a class="btn btn--ghost" href="juegos/${esc(w.mision.juego)}/">Juego ▶</a>` : ""}
     </li>`).join("");
   const celda = (j, tag) => `
       <a class="game-cell" href="juegos/${esc(j.juego)}/">
         <img src="${icono(j.juego)}" alt="" width="52" height="52" loading="lazy">
         <span><span class="tag">${esc(tag)}</span><strong>${esc(j.juegoTitulo)}</strong><small>${esc(j.juegoDesc)}</small></span>
       </a>`;
-  $("#list-juegos").innerHTML = W.map((w) => `
+  const conJuego = W.filter((w) => w.mision.juego || (w.leccion && (w.leccion.juego || w.leccion.extra)));
+  $("#list-juegos").innerHTML = conJuego.length ? conJuego.map((w) => `
     <li class="week ${estado(w)}">
       ${fecha(w)}
-      ${celda(w.mision, `Misión · ${w.mision.pais}`)}
+      ${w.mision.juego ? celda(w.mision, `Misión · ${w.mision.pais}`) : ""}
       ${w.leccion && w.leccion.juego ? celda(w.leccion, `Lección ${w.leccion.numero}`) : ""}
       ${w.leccion && w.leccion.extra ? celda(w.leccion.extra, "Juego extra") : ""}
-    </li>`).join("");
+    </li>`).join("") : `<li class="week"><div class="week__main"><h3>Los juegos de este trimestre están en preparación</h3><p class="muted">Mientras tanto puedes usar <a href="libi/">LIBI</a>, <a href="rapidez-biblica/">Rapidez bíblica</a> o los <a href="juegos/">juegos del trimestre anterior</a>.</p></div></li>`;
 
   /* Pestañas accesibles (flechas izquierda/derecha) */
   const tabs = [...document.querySelectorAll('[role="tab"]')];

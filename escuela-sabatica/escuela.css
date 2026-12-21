@@ -72,3 +72,5 @@
 @media (max-width: 760px) { .games-intro { grid-template-columns: 1fr; } }
 
 .source-note { font-size: 13px; color: var(--muted); margin: -12px 0 22px; max-width: 760px; }
+.today__ico { width: 88px; height: 88px; border-radius: 20px; display: grid; place-items: center; font-size: 46px; background: rgba(255,255,255,.55); }
+:root[data-theme="dark"] .today__ico { background: rgba(255,255,255,.08); }

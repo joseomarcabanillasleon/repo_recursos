@@ -123,6 +123,19 @@ button.chip:hover{background:rgba(244,239,227,.16)}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
 .card .x{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#5C6779;font-size:20px;line-height:1}
 .card .x:hover{background:rgba(0,0,0,.08)}
+.board.frs{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
+.card.fr{padding:14px 14px 12px 16px;border-left-color:var(--bolt)}.card.fr .frt{display:block;padding-right:34px;font-family:var(--disp);font-size:1.08em;line-height:1.2}
+.card.fr .frn{display:flex;flex-direction:column;gap:6px;margin-top:8px}.card.fr .frn:empty{display:none}
+.card.nt{background:#fff;box-shadow:none;border-left:5px solid #7FB8FF;border-radius:10px;padding:8px 36px 8px 10px;font-weight:600;font-size:.88em;animation:none}.card.nt .x{width:26px;height:26px;font-size:17px;right:4px;top:4px}
+.card.fr .add{margin:8px 0 0;gap:6px}.card.fr .add input{background:#fff;border:2px solid #D9D2C0;border-radius:12px;padding:9px 12px;font-size:.85em;font-weight:600}.card.fr .add .btn{padding:8px 12px;font-size:.8em;min-height:0}
+.card.fr .vote{margin-top:8px}.card.fr .vote .pick{background:transparent;color:#5C6779;border:1.5px solid #C9C1AE;font-size:13px;padding:0 10px}.card.fr.win .vote .pick{background:var(--bolt);color:var(--bolt-ink);border-color:var(--bolt)}
+.card.fr.win{transform:none}
+.qs-fr button{font-family:var(--disp);font-weight:800;color:var(--bolt);font-size:clamp(18px,2.2vw,30px);line-height:1.15;background:rgba(255,216,107,.1);border:1px solid rgba(255,216,107,.35);border-radius:.6em;padding:.2em .55em;text-align:left;cursor:pointer}
+.qs-fr button.on{background:var(--bolt);color:var(--bolt-ink);border-color:var(--bolt);box-shadow:0 0 0 .12em rgba(255,216,107,.35)}.qs-fr button.on small{color:var(--bolt-ink);opacity:.8}
+.vf-ayuda{margin:-.2em 0 .6em;color:var(--dim);font-size:clamp(14px,1.4vw,18px)}.vf-ayuda b{color:var(--bolt)}
+.vtag{display:block;margin-top:4px;font-size:.72em;font-weight:800;color:#8A6A12}
+.qs-fr span small,.qs-fr button small{display:block;font-family:"Manrope",system-ui,sans-serif;font-weight:600;font-size:.5em;line-height:1.3;color:var(--foam,#dfe8f5);margin-top:.25em}
+.pz-frase span em{display:block;font-family:"Manrope",system-ui,sans-serif;font-style:normal;font-weight:700;font-size:.55em;line-height:1.25;opacity:.8;margin-top:.15em}
 .card.s1{border-left-color:var(--ok)}.card.s2{border-left-color:var(--mid)}.card.s3{border-left-color:var(--no)}
 button.card{border-top:0;border-right:0;border-bottom:0;cursor:pointer;width:100%}
 .vote{display:flex;align-items:center;gap:8px;margin-top:10px}
@@ -323,7 +336,7 @@ if(semana)document.title=`LIBI · ${titulo}`;
 
 /* ---------- estado (solo en este dispositivo) ---------- */
 const KEY="libi3-libre";
-const S0={step:0,sc:0,pasaje:"",bk:0,cap:0,v1:0,v2:0,txt:[],vs:[],vpick:null,vtext:"",qs:[],qpick:null,ans:[],fr:[],fpick:null,fpicks:[],vida:[[],[]],retos:[],rev:{},t0:0,ts:0,ev:{},abiertas:[]};
+const S0={step:0,sc:0,pasaje:"",bk:0,cap:0,v1:0,v2:0,txt:[],vs:[],vpick:null,vtext:"",qs:[],qpick:null,ans:[],fr:[],fpick:null,fpicks:[],vf:null,vida:[[],[]],retos:[],rev:{},t0:0,ts:0,ev:{},abiertas:[]};
 let S;try{S=Object.assign(JSON.parse(JSON.stringify(S0)),JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=JSON.parse(JSON.stringify(S0));}if(!S.ev||typeof S.ev!=="object")S.ev={};if(!Array.isArray(S.txt))S.txt=[];if(!Array.isArray(S.fpicks))S.fpicks=[];if(S.fpick){if(!S.fpicks.includes(S.fpick))S.fpicks.push(S.fpick);S.fpick=null;}
 if(!Array.isArray(S.vida)||S.vida.length<2)S.vida=[[],[]];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -562,8 +575,9 @@ function analiza(){
   if(st===5){say="«De todo lo que hemos dicho, ¿qué frases son las más importantes?»";
     if(!S.fr.length)tips.push("Toca la primera y la última palabra de una frase para marcarla. Toca dos veces la misma palabra para marcar solo esa.");
     const sg=sugeridas();if(sg.length&&S.fr.length<2)tips.push("Subrayadas con puntos: frases donde aparecen las ideas que más se repiten. Son solo una sugerencia.");
-    if(S.fr.length>5)tips.push("Hay muchas frases marcadas. Destacad con «Elegir» las dos o tres más importantes.");
-    if(S.fr.length>1&&!S.fpicks.length)tips.push("Podéis destacar una o varias con «Elegir». Si no destacáis ninguna, todas pasan al paso siguiente.");
+    if(S.fr.length&&!S.fr.some(f=>(f.n||[]).length))tips.push("Debajo de cada frase hay un cuadro: haced una pregunta sobre ella («¿cuándo nos pasa esto?», «¿quiénes son?») y apuntad lo que responde el grupo.");
+    if(S.fr.length>5)tips.push("Hay muchas frases marcadas. Destacad con «Destacar» las dos o tres más importantes.");
+    if(S.fr.length>1&&!S.fpicks.length)tips.push("No hace falta quedarse con una sola frase: todas pasan al paso siguiente. Si queréis, destacad alguna con «Destacar».");
     if(S.fpicks.length===1&&frase()&&cw(frase().t).length>14)tips.push("La frase elegida es larga. Si podéis, acortadla a lo esencial.");}
   if(st===6){say=`«Partimos de nuestras frases. Primero hablamos de nosotros como grupo; después, cada uno de sí mismo.»`;
     const a=S.vida[0].length,b=S.vida[1].length;
@@ -600,7 +614,7 @@ function kid(){
     if(na<4)return "¿Qué piensa alguien que todavía no ha hablado?";
     return "¡Cuántas ideas! Cuando queráis, marcamos las frases más importantes.";}
   if(st===5){if(!S.fr.length)return "De todo lo que habéis dicho, ¿qué frase os parece la más importante?";
-    if(S.fr.length>1&&!S.fpicks.length)return "Podéis destacar una o varias frases. ¡O seguir con todas!";
+    if(S.fr.length&&!S.fr.some(f=>(f.n||[]).length))return "Elegid una frase y preguntad al grupo sobre ella. Yo apunto lo que digáis.";
     return elegidas().length>1?"Ya tenemos nuestras frases. ¿Las llevamos a nuestra vida?":`Nuestra frase es: ${frase().t}. ¿La llevamos a nuestra vida?`;}
   if(st===6){const a=S.vida[0].length,b=S.vida[1].length;
     if(!a)return `Con nuestra frase en mente: ${L.vida[0].titulo}`;
@@ -694,21 +708,24 @@ function vFrases(){
    <div class="q" style="font-size:clamp(20px,2.6vw,34px)">${esc(pregunta()?pregunta().t:"")}</div>
    <p class="lead">Quien modera toca la primera y la última palabra de cada frase que el grupo considere importante.</p>
    ${ans||`<div class="empty">No hay respuestas todavía. Volved al paso 4.</div>`}
-   ${S.fr.length?`<h3 style="margin-top:16px">Frases marcadas: podéis destacar una o varias</h3><div class="board">${S.fr.map(f=>`<div class="card ${S.fpicks.includes(f.id)?"win":""}">«${esc(f.t)}»<button class="x" data-del="${f.id}" data-k="fr" aria-label="Quitar">×</button><div class="vote"><button class="pick" data-pick="${f.id}" data-k="fr" style="margin-left:0">${S.fpicks.includes(f.id)?"Elegida ✓":"Elegir"}</button></div></div>`).join("")}</div>`:""}`+coach();
+   ${S.fr.length?`<h3 style="margin-top:16px">Nuestras frases: preguntad sobre cada una y apuntad lo que dice el grupo</h3><div class="board frs">${S.fr.map(f=>`<div class="card fr ${S.fpicks.includes(f.id)?"win":""}"><b class="frt">«${esc(f.t)}»</b><button class="x" data-del="${f.id}" data-k="fr" aria-label="Quitar la frase">×</button>
+     <div class="frn">${(f.n||[]).map(n=>`<div class="card nt">${esc(n.t)}<button class="x" data-del="${n.id}" data-k="n${f.id}" aria-label="Quitar">×</button></div>`).join("")}</div>
+     ${addBox("fN"+f.id,"¿Qué dice el grupo sobre esto?")}
+     <div class="vote"><button class="pick" data-pick="${f.id}" data-k="fr" style="margin-left:0">${S.fpicks.includes(f.id)?"★ Destacada":"☆ Destacar"}</button></div></div>`).join("")}</div>`:""}`+coach();
 }
 function tituloVida(k){const b=L.vida[k];return b.titulo;}
 function vVida(){
   const F=elegidas();
   return `<div class="eyebrow">Paso 6 · Lo llevamos a nuestra vida</div>${versoBar()}
-   ${F.length===1?`<div class="q">«${esc(F[0].t)}»</div>`:F.length?`<div class="qs-fr">${F.map(f=>`<span>«${esc(f.t)}»</span>`).join("")}</div>`:""}
+   ${F.length===1&&!(F[0].n||[]).length?`<div class="q">«${esc(F[0].t)}»</div>`:F.length?`<div class="qs-fr">${F.map(f=>`<${F.length>1?`button type="button" data-vf="${f.id}" aria-pressed="${S.vf===f.id}"`:"span"} class="${F.length>1&&S.vf===f.id?"on":""}">«${esc(f.t)}»${(f.n||[]).length?`<small>${f.n.map(n=>esc(n.t)).join(" · ")}</small>`:""}</${F.length>1?"button":"span"}>`).join("")}</div>${F.length>1?`<p class="vf-ayuda">${S.vf&&byId(S.fr,S.vf)?`Hablamos de <b>«${esc(byId(S.fr,S.vf).t)}»</b>: lo que añadáis queda unido a esa frase. Tocadla otra vez para soltarla.`:"Tocad una frase para hablar de ella: lo que añadáis quedará unido a esa frase."}</p>`:""}`:""}
    <div class="cols">${L.vida.map((b,k)=>`<div><h3>${esc(tituloVida(k))}</h3>${b.pregunta?`<p style="font-size:clamp(15px,1.5vw,19px);color:var(--dim)">${esc(b.pregunta)}</p>`:""}${addBox("fV"+k,b.ejemplo)}
-     <div class="board" style="grid-template-columns:1fr">${S.vida[k].map(a=>`<div class="card">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="v${k}" aria-label="Quitar">×</button></div>`).join("")}</div></div>`).join("")}</div>
+     <div class="board" style="grid-template-columns:1fr">${S.vida[k].map(a=>`<div class="card">${esc(a.t)}${a.f&&byId(S.fr,a.f)?`<small class="vtag">«${esc(byId(S.fr,a.f).t)}»</small>`:""}<button class="x" data-del="${a.id}" data-k="v${k}" aria-label="Quitar">×</button></div>`).join("")}</div></div>`).join("")}</div>
    <details ${S.retos.length?"open":""}><summary>${esc(L.reto)} (compromiso de la semana)</summary><p style="font-size:clamp(15px,1.5vw,19px);color:var(--dim)">Algo pequeño y concreto. Sin nombres: «un compañero», «mi hermana», «un vecino».</p>${addBox("fR","…y lo haré así")}
      <div class="board">${S.retos.map(a=>`<div class="card s1">${esc(a.t)}<button class="x" data-del="${a.id}" data-k="retos" aria-label="Quitar">×</button></div>`).join("")}</div></details>`+coach();
 }
 function resumen(){
-  return {dudas:S.ans.filter(a=>a.s===2||a.s===3).map(a=>a.t).concat((S.abiertas||[]).map(a=>a.t)),ev:Object.entries(S.ev||{}).map(([k,n])=>{const [a,i]=k.split("|");return `${a}: ${EVI[i][0]} ${EVI[i][1]}${n>1?" ×"+n:""}`;}),v:refVerso(),vt:textoVerso(),q:pregunta()?pregunta().t:"",f:elegidas().map(x=>x.t).join(" · "),fs:elegidas().map(x=>x.t),fr:S.fr.filter(x=>!elegidas().includes(x)).map(x=>x.t),ans:S.ans.map(a=>a.t),
-    otras:S.qs.filter(x=>x.id!==S.qpick).map(x=>x.t),vida:S.vida.map(v=>v.map(a=>a.t)),retos:S.retos.map(a=>a.t)};
+  return {dudas:S.ans.filter(a=>a.s===2||a.s===3).map(a=>a.t).concat((S.abiertas||[]).map(a=>a.t)),ev:Object.entries(S.ev||{}).map(([k,n])=>{const [a,i]=k.split("|");return `${a}: ${EVI[i][0]} ${EVI[i][1]}${n>1?" ×"+n:""}`;}),v:refVerso(),vt:textoVerso(),q:pregunta()?pregunta().t:"",f:elegidas().map(x=>x.t).join(" · "),fs:elegidas().map(x=>x.t),fn:elegidas().map(x=>(x.n||[]).map(n=>n.t)),frn:S.fr.filter(x=>!elegidas().includes(x)).map(x=>x.t+((x.n||[]).length?": "+x.n.map(n=>n.t).join("; "):"")),fr:S.fr.filter(x=>!elegidas().includes(x)).map(x=>x.t),ans:S.ans.map(a=>a.t),
+    otras:S.qs.filter(x=>x.id!==S.qpick).map(x=>x.t),vida:S.vida.map(v=>v.map(a=>a.t+(a.f&&byId(S.fr,a.f)&&S.fr.length>1?` («${byId(S.fr,a.f).t}»)`:""))),retos:S.retos.map(a=>a.t)};
 }
 function evalHTML(){return `<h2>¿Cómo lo hemos vivido?</h2>
     <p style="color:var(--dim);margin:.2em 0 .7em">Cada uno elige qué quiere valorar y la imagen que lo representa, y explica en voz alta por qué.</p>
@@ -726,7 +743,7 @@ function vCierre(){
       <div class="pz-main"${R.q?' data-b="q"':""}><div class="pz-ref">Nuestro LIBI${numero?` · Lección ${numero}`:""}${pasaje()?` · ${esc(pasaje())}`:""}</div>
       <h2>${esc(R.q||titulo)}</h2>
       ${R.v?`<p class="pz-texto"><b>${esc(R.v)}</b>${R.vt?` «${esc(R.vt)}»`:""}</p>`:""}</div>
-      ${R.f?`<p class="pz-frase${R.fs.length>1?" varias":""}" data-b="f"><small>${R.fs.length>1?"Nuestras frases":"Nuestra frase"}</small>${R.fs.map(t=>`<span>«${esc(t)}»</span>`).join("")}</p>`:""}
+      ${R.f?`<p class="pz-frase${R.fs.length>1?" varias":""}" data-b="f"><small>${R.fs.length>1?"Nuestras frases":"Nuestra frase"}</small>${R.fs.map((t,i)=>`<span>«${esc(t)}»${R.fn[i].length?`<em>${R.fn[i].map(esc).join(" · ")}</em>`:""}</span>`).join("")}</p>`:""}
     </header>
     <div class="pz-notas">
       ${nota("a","Otras frases importantes",R.fr,"fr",true)}
@@ -783,7 +800,7 @@ function ajustaPizarra(){const b=$("#pizarra");if(!b)return;const pon=z=>b.style
 addEventListener("resize",()=>{clearTimeout(ajustaPizarra.t);ajustaPizarra.t=setTimeout(ajustaPizarra,120);});
 function textoResumen(){
   const R=resumen(),sec=(t,a)=>a.length?`\n*${t}*\n${a.map(x=>"• "+x).join("\n")}\n`:"";
-  return `*LIBI${numero?` · Lección ${numero}`:""} · ${titulo}*${pasaje()?`\n${pasaje()}`:""}\n${R.v?`\nNuestro texto: ${R.v}\n`:""}${R.q?`Pregunta: ${R.q}\n`:""}${R.f?`${R.fs.length>1?"Nuestras frases":"Nuestra frase"}: ${R.fs.map(t=>"«"+t+"»").join(" · ")}\n`:""}`+sec("Otras frases importantes",R.fr)+L.vida.map((b,k)=>sec(tituloVida(k),R.vida[k])).join("")+sec(L.reto,R.retos)+sec("Todas las respuestas",R.ans)+sec("Preguntas que guardamos",R.otras)+sec("Seguimos investigando",R.dudas)+sec("Cómo lo hemos vivido",R.ev)+"\n_"+CREDITO+"_";
+  return `*LIBI${numero?` · Lección ${numero}`:""} · ${titulo}*${pasaje()?`\n${pasaje()}`:""}\n${R.v?`\nNuestro texto: ${R.v}\n`:""}${R.q?`Pregunta: ${R.q}\n`:""}${R.f?(R.fn.some(a=>a.length)?`\n*${R.fs.length>1?"Nuestras frases":"Nuestra frase"}*\n${R.fs.map((t,i)=>"• «"+t+"»"+(R.fn[i].length?"\n"+R.fn[i].map(x=>"   – "+x).join("\n"):"")).join("\n")}\n`:`${R.fs.length>1?"Nuestras frases":"Nuestra frase"}: ${R.fs.map(t=>"«"+t+"»").join(" · ")}\n`):""}`+sec("Otras frases importantes",R.frn)+L.vida.map((b,k)=>sec(tituloVida(k),R.vida[k])).join("")+sec(L.reto,R.retos)+sec("Todas las respuestas",R.ans)+sec("Preguntas que guardamos",R.otras)+sec("Seguimos investigando",R.dudas)+sec("Cómo lo hemos vivido",R.ev)+"\n_"+CREDITO+"_";
 }
 
 /* ---------- pintar ---------- */
@@ -847,7 +864,7 @@ function bind(){
   bindAdd("fVs",v=>{if(!S.vs.some(x=>x.t===v))S.vs.push(Object.assign(item(v),{v:0}));});
   bindAdd("fQ",v=>S.qs.push(Object.assign(item(v),{v:0})));
   bindAdd("fA",v=>S.ans.push(item(v)));
-  bindAdd("fV0",v=>S.vida[0].push(item(v)));bindAdd("fV1",v=>S.vida[1].push(item(v)));
+  S.fr.forEach(f=>bindAdd("fN"+f.id,v=>{(f.n=f.n||[]).push(item(v));}));const conF=v=>Object.assign(item(v),S.vf&&elegidas().some(f=>f.id===S.vf)&&elegidas().length>1?{f:S.vf}:{});bindAdd("fV0",v=>S.vida[0].push(conF(v)));bindAdd("fV1",v=>S.vida[1].push(conF(v)));
   bindAdd("fR",v=>S.retos.push(item(v)));
   tmBind("t1",60,"Pienso solo · 1 min");tmBind("t2",120,"En pareja · 2 min");tmBind("t3",180,"En grupo de 4 · 3 min");
   document.querySelectorAll(".seed").forEach(b=>b.onclick=()=>{const i=$("#fQ input");i.value=b.textContent.replace("…","")+" ";i.focus();});
@@ -866,7 +883,7 @@ async function prepara(){if(!S.bk||!S.cap)return false;const d=await libro(S.bk)
   S.v1=v1;S.v2=v2;S.txt=[];for(let n=v1;n<=v2;n++)S.txt.push({n,t:ch[n-1]});
   S.pasaje=nombrePasaje(v1,v2);S.sc=0;S.rev={};S.vs=[];S.vpick=null;S.vtext="";return true;}
 /* Corregir un texto ya escrito: doble clic, o doble toque en tableta. */
-const EDITA={qs:"la pregunta",ans:"la respuesta",v0:"el texto",v1:"el texto",retos:"el compromiso"};
+const EDITA=new Proxy({qs:"la pregunta",ans:"la respuesta",v0:"el texto",v1:"el texto",retos:"el compromiso"},{get:(o,k)=>o[k]||(/^n\d+$/.test(String(k))?"la nota":undefined)});
 function tarjeta(el){if(!el||el.closest("button,input,textarea,select,a,.w"))return null;const c=el.closest(".card"),x=c&&c.querySelector(".x[data-del]");if(!x||!EDITA[x.dataset.k])return null;return {k:x.dataset.k,id:+x.dataset.del};}
 function editar(k,id){const it=byId(LISTA(k),id);if(!it)return;
   ov(`<h2>Corregir ${EDITA[k]}</h2><textarea id="eTxt" rows="3" maxlength="300" style="width:100%;font:inherit;font-size:20px;padding:12px;border-radius:12px;border:2px solid var(--bolt);background:#fff;color:#17212F"></textarea><div class="row" style="margin-top:14px"><button class="btn main" id="eOk">Guardar</button><button class="btn" id="eNo">Cancelar</button></div>`);
@@ -884,9 +901,10 @@ $("#menuBtn").onclick=()=>{ov(`<h2>¿A dónde vamos?</h2><div style="display:fle
   $("#mFs").onclick=()=>{cov();const el=document.documentElement;try{if(document.fullscreenElement)document.exitFullscreen();else (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);}catch(e){}};};
 
 /* clics delegados */
-const LISTA=k=>k==="vs"?S.vs:k==="qs"?S.qs:k==="ans"?S.ans:k==="fr"?S.fr:k==="retos"?S.retos:k==="v0"?S.vida[0]:k==="v1"?S.vida[1]:null;
+const LISTA=k=>/^n\d+$/.test(k)?((byId(S.fr,+k.slice(1))||{}).n||[]):k==="vs"?S.vs:k==="qs"?S.qs:k==="ans"?S.ans:k==="fr"?S.fr:k==="retos"?S.retos:k==="v0"?S.vida[0]:k==="v1"?S.vida[1]:null;
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-step],[data-del],[data-v],[data-pick],[data-vn],[data-merge],[data-sem],[data-ev],[data-evx],[data-asp],.w");if(!t)return;
+  const t=e.target.closest("[data-vf],[data-step],[data-del],[data-v],[data-pick],[data-vn],[data-merge],[data-sem],[data-ev],[data-evx],[data-asp],.w");if(!t)return;
+  if(t.dataset.vf){const id=+t.dataset.vf;S.vf=S.vf===id?null:id;tone("tick");save();render(true);return;}
   if(t.dataset.step){go(+t.dataset.step);return;}
   if(t.dataset.sem){const [id,n]=t.dataset.sem.split(",").map(Number),a=byId(S.ans,id);if(a){a.s=a.s===n?0:n;tone("vote");save();render(true);}return;}
   if(t.dataset.ev){const k=t.dataset.ev;S.ev[k]=(S.ev[k]||0)+1;tone("add");save();render(true);if($("#ov").classList.contains("on"))evalOv();return;}

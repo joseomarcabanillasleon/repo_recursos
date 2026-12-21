@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¿Qué es la Biblia? · Lección 1 · Menores A</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c1030">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="../t1/base.css?v=1">
+<style>.est{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px);align-content:center}
+.balda{position:relative;border-radius:1em;padding:.6em .6em 1.1em;background:linear-gradient(#7a4a22,#5b3415);box-shadow:inset 0 -14px 0 #3f240d,0 10px 24px rgba(0,0,0,.35);min-height:clamp(96px,17vh,170px);text-align:left;transition:transform .15s,box-shadow .15s}
+.balda:active{transform:scale(.98)}.balda b{display:block;font-size:clamp(13px,1.7vw,22px);color:#ffe9c2;letter-spacing:.04em}
+.balda small{display:block;font-size:clamp(10px,1.1vw,14px);color:#e6c79a;font-weight:700;margin-bottom:.4em}
+.lomos{display:flex;gap:4px;align-items:flex-end;flex-wrap:wrap;min-height:2.4em}
+.lomo{padding:.5em .34em;border-radius:5px 5px 2px 2px;font-size:clamp(10px,1.15vw,15px);font-weight:900;color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:inset -3px 0 0 rgba(0,0,0,.2);animation:cae .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cae{from{transform:rotate(180deg) translateY(60px);opacity:0}}
+.balda.bien{box-shadow:inset 0 -14px 0 #3f240d,0 0 0 5px var(--ok)}
+.libro{flex:none;margin:0 auto clamp(8px,1.4vw,18px);display:flex;align-items:center;gap:.8em;padding:.5em 1.1em;border-radius:1em;background:#fff;color:#1a2140;font-weight:900;font-size:clamp(22px,3.6vw,48px);box-shadow:0 14px 34px rgba(0,0,0,.4);animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.libro i{font-style:normal;font-size:1.2em}.libro small{display:block;font-size:.36em;color:#6a7396;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:700px){.est{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.SESION = {
+  tipo: "Lección 1", fecha: "sábado 2 de enero", titulo: "¿Qué es la Biblia?", icono: "📖", c1: "#8a4b12", c2: "#3b2a8c",
+  sub: "Una biblioteca entera en un solo libro, escrita para que conozcamos a Dios.",
+  credito: "Basado en la lección 1 de «Mi Biblia, mi tesoro» (Aula7activa). Recurso personal, no oficial.",
+  repaso: [
+    { img: "img/biblioteca.jpg", kick: "1 · Una biblioteca", titulo: "No es un libro: ¡son 66!", texto: "La Biblia junta muchos libros en un solo tomo, en dos grandes partes.",
+      antes: '<div class="count"><div>39<small>Antiguo Testamento</small></div><span>+</span><div>27<small>Nuevo Testamento</small></div><span class="eq">=</span><div class="eq">66</div></div>',
+      pregunta: "¿Qué parte se escribió antes de que naciera Jesús?", respuesta: "El Antiguo Testamento" },
+    { img: "img/imprenta.jpg", kick: "2 · Cómo llegó hasta hoy", titulo: "Copiada letra por letra", texto: "Durante siglos se copió a mano, con muchísimo cuidado. Hacia 1450 llegó la imprenta, y la Biblia fue el primer gran libro impreso.",
+      pregunta: "¿Por qué copiaban con tanto cuidado?", respuesta: "Para no cambiar nada de lo que Dios quiso decir" },
+    { kick: "3 · ¿Quién la escribió?", titulo: "Dios puso las ideas", texto: "Personas guiadas por Dios las escribieron con sus propias palabras.", ref: "2 Pedro 1:21",
+      extra: '<div class="chips">' + ["Moisés", "David", "Isaías", "Jeremías", "Daniel", "Mateo", "Lucas", "Juan", "Pablo"].map((n, i) => `<span style="animation-delay:${(1.2 + i * .18).toFixed(2)}s">✍🏽 ${n}</span>`).join("") + "</div>" },
+    { kick: "4 · ¿Qué nos cuenta?", titulo: "Cuatro cosas que no sabríamos sin ella", texto: "Toca cada tarjeta y di qué significa para ti.",
+      extra: '<div class="cards4">' + [["🌍", "Dios nos creó", "Génesis 1:1"], ["🛡️", "Nos cuida", "Salmo 46:1"], ["❤️", "Nos ama", "1 Juan 4:16"], ["☁️", "Volverá", "Juan 14:1-3"]].map((c, i) => `<button style="animation-delay:${(1 + i * .2).toFixed(1)}s"><i>${c[0]}</i>${c[1]}<small>${c[2]}</small></button>`).join("") + "</div>" },
+    { img: "img/linterna.jpg", kick: "5 · Para qué sirve", titulo: "Una lámpara para el camino", texto: "Si la lees para conocer a Jesús, te enseña por dónde caminar.", ref: "Salmo 119:105",
+      pregunta: "¿Hacia dónde hay que apuntar la linterna?", respuesta: "Al camino, justo delante de los pies" }
+  ],
+  actividad: {
+    nombre: "La estantería",
+    montar(el, api) {
+      const B = [["pen", "Pentateuco", "Los 5 de Moisés", "#c0392b"], ["his", "Históricos", "La historia del pueblo", "#d35400"], ["poe", "Poéticos", "Canciones y consejos", "#8e44ad"], ["pro", "Proféticos", "Mensajes de Dios", "#16a085"], ["eva", "Evangelios", "La vida de Jesús", "#2980b9"], ["car", "Cartas", "A las iglesias", "#2c3e50"]];
+      const L = [["Génesis", "pen"], ["Salmos", "poe"], ["Mateo", "eva"], ["Josué", "his"], ["Isaías", "pro"], ["Romanos", "car"], ["Éxodo", "pen"], ["Proverbios", "poe"], ["Juan", "eva"], ["Rut", "his"], ["Daniel", "pro"], ["Filipenses", "car"]];
+      let k = 0, fallos = 0;
+      el.innerHTML = `<div class="libro" id="lib"></div><div class="est">${B.map(b => `<button class="balda" data-b="${b[0]}"><b>${b[1]}</b><small>${b[2]}</small><div class="lomos"></div></button>`).join("")}</div>`;
+      const pinta = () => { api.puntos(`📚 ${k} de ${L.length}`); if (k >= L.length) { el.querySelector("#lib").innerHTML = `<i>🎉</i><div>¡Biblioteca ordenada!<small>${fallos ? fallos + " intento" + (fallos > 1 ? "s" : "") + " de más" : "sin un solo fallo"}</small></div>`; return api.fin(); }
+        const d = el.querySelector("#lib"); d.style.animation = "none"; void d.offsetWidth; d.style.animation = ""; d.innerHTML = `<i>📕</i><div>${L[k][0]}<small>¿En qué estante va?</small></div>`; };
+      el.querySelectorAll(".balda").forEach(b => b.onclick = () => { if (k >= L.length) return;
+        if (b.dataset.b === L[k][1]) { const c = B.find(x => x[0] === L[k][1])[3]; b.querySelector(".lomos").insertAdjacentHTML("beforeend", `<span class="lomo" style="background:${c}">${L[k][0]}</span>`); b.classList.add("bien"); setTimeout(() => b.classList.remove("bien"), 500); api.snd.ok(); k++; pinta(); }
+        else { fallos++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); api.snd.no(); } });
+      pinta();
+    }
+  },
+  cierre: { texto: "La palabra de nuestro Dios permanece firme para siempre", ref: "Isaías 40:8", pregunta: "Esta semana, busca las Biblias que hay en tu casa. ¿Cuál tiene una historia especial?" }
+};
+</script>
+<script src="../t1/base.js?v=1"></script>
+</body>
+</html>

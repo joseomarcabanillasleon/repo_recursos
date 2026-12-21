@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>«Soy Conquistador fuerte y fiel» · Misionero · Menores A</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c1030">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="../t1/base.css?v=1">
+<style>.mapa{position:relative;width:min(560px,90%);aspect-ratio:16/9;margin:.6em auto 0;border-radius:1.2em;background:linear-gradient(160deg,#1f6f8b,#0e3c5a);overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.mapa .p{position:absolute;padding:.35em .7em;border-radius:.8em;font-weight:900;font-size:clamp(12px,1.6vw,20px);color:#1a2140}
+.mapa .cm{left:44%;top:10%;width:46%;height:56%;background:#f4d58d;display:grid;place-items:center}
+.mapa .ge{left:40%;top:70%;width:30%;height:22%;background:#9be28f;display:grid;place-items:center}
+.mapa .mar{left:5%;top:44%;color:#bfe6ff;font-style:italic;background:none}
+.mapa .yo{position:absolute;font-size:clamp(26px,4vw,48px);left:62%;top:30%;animation:viaje 3.2s ease-in-out 1s forwards}
+@keyframes viaje{to{left:50%;top:70%}}
+.sit{flex:none;width:100%;padding:.7em 1em;border-radius:1.1em;background:rgba(255,255,255,.14);font-size:clamp(18px,2.6vw,34px);font-weight:900;line-height:1.2;text-wrap:balance;margin-bottom:clamp(8px,1.4vw,16px);animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.sit small{display:block;font-size:.5em;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3em}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vw,18px);flex:none}
+.ops button{padding:.9em .8em;border-radius:1.1em;background:#fff;color:#1a2140;font-weight:800;font-size:clamp(15px,2.1vw,27px);line-height:1.2;box-shadow:0 10px 24px rgba(0,0,0,.3);text-wrap:balance}
+.ops button.si{background:var(--ok);color:#06351b}.ops button.no{opacity:.45}
+.coment{min-height:2.6em;margin:.6em 0 0;font-size:clamp(15px,2vw,24px);font-weight:800;color:#b9f5d2}
+.circulo{flex:1;min-height:clamp(110px,20vh,210px);display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,18px);flex-wrap:wrap;margin-top:.4em}
+.circulo .jose{font-size:clamp(46px,7vw,88px);line-height:1;order:3;padding:0 .1em;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+.circulo .jose small{display:block;font-size:.2em;font-weight:900;text-align:center;margin-top:.3em}
+.circulo .am{font-size:clamp(34px,5vw,64px);line-height:1;animation:llega .7s cubic-bezier(.2,1.4,.4,1) both}
+.circulo .am:nth-of-type(2),.circulo .am:nth-of-type(4){order:1}.circulo .am:nth-of-type(3),.circulo .am:nth-of-type(5),.circulo .am:nth-of-type(6){order:5}
+@keyframes llega{from{opacity:0;transform:translateY(40px) scale(.2)}}
+@media (max-width:640px){.ops{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.SESION = {
+  tipo: "Misionero", fecha: "sábado 2 de enero", titulo: "«Soy Conquistador fuerte y fiel»", icono: "🌍", c1: "#0b7a55", c2: "#b3541e",
+  sub: "José, de Guinea Ecuatorial: los buenos amigos pueden acercarte a Jesús.",
+  credito: "Basado en «Misión Adventista: Niños», 1.er trimestre 2027, División Africana Centro-Occidental. Recurso personal, no oficial.",
+  repaso: [
+    { img: "img/mercado.jpg", kick: "1 · Camerún", titulo: "José trabaja en el mercado", texto: "Tiene doce años. Su familia pasa un momento difícil y él ayuda vendiendo agua y especias.",
+      pregunta: "¿Para qué trabajaba José?", respuesta: "Para ayudar a sus padres" },
+    { img: "img/iglesia.jpg", kick: "2 · Un sábado por la tarde", titulo: "Unos niños que cantan", texto: "Frente a una iglesia, unos niños cantan y juegan felices. José no sabe quiénes son, pero cada sábado vuelve a mirarlos.",
+      pregunta: "¿Qué le llamó la atención?", respuesta: "Su alegría: los cantos y los juegos" },
+    { kick: "3 · De vuelta a casa", titulo: "La familia regresa a Guinea Ecuatorial", texto: "José cree que nunca volverá a ver a aquellos niños. Pero Dios sigue guiando su vida.",
+      extra: '<div class="mapa"><div class="p mar">Golfo de Guinea</div><div class="p cm">CAMERÚN</div><div class="p ge">GUINEA ECUATORIAL</div><div class="yo">🧒🏿</div></div>',
+      pregunta: "¿En qué idioma se habla en Guinea Ecuatorial?", respuesta: "¡En español! Es oficial allí, junto con el francés y el portugués" },
+    { img: "img/club.jpg", kick: "4 · La sorpresa", titulo: "¡Son como aquellos niños!", texto: "En su nueva escuela hay chicos amables y alegres. Son adventistas, del club de Conquistadores, y le invitan a ir con ellos.",
+      pregunta: "¿Qué descubrió José al ir al club?", respuesta: "Que Dios le llamaba desde Camerún" },
+    { kick: "5 · Una decisión", titulo: "A los 17 años, José se bautiza", texto: "Sus padres ven cuánto ha cambiado. Después se bautiza su hermana, y más tarde ellos también. Hoy José enseña la Biblia a otros jóvenes.",
+      extra: '<div class="chips"><span style="animation-delay:1.6s">🧒🏿 José</span><span style="animation-delay:2.1s">👧🏿 su hermana</span><span style="animation-delay:2.6s">👨🏿‍🦱👩🏿 sus padres</span></div>' }
+  ],
+  actividad: {
+    nombre: "Amigos que acercan",
+    montar(el, api) {
+      const Q = [
+        ["Un niño nuevo está solo en el recreo.", "Le invito a jugar con nosotros", "Sigo a lo mío, ya hará amigos", 0, "Así empezó todo para José: alguien le invitó."],
+        ["Mis amigos se ríen de un compañero.", "Me río también, para no quedar mal", "No me río y me pongo a su lado", 1, "Un buen amigo se nota cuando cuesta."],
+        ["Una compañera me pregunta qué hago los sábados.", "Le cuento y la invito un día", "Cambio de tema, me da vergüenza", 0, "A José nadie le obligó: le invitaron."],
+        ["Un amigo está triste y no quiere hablar.", "Le dejo solo, ya se le pasará", "Me quedo cerca y oro por él", 1, "Estar cerca también es ayudar."],
+        ["En el club toca recoger y nadie quiere.", "Empiezo yo, con una sonrisa", "Me escondo hasta que acaben", 0, "José vio chicos alegres y respetuosos."]];
+      const AM = ["🧒🏽", "👧🏻", "🧒🏾", "👧🏿", "🧒🏼"];
+      let k = 0, n = 0;
+      el.innerHTML = `<div class="sit" id="sit"></div><div class="ops" id="ops"></div><div class="coment" id="com"></div><div class="circulo" id="cir"><div class="jose">🧒🏿<small>José</small></div></div>`;
+      const cir = el.querySelector("#cir");
+      const pinta = () => { api.puntos(`🤝🏽 ${n} amigos`);
+        if (k >= Q.length) { el.querySelector("#sit").innerHTML = `<small>Fin</small>${n === Q.length ? "¡José ya no está solo: tiene un círculo de buenos amigos!" : "Los buenos amigos acercan a Jesús. ¿Probamos otra vez?"}`; el.querySelector("#ops").innerHTML = ""; el.querySelector("#com").textContent = "«Dios puso buenos amigos a mi alrededor».  José"; return api.fin(); }
+        const q = Q[k]; el.querySelector("#sit").style.animation = "none"; void el.querySelector("#sit").offsetWidth; el.querySelector("#sit").style.animation = "";
+        el.querySelector("#sit").innerHTML = `<small>Situación ${k + 1} de ${Q.length} · ¿qué haría un buen amigo?</small>${q[0]}`; el.querySelector("#com").textContent = "";
+        el.querySelector("#ops").innerHTML = [q[1], q[2]].map((t, i) => `<button data-i="${i}">${t}</button>`).join("");
+        el.querySelectorAll("#ops button").forEach(b => b.onclick = () => { if (el.querySelector("#ops .si,#ops .no")) return; const bien = +b.dataset.i === q[3];
+          el.querySelectorAll("#ops button").forEach((x, i) => x.classList.add(i === q[3] ? "si" : "no")); el.querySelector("#com").textContent = q[4];
+          if (bien) { cir.insertAdjacentHTML("beforeend", `<div class="am">${AM[n % AM.length]}</div>`); n++; api.snd.ok(); } else { b.classList.add("shake"); api.snd.no(); }
+          api.puntos(`🤝🏽 ${n} amigos`); setTimeout(() => { k++; pinta(); }, 2300); }); };
+      pinta();
+    }
+  },
+  cierre: { texto: "En todo tiempo ama el amigo", ref: "Proverbios 17:17", pregunta: "¿A quién puedes invitar tú esta semana? La ofrenda de este trimestre ayuda a una escuela en Bata, Guinea Ecuatorial." }
+};
+</script>
+<script src="../t1/base.js?v=1"></script>
+</body>
+</html>

@@ -283,16 +283,16 @@ window.LECCIONES_PENDIENTES = [];
     "leccion": {
       "numero": 1,
       "titulo": "¿Qué es la Biblia?",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-l01",
+      "juegoTitulo": "La estantería",
+      "juegoDesc": "Repaso animado y, después, ordena los libros de la Biblia en su estante"
     },
     "mision": {
       "pais": "Guinea Ecuatorial",
       "titulo": "«Soy Conquistador fuerte y fiel»",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-m01",
+      "juegoTitulo": "Amigos que acercan",
+      "juegoDesc": "Repaso animado de la historia de José y, después, ¿qué haría un buen amigo?"
     }
   },
   {

@@ -227,7 +227,12 @@ window.SEMANAS = [
       "titulo": "¿Quién vivirá eternamente?",
       "juego": "leccion-11",
       "juegoTitulo": "¿Quién vivirá eternamente?",
-      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
+      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios",
+      "extra": {
+        "juego": "leccion-12",
+        "juegoTitulo": "Un hermoso nuevo mundo",
+        "juegoDesc": "El lugar que nadie ha imaginado"
+      }
     },
     "mision": {
       "pais": "Reino Unido",
@@ -245,12 +250,7 @@ window.SEMANAS = [
       "titulo": "Y mientras esperamos… amor",
       "juego": "leccion-13",
       "juegoTitulo": "Y mientras esperamos… amor",
-      "juegoDesc": "El mensaje sin vocales: la ruleta del amor",
-      "extra": {
-        "juego": "leccion-12",
-        "juegoTitulo": "Un hermoso nuevo mundo",
-        "juegoDesc": "El lugar que nadie ha imaginado"
-      }
+      "juegoDesc": "El mensaje sin vocales: la ruleta del amor"
     },
     "mision": {
       "pais": "13.er sábado",

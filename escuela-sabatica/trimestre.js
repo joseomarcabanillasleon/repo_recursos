@@ -513,6 +513,8 @@ window.LECCIONES_PENDIENTES = [];
   }
 ];
   var h = new Date(), iso = h.getFullYear() + "-" + String(h.getMonth() + 1).padStart(2, "0") + "-" + String(h.getDate()).padStart(2, "0");
+  /* páginas de cada semana dentro de los folletos oficiales (lección: 6 por semana desde la 4; misionero: 2 por semana desde la 5) */
+  S2027_1.forEach(function (w, i) { w.leccion.pags = [4 + 6 * i, 9 + 6 * i]; w.mision.pags = [5 + 2 * i, 6 + 2 * i]; });
   window.TRIMESTRES = { "2026-4": { T: window.TRIMESTRE, S: window.SEMANAS }, "2027-1": { T: T2027_1, S: S2027_1 } };
   if (iso >= "2026-12-27" || /[?&]trimestre=2027-1/.test(location.search)) { window.TRIMESTRE = T2027_1; window.SEMANAS = S2027_1; window.LECCIONES_PENDIENTES = []; }
 })();

@@ -243,16 +243,16 @@ window.SEMANAS = [
     "leccion": {
       "numero": 13,
       "titulo": "Y mientras esperamos… amor",
-      "juego": "leccion-13",
+      "juego": "t4-l13",
       "juegoTitulo": "Y mientras esperamos… amor",
-      "juegoDesc": "El mensaje sin vocales: la ruleta del amor"
+      "juegoDesc": "Repaso animado y, después, el juego: el mensaje sin vocales y la ruleta del amor"
     },
     "mision": {
       "pais": "13.er sábado",
       "titulo": "Tocar música para Jesús",
-      "juego": "mision-26-dic",
+      "juego": "t4-m13",
       "juegoTitulo": "Tocar música para Jesús",
-      "juegoDesc": "La partitura perdida: el gran concierto y el termómetro de la ofrenda"
+      "juegoDesc": "Repaso animado de la historia de Yeron y, después, el juego: La partitura perdida"
     }
   }
 ];

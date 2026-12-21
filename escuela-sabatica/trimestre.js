@@ -17,8 +17,8 @@ window.TRIMESTRE = {
   }
 };
 
-/* Numeración del folleto oficial «Mi Biblia, mi tesoro» (Aula7activa, MBMT 9 a 12, 4.º trimestre): 13 lecciones;
-   el sábado N del trimestre toca la lección N. La lección 1, «Misioneros de Jesús», no tiene juego (juego: null).
+/* Numeración del folleto oficial «Mi Biblia, mi tesoro» (Aula7activa, MBMT 9 a 12, 4.º trimestre): 13 lecciones.
+   Las semanas ya pasadas se dejan como se dieron en clase; la 13 (26 dic) es la lección 13 del folleto. La lección 1, «Misioneros de Jesús», no tiene juego (juego: null).
    "extra" es un juego de más para esa semana que no corresponde a ninguna lección del folleto. */
 window.SEMANAS = [
   {
@@ -224,15 +224,10 @@ window.SEMANAS = [
     "fecha": "2026-12-19",
     "leccion": {
       "numero": 12,
-      "titulo": "Un hermoso nuevo mundo",
-      "juego": "leccion-12",
-      "juegoTitulo": "Un hermoso nuevo mundo",
-      "juegoDesc": "El lugar que nadie ha imaginado",
-      "extra": {
-        "juego": "leccion-11",
-        "juegoTitulo": "¿Quién vivirá eternamente?",
-        "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
-      }
+      "titulo": "¿Quién vivirá eternamente?",
+      "juego": "leccion-11",
+      "juegoTitulo": "¿Quién vivirá eternamente?",
+      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
     },
     "mision": {
       "pais": "Reino Unido",
@@ -250,7 +245,12 @@ window.SEMANAS = [
       "titulo": "Y mientras esperamos… amor",
       "juego": "leccion-13",
       "juegoTitulo": "Y mientras esperamos… amor",
-      "juegoDesc": "El mensaje sin vocales: la ruleta del amor"
+      "juegoDesc": "El mensaje sin vocales: la ruleta del amor",
+      "extra": {
+        "juego": "leccion-12",
+        "juegoTitulo": "Un hermoso nuevo mundo",
+        "juegoDesc": "El lugar que nadie ha imaginado"
+      }
     },
     "mision": {
       "pais": "13.er sábado",

@@ -17,8 +17,9 @@ window.TRIMESTRE = {
   }
 };
 
-/* Numeración del libro «Mi Biblia, mi tesoro»: 14 lecciones; el sábado N del trimestre toca la lección N.
-   La lección 1, «Misioneros de Jesús», no tiene juego (juego: null). La 14 queda pendiente de fecha. */
+/* Numeración del folleto oficial «Mi Biblia, mi tesoro» (Aula7activa, MBMT 9 a 12, 4.º trimestre): 13 lecciones;
+   el sábado N del trimestre toca la lección N. La lección 1, «Misioneros de Jesús», no tiene juego (juego: null).
+   "extra" es un juego de más para esa semana que no corresponde a ninguna lección del folleto. */
 window.SEMANAS = [
   {
     "semana": 1,
@@ -223,10 +224,15 @@ window.SEMANAS = [
     "fecha": "2026-12-19",
     "leccion": {
       "numero": 12,
-      "titulo": "¿Quién vivirá eternamente?",
-      "juego": "leccion-11",
-      "juegoTitulo": "¿Quién vivirá eternamente?",
-      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
+      "titulo": "Un hermoso nuevo mundo",
+      "juego": "leccion-12",
+      "juegoTitulo": "Un hermoso nuevo mundo",
+      "juegoDesc": "El lugar que nadie ha imaginado",
+      "extra": {
+        "juego": "leccion-11",
+        "juegoTitulo": "¿Quién vivirá eternamente?",
+        "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
+      }
     },
     "mision": {
       "pais": "Reino Unido",
@@ -241,10 +247,10 @@ window.SEMANAS = [
     "fecha": "2026-12-26",
     "leccion": {
       "numero": 13,
-      "titulo": "Un hermoso nuevo mundo",
-      "juego": "leccion-12",
-      "juegoTitulo": "Un hermoso nuevo mundo",
-      "juegoDesc": "El lugar que nadie ha imaginado"
+      "titulo": "Y mientras esperamos… amor",
+      "juego": "leccion-13",
+      "juegoTitulo": "Y mientras esperamos… amor",
+      "juegoDesc": "El mensaje sin vocales: la ruleta del amor"
     },
     "mision": {
       "pais": "13.er sábado",
@@ -256,12 +262,4 @@ window.SEMANAS = [
   }
 ];
 
-window.LECCIONES_PENDIENTES = [
-  {
-    "numero": 14,
-    "titulo": "Y mientras esperamos… amor",
-    "juego": "leccion-13",
-    "juegoTitulo": "Y mientras esperamos… amor",
-    "juegoDesc": "El mensaje sin vocales: la ruleta del amor"
-  }
-];
+window.LECCIONES_PENDIENTES = [];

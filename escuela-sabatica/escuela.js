@@ -108,6 +108,7 @@
       ${fecha(w)}
       ${celda(w.mision, `Misión · ${w.mision.pais}`)}
       ${w.leccion && w.leccion.juego ? celda(w.leccion, `Lección ${w.leccion.numero}`) : ""}
+      ${w.leccion && w.leccion.extra ? celda(w.leccion.extra, "Juego extra") : ""}
     </li>`).join("");
 
   /* Pestañas accesibles (flechas izquierda/derecha) */

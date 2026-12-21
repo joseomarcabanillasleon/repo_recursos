@@ -21,8 +21,8 @@
    ============================================================ */
 window.CALENDARIO = [
   { sabado: "2026-12-12", leccion: "dia-que-esperamos" },  // lección 11 (según trimestre.js)
-  { sabado: "2026-12-19", leccion: "quien-vivira" },       // lección 12 · confirmado
-  { sabado: "2026-12-26", leccion: "nuevo-mundo" },        // lección 13
+  { sabado: "2026-12-19", leccion: "nuevo-mundo" },        // lección 12 del folleto oficial
+  { sabado: "2026-12-26", leccion: "amor" },               // lección 13 del folleto oficial
 ];
 </script>
 <style>
@@ -374,7 +374,7 @@ window.LECCIONES = [
   ]
 },
 {
-  id: "quien-vivira", num: 12, titulo: "¿Quién vivirá eternamente?", ic: "🎁",
+  id: "quien-vivira", num: "extra", titulo: "¿Quién vivirá eternamente?", ic: "🎁",
   c1: "#ff8a5c", c2: "#b23a48", pdf: "págs. 64-69",
   final: "La salvación es un regalo de Dios: la recibimos por gracia, por medio de la fe.", finalRef: "Efesios 2:8",
   q: [
@@ -446,7 +446,7 @@ window.LECCIONES = [
   ]
 },
 {
-  id: "nuevo-mundo", num: 13, titulo: "Un hermoso nuevo mundo", ic: "🌈",
+  id: "nuevo-mundo", num: 12, titulo: "Un hermoso nuevo mundo", ic: "🌈",
   c1: "#34c77b", c2: "#0f6b5c", pdf: "págs. 70-75",
   final: "Dios hará cielos nuevos y tierra nueva, donde ya no habrá llanto, ni dolor, ni muerte.", finalRef: "Apocalipsis 21:4",
   q: [
@@ -520,7 +520,7 @@ window.LECCIONES = [
   ]
 },
 {
-  id: "amor", num: 14, titulo: "Y mientras esperamos… amor", ic: "❤️",
+  id: "amor", num: 13, titulo: "Y mientras esperamos… amor", ic: "❤️",
   c1: "#ff6aa8", c2: "#8e2f7a", pdf: "págs. 76-81",
   final: "Dios es amor; el que permanece en amor permanece en Dios, y Dios en él.", finalRef: "1 Juan 4:16",
   q: [
@@ -1179,7 +1179,7 @@ const qid=q=>strHash(q[0]);
 function renderSetup(){
   const auto=lessonByDate();if(!sel.les)sel.les=auto;
   $('#lessons').innerHTML=LESSONS.map(l=>{const ds=(window.CALENDARIO||[]).filter(e=>e.leccion===l.id).map(e=>fmtDate(e.sabado));
-    return`<button class="les${l.id===sel.les?' on':''}" data-id="${l.id}" style="--c1:${l.c1};--c2:${l.c2}"><span class="ic">${l.ic}</span><span class="n">${l.id===sel.les?'✓ ':''}Lección ${l.num}</span><b>${esc(l.titulo)}</b><span class="d">${ds.length?'Sábado '+ds.join(', '):'Sin fecha asignada'}</span>${l.id===auto?'<span class="badge">Esta semana</span>':''}</button>`}).join('');
+    return`<button class="les${l.id===sel.les?' on':''}" data-id="${l.id}" style="--c1:${l.c1};--c2:${l.c2}"><span class="ic">${l.ic}</span><span class="n">${l.id===sel.les?'✓ ':''}${l.num==="extra"?"Juego extra":"Lección "+l.num}</span><b>${esc(l.titulo)}</b><span class="d">${ds.length?'Sábado '+ds.join(', '):'Sin fecha asignada'}</span>${l.id===auto?'<span class="badge">Esta semana</span>':''}</button>`}).join('');
   $('#lessons').querySelectorAll('.les').forEach(b=>b.onclick=()=>{sel.les=b.dataset.id;AU.init();AU.click();renderSetup();});
   $('#teams').innerHTML=teams.map((t,i)=>`<div class="tm" style="--c:${TCOL[i%TCOL.length]}"><button class="an" data-i="${i}" title="Cambiar animal">${t.e}</button><input data-i="${i}" maxlength="18" value="${esc(t.n)}" aria-label="Nombre del equipo">${teams.length>1?`<button class="x" data-i="${i}" title="Quitar equipo">✕</button>`:''}</div>`).join('')+(teams.length<6?'<button class="add" id="addT">+ Equipo</button>':'');
   $('#teams').querySelectorAll('.an').forEach(b=>b.onclick=()=>{const t=teams[+b.dataset.i];t.e=ANIMALS[(ANIMALS.indexOf(t.e)+1)%ANIMALS.length];saveTeams();renderSetup();AU.init();AU.click();});
@@ -1209,10 +1209,10 @@ function startGame(){
   buildDeck();buildCourse(G.N,(Date.now()%1e6)|0);
   K.x=120;K.y=baseY(120);K.al=1;K.s=1;K.pose='idle';cam.x=K.x;cam.y=K.y-30;PW.length=0;PF.length=0;
   show('#setup',false);show('#hud',true);show('#altc',true);show('#end',false);document.body.classList.add('playing');
-  $('#lesc').innerHTML=`${L.ic} <small>Lección ${L.num}</small> ${esc(L.titulo)}`;
+  $('#lesc').innerHTML=`${L.ic} <small>${L.num==="extra"?"Juego extra":"Lección "+L.num}</small> ${esc(L.titulo)}`;
   buildTrail();renderHud();
   G.st='intro';G.stT=0;
-  showCard({e:'⛰️',c:'#3b4cc0',t:'¡Rumbo a la Ciudad Santa!',s:`Lección ${L.num} · ${L.titulo}`,k:`${G.N} obstáculos de menos a más: ⭐ fácil → ⭐⭐ media → ⭐⭐⭐ difícil`});
+  showCard({e:'⛰️',c:'#3b4cc0',t:'¡Rumbo a la Ciudad Santa!',s:`${L.num==="extra"?"Juego extra":"Lección "+L.num} · ${L.titulo}`,k:`${G.N} obstáculos de menos a más: ⭐ fácil → ⭐⭐ media → ⭐⭐⭐ difícil`});
 }
 const LVN=['Fácil','Media','Difícil'],LVP=[100,150,200];
 const lvlOf=q=>q[7]||2, lvlFor=i=>Math.min(3,1+Math.floor(i*3/G.N));

@@ -273,7 +273,7 @@ window.LECCIONES_PENDIENTES = [];
     hasta: "2027-03-27",
     descargas: {
       lecciones: { archivo: "https://a7activa.blogspot.com/", formato: "PDF", peso: "", detalles: "Descárgalo en el blog de Aula7activa", fuente: "Aula7activa", portada: "../assets/img/es-lecciones.webp" },
-      mision:    { archivo: "https://www.adventistmission.org/", formato: "PDF", peso: "", detalles: "División Africana Centro-Occidental · se reparte en tu iglesia", fuente: "Misión Adventista", portada: "../assets/img/es-mision.webp" }
+      mision:    { archivo: "https://downloads.adventistas.org/es/ministerio-infantil/manuales-y-guias/informativo-mundial-de-las-misiones-2027-ninos/", formato: "PDF", peso: "2 MB", detalles: "División Africana Centro-Occidental · descarga oficial", fuente: "Adventistas.org", portada: "../assets/img/es-mision.webp" }
     }
   };
   var S2027_1 = [

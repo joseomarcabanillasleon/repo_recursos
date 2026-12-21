@@ -1178,7 +1178,7 @@ function fmtDate(iso){const[y,m,d]=iso.split('-').map(Number);return new Date(y,
 const qid=q=>strHash(q[0]);
 function renderSetup(){
   const auto=lessonByDate();if(!sel.les)sel.les=auto;
-  $('#lessons').innerHTML=LESSONS.map(l=>{const ds=(window.CALENDARIO||[]).filter(e=>e.leccion===l.id).map(e=>fmtDate(e.sabado));
+  $('#lessons').innerHTML=LESSONS.filter(l=>l.num!=="extra").map(l=>{const ds=(window.CALENDARIO||[]).filter(e=>e.leccion===l.id).map(e=>fmtDate(e.sabado));
     return`<button class="les${l.id===sel.les?' on':''}" data-id="${l.id}" style="--c1:${l.c1};--c2:${l.c2}"><span class="ic">${l.ic}</span><span class="n">${l.id===sel.les?'✓ ':''}${l.num==="extra"?"Juego extra":"Lección "+l.num}</span><b>${esc(l.titulo)}</b><span class="d">${ds.length?'Sábado '+ds.join(', '):'Sin fecha asignada'}</span>${l.id===auto?'<span class="badge">Esta semana</span>':''}</button>`}).join('');
   $('#lessons').querySelectorAll('.les').forEach(b=>b.onclick=()=>{sel.les=b.dataset.id;AU.init();AU.click();renderSetup();});
   $('#teams').innerHTML=teams.map((t,i)=>`<div class="tm" style="--c:${TCOL[i%TCOL.length]}"><button class="an" data-i="${i}" title="Cambiar animal">${t.e}</button><input data-i="${i}" maxlength="18" value="${esc(t.n)}" aria-label="Nombre del equipo">${teams.length>1?`<button class="x" data-i="${i}" title="Quitar equipo">✕</button>`:''}</div>`).join('')+(teams.length<6?'<button class="add" id="addT">+ Equipo</button>':'');

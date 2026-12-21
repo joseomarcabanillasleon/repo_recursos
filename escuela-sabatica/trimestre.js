@@ -227,12 +227,7 @@ window.SEMANAS = [
       "titulo": "¿Quién vivirá eternamente?",
       "juego": "leccion-11",
       "juegoTitulo": "¿Quién vivirá eternamente?",
-      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios",
-      "extra": {
-        "juego": "leccion-12",
-        "juegoTitulo": "Un hermoso nuevo mundo",
-        "juegoDesc": "El lugar que nadie ha imaginado"
-      }
+      "juegoDesc": "Un tablero 3D por equipos hasta la puerta de la ciudad de Dios"
     },
     "mision": {
       "pais": "Reino Unido",

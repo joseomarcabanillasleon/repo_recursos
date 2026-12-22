@@ -31,10 +31,26 @@ window.CATEGORIAS = {
   ninos:    { nombre: "Niños y familia",     icono: "🧒" },
   ia:       { nombre: "IA y prompts",        icono: "✨" },
   datos:    { nombre: "Datos y BI",          icono: "📊" },
-  huerto:   { nombre: "Huerto y naturaleza", icono: "🌱" }
+  huerto:   { nombre: "Huerto y naturaleza", icono: "🌱" },
+  musica:   { nombre: "Música",              icono: "🎵" }
 };
 
 window.RECURSOS = [
+  {
+    id: "compas-metronomo",
+    titulo: "Compás: metrónomo para ensayar",
+    descripcion: "Metrónomo completo que funciona en el móvil y en el ordenador. Botones grandes que se iluminan en cada tiempo, con sonidos y dibujos para niños, entrenador de velocidad, compases en silencio y lista de temas.",
+    categoria: "musica",
+    formato: "Enlace",
+    tipo: "gratis",
+    destacado: true,
+    peso: "",
+    detalles: "20 a 300 BPM · 10 sonidos",
+    etiquetas: ["metrónomo", "tempo", "compás", "música", "ensayo", "coro", "alabanza", "niños", "ritmo", "bpm"],
+    portada: "",
+    archivo: "compas/",
+    fecha: "2026-12-22"
+  },
   {
     id: "sermones-con-ia",
     titulo: "Sermones con IA para niños y adultos",

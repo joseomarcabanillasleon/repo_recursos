@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compás metrónomo</title>
+<meta name="description" content="Metrónomo gratuito en español: tempo, compás, acentos, subdivisiones, sonidos para niños, entrenador de velocidad y lista de temas.">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Plan: mesa de ensayo. Una columna en móvil (escena de botones que se iluminan, tempo, play arriba; ajustes debajo); dos columnas desde 900px. Latón sobre verde tinta. */
+:root{--luz:#f0b33f;--bg:#eef1ee;--panel:#ffffff;--ink:#14262b;--mut:#5c6f73;--acc:#b8721a;--acc2:#0f6b6b;--line:#d5dcd8;--sil:#a9b3b2;--on:#fff;
+  --disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1f24;--panel:#162d33;--ink:#eef3ef;--mut:#93a7a8;--acc:#e8b04a;--acc2:#58c4b8;--line:#28444b;--sil:#4d6569;--on:#10242a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1f24;--panel:#162d33;--ink:#eef3ef;--mut:#93a7a8;--acc:#e8b04a;--acc2:#58c4b8;--line:#28444b;--sil:#4d6569;--on:#10242a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:6px}
+h1,h2{font-family:var(--disp);font-weight:800;margin:0;text-wrap:balance;letter-spacing:.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.wrap>*{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card h2{font-size:20px;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sp{flex:1}
+.chip{padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;min-height:40px}
+.chip[aria-pressed="true"],.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+input[type=number],select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px;width:100%}
+input[type=range]{width:100%;accent-color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.top,.hero{grid-column:1/-1}.hero{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.top h1{font-size:34px;line-height:1}.top h1 span{color:var(--acc)}
+.top p{margin:0;color:var(--mut);font-size:14px}
+</style>
+<header class="top">
+  <h1>COMP<span>Á</span>S</h1>
+  <p>Metrónomo de ensayo</p>
+  <span class="sp"></span>
+  <button class="chip" id="bFlash" aria-pressed="true" title="Destello en cada tiempo">Destello</button>
+</header>
+
+<style>
+.hero{padding:18px 16px}
+.escena{position:relative;border-radius:16px;background:#0d1d22;padding:38px 14px 22px;min-height:190px;display:grid;align-content:center;transition:background .08s}
+.escena.flash{background:#16323a}
+.estado{position:absolute;left:14px;top:12px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#93a7a8}
+.beats{--g:clamp(8px,3vw,18px);--pr:4;display:flex;gap:var(--g);flex-wrap:wrap;justify-content:center;align-items:center;width:100%}
+.beats button{flex:none;width:min(76px,calc((100% - (var(--pr) - 1)*var(--g))/var(--pr) - 1px));aspect-ratio:1;border-radius:50%;background:var(--luz);opacity:.5;display:grid;place-items:center;font-family:var(--disp);font-size:clamp(18px,5vw,30px);font-weight:800;color:#0d1d22;transition:transform .09s,opacity .09s,box-shadow .09s}
+.beats button[data-l="2"]{box-shadow:0 0 0 3px #0d1d22,0 0 0 6px var(--luz)}
+.beats button[data-l="0"]{background:none;border:3px dashed var(--luz);color:var(--luz);opacity:.45}
+.beats button.now{opacity:1;transform:scale(1.14);box-shadow:0 0 30px 8px color-mix(in srgb,var(--luz) 70%,transparent)}
+.beats button.now[data-l="2"]{box-shadow:0 0 0 3px #0d1d22,0 0 0 6px var(--luz),0 0 38px 12px color-mix(in srgb,var(--luz) 80%,transparent)}
+.beats.cuadro button{border-radius:22%}
+.beats.emo button{background:rgba(255,255,255,.08);font-family:var(--body);font-size:clamp(22px,7vw,38px);opacity:.6}.beats.emo button.now{opacity:1;background:rgba(255,255,255,.2)}.beats.emo button[data-l="0"]{border:0;opacity:.35}
+.sw2{width:16px;height:16px;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.25)}
+.ayuda{font-size:13px;color:var(--mut);margin:8px 0 0;text-align:center}
+.tempo{display:grid;gap:10px}
+.bpmrow{display:flex;align-items:center;justify-content:center;gap:10px}
+.paso{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:28px;font-weight:600;flex:none}
+#bpm{font-family:var(--disp);font-weight:800;font-size:clamp(84px,24vw,128px);line-height:.9;width:3.1ch;text-align:center;border:0;background:none;padding:0;min-height:0;color:var(--ink);-moz-appearance:textfield}
+#bpm::-webkit-outer-spin-button,#bpm::-webkit-inner-spin-button{-webkit-appearance:none}
+.bpmu{font-weight:800;color:var(--mut);font-size:13px;letter-spacing:.1em;writing-mode:vertical-rl}
+.nombre{font-family:var(--disp);font-size:26px;font-weight:600;color:var(--acc2);text-align:center;text-align-last:center;letter-spacing:.04em;border:0;background:none;min-height:44px;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none;text-decoration:underline dotted;text-underline-offset:6px}
+.acc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.play{display:flex;gap:10px;align-items:stretch}
+#bPlay{flex:1;min-height:68px;border-radius:16px;background:var(--acc);color:var(--on);font-family:var(--disp);font-size:30px;font-weight:800;letter-spacing:.06em}
+#bPlay.on{background:var(--ink);color:var(--bg)}
+#bTap{width:104px;border-radius:16px;border:2px solid var(--ink);font-family:var(--disp);font-size:24px;font-weight:800;letter-spacing:.06em}
+#bTap:active{background:var(--ink);color:var(--bg)}
+</style>
+<section class="card hero" aria-label="Metrónomo">
+  <div>
+    <div class="escena" id="pend"><span class="estado" id="estado">Parado</span><div class="beats" id="beats" aria-label="Tiempos del compás"></div></div>
+    <p class="ayuda">Toca un botón para cambiar ese tiempo: normal, acento o silencio. La forma, el color y el sonido se eligen en «Sonido y botones».</p>
+  </div>
+  <div class="tempo">
+    <div class="bpmrow">
+      <button class="paso" id="bMenos" aria-label="Bajar un BPM">−</button>
+      <input id="bpm" class="num" type="number" inputmode="numeric" min="20" max="300" value="120" aria-label="Pulsos por minuto">
+      <span class="bpmu">BPM</span>
+      <button class="paso" id="bMas" aria-label="Subir un BPM">+</button>
+    </div>
+    <select class="nombre" id="nombre" aria-label="Nombre del tempo: elige uno para cambiar la velocidad"></select>
+    <input type="range" id="bpmR" min="20" max="300" value="120" aria-label="Tempo">
+    <div class="acc">
+      <button class="chip" data-mul="0.5">× ½</button><button class="chip" data-add="-5">− 5</button><button class="chip" data-add="5">+ 5</button><button class="chip" data-mul="2">× 2</button>
+    </div>
+    <div class="play">
+      <button id="bPlay">▶ TOCAR</button>
+      <button id="bTap" title="Marca el pulso tocando aquí">TAP</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.compas{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:12px}
+.frac{font-family:var(--disp);font-weight:800;font-size:54px;line-height:.9;display:grid;justify-items:center}
+.frac hr{width:100%;border:0;border-top:4px solid var(--ink);margin:4px 0}
+.mini{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:22px}
+.col{display:grid;gap:8px}
+</style>
+<section class="card">
+  <h2>Compás</h2>
+  <div class="compas">
+    <div class="col"><button class="mini" id="nMas" aria-label="Más tiempos">+</button><button class="mini" id="nMenos" aria-label="Menos tiempos">−</button></div>
+    <div class="frac num"><span id="fNum">4</span><hr><span id="fDen">4</span></div>
+    <div class="col"><button class="mini" id="dMas" aria-label="Figura más corta">+</button><button class="mini" id="dMenos" aria-label="Figura más larga">−</button></div>
+  </div>
+  <div class="row" id="compasChips" style="justify-content:center"></div>
+</section>
+
+<section class="card">
+  <h2>Subdivisión</h2>
+  <div class="row" id="subChips"></div>
+  <label class="f" style="margin-top:12px">Volumen de la subdivisión <input type="range" id="subVol" min="0" max="100" value="45"></label>
+</section>
+
+<section class="card">
+  <h2>Sonido y botones</h2>
+  <div class="row" id="sonChips"></div>
+  <p class="nota" style="margin:12px 0 6px;font-weight:800">Para niños</p>
+  <div class="row" id="sonPeques"></div>
+  <label class="f" style="margin-top:12px">Volumen <input type="range" id="vol" min="0" max="100" value="80"></label>
+  <p class="nota" style="margin:14px 0 6px;font-weight:800">Forma de los botones</p>
+  <div class="row" id="simChips"></div>
+  <p class="nota" style="margin:14px 0 6px;font-weight:800">Color de los botones</p>
+  <div class="row" id="luzChips"></div>
+</section>
+
+<style>
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:800}
+.sw input{width:22px;height:22px;accent-color:var(--acc)}
+.nota{font-size:13px;color:var(--mut);margin:8px 0 0}
+</style>
+<section class="card">
+  <h2>Entrenador de velocidad</h2>
+  <label class="sw"><input type="checkbox" id="trOn"> Subir el tempo poco a poco</label>
+  <div class="g2">
+    <label class="f">Subir (BPM) <input type="number" id="trStep" min="1" max="20" value="4"></label>
+    <label class="f">Cada (compases) <input type="number" id="trBars" min="1" max="64" value="4"></label>
+    <label class="f">Hasta (BPM) <input type="number" id="trMax" min="20" max="300" value="160"></label>
+  </div>
+  <p class="nota" id="trNota"></p>
+</section>
+
+<section class="card">
+  <h2>Compases en silencio</h2>
+  <label class="sw"><input type="checkbox" id="gapOn"> Callar el clic para comprobar tu pulso</label>
+  <div class="g2">
+    <label class="f">Suenan (compases) <input type="number" id="gapPlay" min="1" max="32" value="2"></label>
+    <label class="f">Callan (compases) <input type="number" id="gapMute" min="1" max="32" value="2"></label>
+    <label class="f">Cuenta de entrada <select id="cin"><option value="0">Sin entrada</option><option value="1">1 compás</option><option value="2">2 compases</option></select></label>
+  </div>
+  <p class="nota">Durante el silencio los botones siguen marcando el pulso.</p>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.tile b{display:block;font-family:var(--disp);font-size:34px;line-height:1}
+.tile small{color:var(--mut);font-weight:600;font-size:12px}
+#aviso{margin:10px 0 0;font-weight:800;color:var(--acc2);min-height:1.4em}
+</style>
+<section class="card">
+  <h2>Sesión</h2>
+  <div class="tiles">
+    <div class="tile"><b class="num" id="tTiempo">0:00</b><small>tocando</small></div>
+    <div class="tile"><b class="num" id="tComp">0</b><small>compases</small></div>
+    <div class="tile"><b class="num" id="tPulsos">0</b><small>pulsos</small></div>
+  </div>
+  <div class="g2">
+    <label class="f">Parar a los <select id="timer"><option value="0">Sin límite</option><option value="1">1 minuto</option><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option></select></label>
+    <label class="f">&nbsp;<button class="chip" id="bReset" style="width:100%">Poner a cero</button></label>
+  </div>
+  <p id="aviso" role="status"></p>
+</section>
+
+<style>
+.temas{display:grid;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.temas li{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:6px 6px 6px 12px}
+.temas .t{flex:1;text-align:left;display:grid;min-width:0;padding:4px 0}
+.temas .t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.temas .t small{color:var(--mut)}
+.temas .ej{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:1px 7px}
+.temas .x{width:40px;height:40px;border-radius:10px;color:var(--mut);font-size:20px}
+.guardar{display:flex;gap:8px}.guardar input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;min-width:0}
+</style>
+<section class="card">
+  <h2>Lista de temas</h2>
+  <ul class="temas" id="temas"></ul>
+  <div class="guardar"><input id="temaNom" type="text" maxlength="40" placeholder="Nombre del tema" aria-label="Nombre del tema"><button class="chip on" id="bGuardar">Guardar ajustes</button></div>
+  <p class="nota">Se guardan en este navegador: tempo, compás, acentos y subdivisión.</p>
+</section>
+
+<section class="card">
+  <h2>Atajos de teclado</h2>
+  <p class="nota" style="margin:0">Espacio: tocar o parar · ↑ ↓: 1 BPM · ← →: 5 BPM · T: tap · El tempo cuenta la figura de abajo del compás (negra en 4/4, corchea en 6/8).</p>
+</section>
+
+<footer style="grid-column:1/-1;text-align:center;color:var(--mut);font-size:13px;padding:6px 0 0">
+  <a href="../" style="color:var(--acc2);font-weight:800">← Recursos Adventistas</a><br>Sitio personal, sin relación oficial con la Iglesia Adventista del Séptimo Día.
+</footer>
+</div>
+
+<script>
+/* ---------- Estado ---------- */
+const DEF = { bpm: 120, num: 4, den: 4, acc: [2, 1, 1, 1], sub: "negra", son: "clic", sim: "circulo", luz: "ambar", vol: 80, subVol: 45, flash: true,
+  tr: { on: false, step: 4, bars: 4, max: 160 }, gap: { on: false, play: 2, mute: 2 }, cin: 0, timer: 0, tocado: 0, comp: 0, pulsos: 0 };
+const SUBS = { negra: ["♩ Sin subdividir", 1], corcheas: ["♫ Corcheas", 2], tresillo: ["Tresillo", 3], semis: ["Semicorcheas", 4], quintillo: ["Quintillo", 5], seisillo: ["Seisillo", 6], swing: ["Swing", 2] };
+const SONES = { clic: "Clic", madera: "Madera", pitido: "Pitido", cencerro: "Cencerro", bateria: "Batería" };
+const SONES_PEQUES = { campana: "Campanita", xilo: "Xilófono", palmas: "Palmas", burbuja: "Burbuja", tambor: "Tambor" };
+/* símbolo de cada tiempo: [nombre, acento, normal, silencio] */
+const LUCES = { ambar: ["Ámbar", "#f0b33f"], menta: ["Menta", "#63d6a0"], cielo: ["Cielo", "#5ab8f2"], coral: ["Coral", "#ff7f6b"], lila: ["Lila", "#b497f5"], lima: ["Lima", "#b6f24a"] };
+const SIMS = { circulo: ["Círculos"], cuadro: ["Cuadrados"], num: ["Números"], estrella: ["Estrellas", "🌟", "⭐", "💤"], corazon: ["Corazones", "💛", "❤️", "🤍"], animal: ["Animales", "🦁", "🐥", "💤"], carita: ["Caritas", "🤩", "🙂", "😴"], fruta: ["Frutas", "🍉", "🍎", "🫥"], nota: ["Notas", "♫", "♪", "–"] };
+const TEMPOS = [["Grave", 20, 39, 35], ["Largo", 40, 59, 50], ["Larghetto", 60, 65, 63], ["Adagio", 66, 75, 70], ["Andante", 76, 107, 92], ["Moderato", 108, 119, 114], ["Allegro", 120, 155, 132], ["Vivace", 156, 175, 166], ["Presto", 176, 199, 184], ["Prestissimo", 200, 300, 208]];
+const COMPASES = [[2, 4], [3, 4], [4, 4], [5, 4], [6, 8], [7, 8], [9, 8], [12, 8]];
+const EJEMPLOS = [{ ej: 1, n: "Vals lento", bpm: 84, num: 3, den: 4, acc: [2, 1, 1], sub: "negra" }, { ej: 1, n: "Marcha", bpm: 112, num: 2, den: 4, acc: [2, 1], sub: "corcheas" }, { ej: 1, n: "Balada en 6/8", bpm: 132, num: 6, den: 8, acc: [2, 1, 1, 2, 1, 1], sub: "negra" }];
+let S, temas;
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const lee = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- Sonido ---------- */
+let ctx = null, master = null, ruido = null, mudoIOS = null;
+/* En iPhone y iPad el interruptor de silencio apaga el sonido de las páginas. Un audio en bucle sin sonido
+   (y audioSession, donde existe) lo pasa a modo «reproducción», y entonces el clic sí se oye. */
+const SILENCIO = "data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+function desbloquea() {
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  try { if (!mudoIOS) { mudoIOS = new Audio(SILENCIO); mudoIOS.loop = true; mudoIOS.setAttribute("playsinline", ""); mudoIOS.preload = "auto"; } const p = mudoIOS.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  try { const b = ctx.createBufferSource(); b.buffer = ctx.createBuffer(1, 1, 22050); b.connect(ctx.destination); b.start(0); } catch (e) {}
+}
+function audio() {
+  if (ctx) return ctx;
+  const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
+  master = ctx.createGain(); master.connect(ctx.destination); volumen();
+  const b = ctx.createBuffer(1, ctx.sampleRate * 0.3, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; ruido = b;
+  return ctx;
+}
+function volumen() { if (master) master.gain.value = Math.pow(S.vol / 100, 1.6); }
+function tono(t, tipo, f, dur, g, f2) {
+  const o = ctx.createOscillator(), a = ctx.createGain(); o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(g, t + 0.002); a.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(a); a.connect(master); o.start(t); o.stop(t + dur + 0.02);
+}
+function soplo(t, dur, g, tipoF, f) {
+  const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), a = ctx.createGain(); s.buffer = ruido; fl.type = tipoF; fl.frequency.value = f;
+  a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(a); a.connect(master); s.start(t); s.stop(t + dur + 0.02);
+}
+/* k: A acento, B tiempo, S subdivisión, C cuenta de entrada */
+function golpe(t, k) {
+  const sv = k === "S" ? S.subVol / 100 : 1; if (sv <= 0) return;
+  const g = (k === "A" ? 1 : k === "S" ? 0.55 * sv : 0.8);
+  if (k === "C") return tono(t, "sine", 1760, 0.07, 0.7);
+  const el = (a, b, c) => k === "A" ? a : k === "B" ? b : c;
+  switch (S.son) {
+    case "campana": tono(t, "sine", el(2093, 1568, 1319), 0.5, g * 0.5); return tono(t, "sine", el(2093, 1568, 1319) * 2.01, 0.22, g * 0.14);
+    case "xilo": tono(t, "sine", el(1047, 784, 659), 0.2, g * 0.8); return tono(t, "triangle", el(1047, 784, 659) * 3, 0.05, g * 0.18);
+    case "palmas": if (k === "S") return soplo(t, 0.04, g * 0.5, "bandpass", 2000); soplo(t, 0.09, g * 0.8, "bandpass", el(1100, 1400, 0)); return soplo(t + 0.012, 0.07, g * 0.6, "bandpass", 1600);
+    case "burbuja": return tono(t, "sine", el(480, 400, 700), 0.09, g * 0.8, el(1500, 1000, 1200));
+    case "tambor": soplo(t, 0.03, g * 0.25, "lowpass", 900); return tono(t, "sine", el(220, 300, 420), 0.17, g, el(90, 140, 260));
+    case "madera": return tono(t, "triangle", k === "A" ? 1500 : k === "B" ? 1100 : 800, 0.06, g);
+    case "pitido": return tono(t, "square", k === "A" ? 1320 : k === "B" ? 880 : 660, 0.05, g * 0.35);
+    case "cencerro": tono(t, "square", k === "A" ? 845 : 587, 0.22, g * 0.3); return tono(t, "square", k === "A" ? 1268 : 880, 0.16, g * 0.2);
+    case "bateria": if (k === "A") return tono(t, "sine", 160, 0.22, g, 45); if (k === "B") { soplo(t, 0.14, g * 0.7, "bandpass", 1800); return tono(t, "triangle", 190, 0.08, g * 0.5); } return soplo(t, 0.04, g * 0.5, "highpass", 7000);
+    default: soplo(t, 0.02, g * 0.6, "highpass", 3000); return tono(t, "sine", k === "A" ? 1600 : k === "B" ? 1050 : 780, 0.035, g);
+  }
+}
+
+/* ---------- Motor ---------- */
+let tocando = false, reloj = null, sigT = 0, tiempo = 0, compas = 0, entrada = 0, enEntrada = false, mudo = false, cola = [], ahora = null, nGlobal = 0, t0 = 0, cerrojo = null;
+function programa() { while (sigT < ctx.currentTime + 0.12) { unTiempo(sigT); } }
+function unTiempo(t) {
+  if (tiempo === 0) {
+    if (entrada > 0) { enEntrada = true; entrada--; }
+    else { enEntrada = false; compas++;
+      if (S.tr.on && compas > 1 && (compas - 1) % S.tr.bars === 0 && S.bpm < S.tr.max) S.bpm = Math.min(S.tr.max, S.bpm + S.tr.step);
+      mudo = S.gap.on && ((compas - 1) % (S.gap.play + S.gap.mute)) >= S.gap.play; }
+  }
+  const dur = 60 / S.bpm, niv = S.acc[tiempo] ?? 1, calla = !enEntrada && mudo;
+  if (!calla && (enEntrada || niv)) {
+    golpe(t, enEntrada ? "C" : niv === 2 ? "A" : "B");
+    const n = SUBS[S.sub][1]; if (!enEntrada) for (let j = 1; j < n; j++) golpe(t + (S.sub === "swing" ? dur * 2 / 3 : dur * j / n), "S");
+  }
+  cola.push({ t, dur, tiempo, compas, ent: enEntrada, calla, bpm: S.bpm, n: nGlobal++ });
+  sigT += dur; tiempo = (tiempo + 1) % S.num;
+}
+async function tocar() {
+  try { audio(); desbloquea(); const r = ctx.resume(); if (ctx.state !== "running") await r; } catch (e) { $("aviso").textContent = "Este navegador no deja reproducir sonido. Toca otra vez o prueba con otro."; return; }
+  tocando = true; sigT = ctx.currentTime + 0.08; tiempo = 0; compas = 0; entrada = S.cin; cola = []; ahora = null; nGlobal = 0; t0 = performance.now(); $("aviso").textContent = ctx.state === "running" ? "" : "El sonido está bloqueado: toca PARAR y otra vez TOCAR, y sube el volumen del dispositivo.";
+  reloj = setInterval(programa, 25); programa();
+  try { cerrojo = await navigator.wakeLock?.request("screen"); } catch (e) {}
+  pinta(); requestAnimationFrame(cuadro);
+}
+function parar(msg) {
+  if (!tocando) return; tocando = false; clearInterval(reloj); S.tocado += (performance.now() - t0) / 1000;
+  try { cerrojo?.release(); } catch (e) {} cerrojo = null; ahora = null; cola = []; try { mudoIOS?.pause(); } catch (e) {}
+  document.querySelectorAll(".beats .now").forEach(b => b.classList.remove("now"));
+  if (msg) $("aviso").textContent = msg; salva(); pinta();
+}
+function cuadro() {
+  if (!tocando) return;
+  const t = ctx.currentTime; let cambio = false;
+  while (cola.length && cola[0].t <= t) { ahora = cola.shift(); cambio = true; if (!ahora.ent) S.pulsos++; }
+  if (cambio) {
+    document.querySelectorAll(".beats button").forEach((b, i) => b.classList.toggle("now", i === ahora.tiempo));
+    if (S.flash && !ahora.calla) { const p = $("pend"); p.classList.add("flash"); setTimeout(() => p.classList.remove("flash"), 70); }
+    if (!ahora.ent && ahora.tiempo === 0) S.comp++;
+    $("estado").textContent = ahora.ent ? "Entrada" : ahora.calla ? "Silencio · compás " + ahora.compas : "Compás " + ahora.compas;
+    if (+$("bpm").value !== ahora.bpm) pintaTempo(); sesion();
+  }
+  const seg = S.tocado + (performance.now() - t0) / 1000; $("tTiempo").textContent = mmss(seg);
+  if (S.timer && (performance.now() - t0) / 1000 >= S.timer * 60) { [0, 0.18, 0.36].forEach((d, i) => tono(ctx.currentTime + d, "sine", [880, 1108, 1318][i], 0.3, 0.5)); return parar(`Tiempo cumplido: ${S.timer} min de práctica.`); }
+  requestAnimationFrame(cuadro);
+}
+const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+/* ---------- Pantalla ---------- */
+function pintaTempo() {
+  $("bpm").value = S.bpm; $("bpmR").value = S.bpm; $("nombre").value = (TEMPOS.find(x => S.bpm <= x[2]) || TEMPOS[9])[0];
+  const pasos = S.tr.on && S.bpm < S.tr.max ? Math.ceil((S.tr.max - S.bpm) / S.tr.step) : 0;
+  $("trNota").textContent = S.tr.on ? (pasos ? `Faltan ${pasos} subidas: llegarás a ${S.tr.max} BPM en unos ${pasos * S.tr.bars} compases.` : `Ya estás en ${S.tr.max} BPM o por encima.`) : "Empieza lento y deja que suba solo mientras repites el pasaje.";
+}
+function pintaTiempos() {
+  $("beats").innerHTML = S.acc.map((l, i) => `<button data-i="${i}" data-l="${l}" aria-label="Tiempo ${i + 1}: ${["silencio", "normal", "acento"][l]}">${SIMS[S.sim] && SIMS[S.sim].length > 1 ? SIMS[S.sim][l === 2 ? 1 : l === 1 ? 2 : 3] : l === 0 ? "×" : l === 2 ? "▲" : S.sim === "num" ? i + 1 : ""}</button>`).join("");
+  const B = $("beats"); B.style.setProperty("--pr", S.num <= 4 ? S.num : S.num <= 12 ? Math.ceil(S.num / 2) : Math.ceil(S.num / 3)); B.classList.toggle("emo", SIMS[S.sim].length > 1); B.classList.toggle("cuadro", S.sim === "cuadro"); document.documentElement.style.setProperty("--luz", (LUCES[S.luz] || LUCES.ambar)[1]);
+  $("fNum").textContent = S.num; $("fDen").textContent = S.den;
+  document.querySelectorAll("#compasChips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.c === S.num + "/" + S.den));
+}
+function sesion() { $("tComp").textContent = S.comp; $("tPulsos").textContent = S.pulsos; if (!tocando) $("tTiempo").textContent = mmss(S.tocado); }
+function pintaTemas() {
+  $("temas").innerHTML = temas.map((t, i) => `<li><button class="t" data-t="${i}"><b>${esc(t.n)}</b><small class="num">${t.bpm} BPM · ${t.num}/${t.den} · ${esc((SUBS[t.sub] || SUBS.negra)[0])}</small></button>${t.ej ? '<span class="ej">Ejemplo</span>' : ""}<button class="x" data-x="${i}" aria-label="Borrar ${esc(t.n)}">×</button></li>`).join("") || '<li style="padding:12px;color:var(--mut)">Aún no has guardado ningún tema.</li>';
+}
+function pinta() {
+  pintaTempo(); pintaTiempos(); sesion();
+  $("bPlay").textContent = tocando ? "■ PARAR" : "▶ TOCAR"; $("bPlay").classList.toggle("on", tocando); if (!tocando) $("estado").textContent = "Parado";
+  document.querySelectorAll("#subChips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.s === S.sub));
+  document.querySelectorAll("#sonChips .chip,#sonPeques .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.s === S.son));
+  document.querySelectorAll("#simChips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.s === S.sim));
+  document.querySelectorAll("#luzChips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.s === S.luz));
+  $("bFlash").setAttribute("aria-pressed", S.flash); $("vol").value = S.vol; $("subVol").value = S.subVol;
+  $("trOn").checked = S.tr.on; $("trStep").value = S.tr.step; $("trBars").value = S.tr.bars; $("trMax").value = S.tr.max;
+  $("gapOn").checked = S.gap.on; $("gapPlay").value = S.gap.play; $("gapMute").value = S.gap.mute; $("cin").value = S.cin; $("timer").value = S.timer;
+}
+const salva = () => guarda("compas-ajustes", S);
+function ponBpm(v) { S.bpm = clamp(Math.round(v) || 120, 20, 300); pintaTempo(); salva(); }
+function ponCompas(n, d) { S.num = clamp(n, 1, 16); S.den = d; const a = S.acc.slice(0, S.num); while (a.length < S.num) a.push(1); if (!a.includes(2) && a[0] !== 0) a[0] = 2; S.acc = a; if (tocando) tiempo = tiempo % S.num; pintaTiempos(); salva(); }
+
+/* ---------- Controles ---------- */
+function mantener(b, f) { let r, i; const fin = () => { clearTimeout(r); clearInterval(i); }; b.addEventListener("pointerdown", () => { f(); r = setTimeout(() => i = setInterval(f, 70), 400); }); ["pointerup", "pointerleave", "pointercancel"].forEach(e => b.addEventListener(e, fin)); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }); }
+let taps = [];
+function tap() { const n = performance.now(); if (taps.length && n - taps[taps.length - 1] > 2000) taps = []; taps.push(n); if (taps.length > 6) taps.shift(); if (taps.length >= 2) ponBpm(60000 / ((taps[taps.length - 1] - taps[0]) / (taps.length - 1))); }
+function arranca(d) {
+  const g = (d && d.bpm) ? d : lee("compas-ajustes") || {};
+  S = { ...DEF, ...g, tr: { ...DEF.tr, ...(g.tr || {}) }, gap: { ...DEF.gap, ...(g.gap || {}) } };
+  if (!Array.isArray(S.acc) || S.acc.length !== S.num) S.acc = Array.from({ length: S.num }, (_, i) => i ? 1 : 2);
+  temas = lee("compas-temas") || EJEMPLOS.map(x => ({ ...x }));
+  $("compasChips").innerHTML = COMPASES.map(c => `<button class="chip num" data-c="${c[0]}/${c[1]}">${c[0]}/${c[1]}</button>`).join("");
+  $("subChips").innerHTML = Object.entries(SUBS).map(([k, v]) => `<button class="chip" data-s="${k}">${v[0]}</button>`).join("");
+  $("sonChips").innerHTML = Object.entries(SONES).map(([k, v]) => `<button class="chip" data-s="${k}">${v}</button>`).join("");
+  $("sonPeques").innerHTML = Object.entries(SONES_PEQUES).map(([k, v]) => `<button class="chip" data-s="${k}">${v}</button>`).join("");
+  $("simChips").innerHTML = Object.entries(SIMS).map(([k, v]) => `<button class="chip" data-s="${k}">${v[2] ? v[2] + " " : ""}${v[0]}</button>`).join("");
+  $("nombre").innerHTML = TEMPOS.map(x => `<option value="${x[0]}">${x[0]} · ${x[1]}–${x[2]}</option>`).join("");
+  $("luzChips").innerHTML = Object.entries(LUCES).map(([k, v]) => `<button class="chip" data-s="${k}"><i class="sw2" style="background:${v[1]}"></i>${v[0]}</button>`).join("");
+  if (!SIMS[S.sim]) S.sim = "circulo"; if (!LUCES[S.luz]) S.luz = "ambar"; if (!SONES[S.son] && !SONES_PEQUES[S.son]) S.son = "clic";
+  pinta(); pintaTemas();
+  window.claude?.hot?.snapshot(() => S);
+
+  $("bPlay").onclick = () => tocando ? parar() : tocar();
+  $("bTap").addEventListener("pointerdown", tap);
+  mantener($("bMenos"), () => ponBpm(S.bpm - 1)); mantener($("bMas"), () => ponBpm(S.bpm + 1));
+  $("bpm").onchange = e => ponBpm(+e.target.value); $("bpmR").oninput = e => ponBpm(+e.target.value);
+  document.querySelectorAll("[data-mul]").forEach(b => b.onclick = () => ponBpm(S.bpm * +b.dataset.mul));
+  document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => ponBpm(S.bpm + +b.dataset.add));
+  $("beats").onclick = e => { const b = e.target.closest("button"); if (!b) return; const i = +b.dataset.i; S.acc[i] = { 1: 2, 2: 0, 0: 1 }[S.acc[i]]; pintaTiempos(); salva(); };
+  $("nMas").onclick = () => ponCompas(S.num + 1, S.den); $("nMenos").onclick = () => ponCompas(S.num - 1, S.den);
+  const DS = [2, 4, 8, 16]; $("dMas").onclick = () => ponCompas(S.num, DS[Math.min(3, DS.indexOf(S.den) + 1)]); $("dMenos").onclick = () => ponCompas(S.num, DS[Math.max(0, DS.indexOf(S.den) - 1)]);
+  $("compasChips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; const [n, d] = b.dataset.c.split("/").map(Number); S.acc = []; ponCompas(n, d); if (d === 8 && n % 3 === 0) { S.acc = S.acc.map((_, i) => i % 3 ? 1 : 2); pintaTiempos(); salva(); } };
+  $("subChips").onclick = e => { const b = e.target.closest(".chip"); if (b) { S.sub = b.dataset.s; pinta(); salva(); } };
+  $("nombre").onchange = e => ponBpm(TEMPOS.find(x => x[0] === e.target.value)[3]);
+  $("luzChips").onclick = e => { const b = e.target.closest(".chip"); if (b) { S.luz = b.dataset.s; pinta(); salva(); } };
+  $("simChips").onclick = e => { const b = e.target.closest(".chip"); if (b) { S.sim = b.dataset.s; pinta(); salva(); } };
+  $("sonPeques").onclick = $("sonChips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; S.son = b.dataset.s; pinta(); salva(); if (!tocando) { try { audio(); desbloquea(); ctx.resume(); golpe(ctx.currentTime + 0.05, "A"); golpe(ctx.currentTime + 0.35, "B"); setTimeout(() => { if (!tocando) try { mudoIOS?.pause(); } catch (e2) {} }, 900); } catch (err) {} } };
+  $("vol").oninput = e => { S.vol = +e.target.value; volumen(); salva(); }; $("subVol").oninput = e => { S.subVol = +e.target.value; salva(); };
+  $("bFlash").onclick = () => { S.flash = !S.flash; pinta(); salva(); };
+  const nume = (id, f, a, b) => $(id).onchange = e => { f(clamp(Math.round(+e.target.value) || a, a, b)); pinta(); salva(); };
+  $("trOn").onchange = e => { S.tr.on = e.target.checked; pinta(); salva(); }; nume("trStep", v => S.tr.step = v, 1, 20); nume("trBars", v => S.tr.bars = v, 1, 64); nume("trMax", v => S.tr.max = v, 20, 300);
+  $("gapOn").onchange = e => { S.gap.on = e.target.checked; salva(); }; nume("gapPlay", v => S.gap.play = v, 1, 32); nume("gapMute", v => S.gap.mute = v, 1, 32);
+  $("cin").onchange = e => { S.cin = +e.target.value; salva(); }; $("timer").onchange = e => { S.timer = +e.target.value; salva(); };
+  $("bReset").onclick = () => { S.tocado = 0; S.comp = 0; S.pulsos = 0; if (tocando) t0 = performance.now(); $("aviso").textContent = ""; sesion(); salva(); };
+  $("bGuardar").onclick = () => { const n = $("temaNom").value.trim() || `Tema ${temas.filter(t => !t.ej).length + 1}`; temas.push({ n, bpm: S.bpm, num: S.num, den: S.den, acc: S.acc.slice(), sub: S.sub }); $("temaNom").value = ""; guarda("compas-temas", temas); pintaTemas(); };
+  $("temas").onclick = e => { const x = e.target.closest("[data-x]"), t = e.target.closest("[data-t]");
+    if (x) { temas.splice(+x.dataset.x, 1); guarda("compas-temas", temas); return pintaTemas(); }
+    if (t) { const m = temas[+t.dataset.t]; S.bpm = m.bpm; S.num = m.num; S.den = m.den; S.acc = m.acc.slice(); S.sub = m.sub; if (tocando) tiempo = tiempo % S.num; pinta(); salva(); } };
+  addEventListener("keydown", e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.code === "Space") { e.preventDefault(); $("bPlay").click(); } else if (e.key === "ArrowUp") { e.preventDefault(); ponBpm(S.bpm + 1); } else if (e.key === "ArrowDown") { e.preventDefault(); ponBpm(S.bpm - 1); }
+    else if (e.key === "ArrowRight") ponBpm(S.bpm + 5); else if (e.key === "ArrowLeft") ponBpm(S.bpm - 5); else if (e.key.toLowerCase() === "t") tap(); });
+  document.addEventListener("visibilitychange", async () => { if (tocando && !document.hidden && !cerrojo) { try { cerrojo = await navigator.wakeLock?.request("screen"); } catch (e) {} } });
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(arranca) : arranca(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

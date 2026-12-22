@@ -284,8 +284,8 @@ window.LECCIONES_PENDIENTES = [];
       "numero": 1,
       "titulo": "¿Qué es la Biblia?",
       "juego": "t1-l01",
-      "juegoTitulo": "La estantería",
-      "juegoDesc": "Repaso animado y, después, ordena los libros de la Biblia en su estante"
+      "juegoTitulo": "La estantería y los escritores",
+      "juegoDesc": "Repaso animado y, después, ordena los libros de la Biblia y completa los nombres de sus escritores"
     },
     "mision": {
       "pais": "Guinea Ecuatorial",
@@ -301,16 +301,16 @@ window.LECCIONES_PENDIENTES = [];
     "leccion": {
       "numero": 2,
       "titulo": "¿Cómo es Dios?",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-l02",
+      "juegoTitulo": "La constelación",
+      "juegoDesc": "Repaso animado y, después, enciende una estrella por cada cualidad de Dios"
     },
     "mision": {
       "pais": "Costa de Marfil",
       "titulo": "Un Dios muy especial",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-m02",
+      "juegoTitulo": "Tira de la cuerda",
+      "juegoDesc": "Repaso animado de la historia de Naomi y, después, sácala de la arena acertando"
     }
   },
   {
@@ -319,16 +319,16 @@ window.LECCIONES_PENDIENTES = [];
     "leccion": {
       "numero": 3,
       "titulo": "Dios crea un nuevo mundo",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-l03",
+      "juegoTitulo": "Construye el planeta",
+      "juegoDesc": "Repaso animado y, después, coloca cada cosa en su día de la creación"
     },
     "mision": {
       "pais": "Costa de Marfil",
       "titulo": "Una vida transformada",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-m03",
+      "juegoTitulo": "Antes y después",
+      "juegoDesc": "Repaso animado de la historia de Saint-Clair y, después, ¿antes o después de conocer a Jesús?"
     }
   },
   {
@@ -337,16 +337,16 @@ window.LECCIONES_PENDIENTES = [];
     "leccion": {
       "numero": 4,
       "titulo": "Los primeros seres humanos",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-l04",
+      "juegoTitulo": "En el Edén",
+      "juegoDesc": "Repaso animado y, después, memoria del sexto día y ponle nombre a los animales"
     },
     "mision": {
       "pais": "Costa de Marfil",
       "titulo": "Conocer mejor a Jesús",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-m04",
+      "juegoTitulo": "Sube al árbol",
+      "juegoDesc": "Repaso animado de la historia de Favour y, después, sube al árbol de Zaqueo"
     }
   },
   {
@@ -355,16 +355,16 @@ window.LECCIONES_PENDIENTES = [];
     "leccion": {
       "numero": 5,
       "titulo": "El regalo especial de Dios",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-l05",
+      "juegoTitulo": "La rueda de la semana",
+      "juegoDesc": "Repaso animado y, después, gira la rueda de los siete días"
     },
     "mision": {
       "pais": "Costa de Marfil",
       "titulo": "No hay por qué discutir",
-      "juego": null,
-      "juegoTitulo": "",
-      "juegoDesc": ""
+      "juego": "t1-m05",
+      "juegoTitulo": "El chat de Marc",
+      "juegoDesc": "Repaso animado de la historia de Marc y, después, responde con respeto"
     }
   },
   {

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano Memoria Sol</title>
+<meta name="description" content="Juego musical de memoria para niños: el búho Sol toca unas notas y hay que repetirlas en el piano. Cinco niveles, canciones, oído y piano libre.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1b2354">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Plan: noche de música. Azul marino con amarillo suave; Sol (búho lila con auriculares) en el centro y el piano grande abajo. Tema único, oscuro. */
+:root{color-scheme:dark;--bg:#1b2354;--bg2:#0e1330;--panel:rgba(255,255,255,.07);--solido:#232b5e;--ink:#f3f5ff;--mut:#aab3d9;--sun:#f6d77a;--coral:#f27a8e;--ok:#7fe0a8;--line:rgba(255,255,255,.14);--tecla:#ffffff;--negra:#0b1030;
+  --disp:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:radial-gradient(120% 70% at 50% 0%,#2a3470,transparent 70%),linear-gradient(var(--bg),var(--bg2)) fixed var(--bg2);color:var(--ink);font:500 16px/1.4 var(--body);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:8px}
+h1,h2{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05;text-wrap:balance}
+.app{max-width:760px;margin:0 auto;padding:10px 16px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.pastilla{padding:8px 14px;border-radius:99px;background:var(--panel);border:2px solid var(--line);font-weight:900;font-size:15px;min-height:42px}
+.pastilla[aria-pressed="true"]{background:#3a4480;color:#fff;border-color:#5a66b0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+
+<style>
+.cab{display:flex;align-items:center;gap:12px}.cab>div{flex:1;min-width:0}.cab p{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.logo{width:54px;height:54px;border-radius:16px;background:var(--sun);color:#2a2350;display:grid;place-items:center;font-size:30px;box-shadow:0 5px 0 #b9973f;flex:none}
+.cab h1{font-size:clamp(26px,7.4vw,36px)}.cab h1 b{color:var(--sun)}
+.cab p{margin:0;font-weight:900;font-size:11px;letter-spacing:.24em;color:var(--mut)}
+.cab .sp{flex:1}
+select#inst{background:var(--solido);border:2px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:900;min-height:44px}
+.cab #bSon{border-radius:14px;background:var(--solido)}
+</style>
+<header class="cab">
+  <span class="logo" aria-hidden="true">♫</span>
+  <div><h1>Piano <b>Memoria</b></h1><p>ESCUCHA · RECUERDA · TOCA</p></div>
+  <button class="pastilla" id="bSon" aria-pressed="true" aria-label="Sonido">🔊</button>
+</header>
+
+<style>
+.fila{display:flex;gap:8px;flex-wrap:wrap}
+.fila.modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.fila.modos .pastilla{padding:6px 2px;font-size:clamp(12px,3.3vw,15px);line-height:1.15;border-radius:16px;display:grid;justify-items:center}.fila.modos .pastilla span{font-size:1.4em}
+.fila.niv{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:rgba(0,0,0,.22);border:2px solid var(--line);border-radius:20px;padding:5px;gap:4px}.fila.niv .pastilla{flex:1 0 auto;border:0;background:none;border-radius:14px}.fila.niv .pastilla[aria-pressed="true"]{background:#3a4480}
+.niv .pastilla{font-size:14px;padding:6px 12px;min-height:38px}
+.niv .pastilla::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+</style>
+<nav class="fila modos" id="modos" aria-label="Modo de juego"></nav>
+<div class="fila niv" id="niveles" aria-label="Nivel"></div>
+
+<style>
+.marc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.marc div{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:8px 6px;text-align:center}.marc div:nth-child(2) b{color:var(--sun)}
+.marc small{display:block;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.marc b{font-family:var(--disp);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+#vidas{letter-spacing:2px;font-size:22px;line-height:1.5}
+</style>
+<section class="marc" aria-label="Marcador">
+  <div><small id="tRonda">Ronda</small><b id="ronda">1 / 8</b></div>
+  <div><small>Puntos</small><b id="puntos">0</b></div>
+  <div><small>Vidas</small><b id="vidas">❤️❤️❤️</b></div>
+</section>
+
+<style>
+.escena{position:relative;display:grid;justify-items:center;text-align:center;gap:0;min-height:150px}
+.buho{width:clamp(88px,24vw,150px);height:clamp(88px,24vw,150px);transform-origin:50% 90%}
+.buho.canta{animation:bote .5s ease-in-out infinite}.buho.feliz{animation:salto .6s ease 2}.buho.triste{animation:nono .5s ease 2}
+@keyframes bote{50%{transform:translateY(-6px) rotate(-3deg)}}@keyframes salto{40%{transform:translateY(-22px) scale(1.06)}}@keyframes nono{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.buho .parp{animation:parp 4s infinite;transform-origin:50% 42%}@keyframes parp{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.buho .ala{transform-origin:50% 30%}.buho.canta .ala.i{animation:alai .5s ease-in-out infinite}.buho.canta .ala.d{animation:alad .5s ease-in-out infinite}
+@keyframes alai{50%{transform:rotate(18deg)}}@keyframes alad{50%{transform:rotate(-18deg)}}
+.deco{position:absolute;inset:0;pointer-events:none;color:var(--mut);font-size:22px}.deco i{position:absolute;font-style:normal;opacity:.6;animation:flota 5s ease-in-out infinite}.deco i:nth-child(1){left:14%;top:10%}.deco i:nth-child(2){right:16%;top:22%;animation-delay:-2s;color:var(--sun)}.deco i:nth-child(3){left:8%;top:52%;animation-delay:-3.4s;color:var(--sun);font-size:16px}
+@keyframes flota{50%{transform:translateY(-8px)}}
+.escena h2{font-size:clamp(22px,6vw,30px)}.escena p{margin:0;color:var(--mut);font-weight:700;max-width:34ch;text-wrap:balance}
+.puntos{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px;min-height:16px}
+.puntos i{width:14px;height:14px;border-radius:50%;background:var(--line);transition:transform .15s,background .15s}.puntos i.ya{background:var(--ok);transform:scale(1.15)}.puntos i.son{background:var(--sun);transform:scale(1.4)}
+</style>
+<section class="escena" aria-live="polite">
+  <div class="deco" aria-hidden="true"><i>♪</i><i>♫</i><i>✦</i></div>
+  <svg class="buho" id="buho" viewBox="0 0 140 140" aria-hidden="true">
+    <ellipse cx="70" cy="134" rx="34" ry="4.5" fill="rgba(0,0,0,.28)"/>
+    <path d="M24 60a46 46 0 0 1 92 0" fill="none" stroke="#f6d77a" stroke-width="7" stroke-linecap="round"/>
+    <path class="ala i" d="M30 78c-12 6-13 24-5 32 9-3 15-15 14-28z" fill="#6a63c7"/><path class="ala d" d="M110 78c12 6 13 24 5 32-9-3-15-15-14-28z" fill="#6a63c7"/>
+    <path d="M36 30l14 14-18 6zM104 30l4 20-18-6z" fill="#7b74d6"/>
+    <path d="M70 30c25 0 40 20 40 48s-15 52-40 52-40-24-40-52 15-48 40-48z" fill="#7b74d6"/>
+    <ellipse cx="70" cy="102" rx="23" ry="25" fill="#cfc9f7"/>
+    <text x="70" y="113" text-anchor="middle" font-size="26" fill="#7b74d6" font-family="serif">♫</text>
+    <path d="M40 62c0-14 13-22 30-22s30 8 30 22-13 24-30 24-30-10-30-24z" fill="#fff4dc"/>
+    <g class="parp"><circle cx="56" cy="62" r="12" fill="#fff"/><circle cx="84" cy="62" r="12" fill="#fff"/><circle cx="57" cy="63" r="8" fill="#221c3d"/><circle cx="85" cy="63" r="8" fill="#221c3d"/><circle cx="60" cy="60" r="2.8" fill="#fff"/><circle cx="88" cy="60" r="2.8" fill="#fff"/></g>
+    <ellipse cx="43" cy="76" rx="6" ry="3.6" fill="#f4a9b8"/><ellipse cx="97" cy="76" rx="6" ry="3.6" fill="#f4a9b8"/>
+    <path d="M70 70l-7 6q7 9 14 0z" fill="#f0a23c"/>
+    <rect x="16" y="52" width="16" height="30" rx="8" fill="#f6d77a"/><rect x="108" y="52" width="16" height="30" rx="8" fill="#f6d77a"/>
+    <ellipse cx="57" cy="130" rx="10" ry="4.5" fill="#f2c14e"/><ellipse cx="83" cy="130" rx="10" ry="4.5" fill="#f2c14e"/>
+  </svg>
+  <h2 id="msgT">¡Hola! Soy Sol</h2><p id="msgP">Yo toco unas notas y tú las repites. Pulsa «¡A jugar!».</p><div class="puntos" id="puntosSec"></div>
+</section>
+
+<style>
+.piano{position:relative;background:var(--negra);border:2px solid var(--line);border-radius:22px;padding:12px 10px 10px;user-select:none;-webkit-user-select:none;touch-action:none}
+.blancas{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;height:clamp(150px,27vh,250px)}
+.tecla{position:relative;background:var(--tecla);border-radius:6px 6px 12px 12px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding-bottom:12px;color:#18304a;font-family:var(--disp);font-weight:800;font-size:clamp(15px,4vw,22px);transition:transform .06s,background .08s}
+.tecla::before{content:"";width:clamp(14px,4vw,22px);aspect-ratio:1;border-radius:50%;background:var(--c)}
+.tecla small{font:900 10px var(--body);color:#7d8fa3}
+.tecla.luz,.tecla:active{background:var(--c);transform:translateY(3px);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 0 26px 4px var(--c)}
+.tecla.luz::before,.tecla:active::before{background:#fff}
+.tecla.mal{background:#ffd0d0;animation:tiembla .3s}@keyframes tiembla{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.tecla.off{background:color-mix(in srgb,var(--tecla) 38%,var(--negra));color:rgba(255,255,255,.35)}.tecla.off::before{opacity:.25}.tecla.off small{color:rgba(255,255,255,.25)}
+.tecla.pista{box-shadow:inset 0 -10px 0 rgba(0,0,0,.12),0 0 0 4px var(--sun)}
+.negras{position:absolute;left:10px;right:10px;top:12px;height:58%;pointer-events:none}
+.negra{position:absolute;top:0;width:8.2%;height:100%;margin-left:-4.1%;background:linear-gradient(#2b3f58,#0e1826);border-radius:0 0 8px 8px;pointer-events:auto;box-shadow:inset 0 -8px 0 rgba(255,255,255,.08);transition:transform .06s}
+.negra.luz,.negra:active{background:var(--c);transform:translateY(3px)}
+.negra.off{opacity:.45;pointer-events:none}
+.piano.espera .tecla,.piano.espera .negra{pointer-events:none}
+</style>
+<section class="piano" id="piano" aria-label="Piano"><div class="blancas" id="blancas"></div><div class="negras" id="negras"></div></section>
+
+<style>
+.acc{display:flex;gap:10px}
+#bJugar{flex:1;min-height:62px;border-radius:20px;background:var(--sun);color:#2a2350;font-family:var(--disp);font-size:26px;font-weight:800;box-shadow:0 6px 0 color-mix(in srgb,var(--sun) 60%,#000)}
+#bJugar:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--sun) 60%,#000)}
+#bRep{min-width:112px;border-radius:20px;background:var(--solido);border:2px solid var(--line);font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.25)}#bRep:disabled{opacity:.4}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-weight:700}
+.pie b{color:var(--sun);font-family:var(--disp);font-size:20px}.pie button{font-weight:900;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.extra{display:flex;gap:8px;flex-wrap:wrap}
+dialog{border:2px solid var(--line);border-radius:22px;padding:20px;max-width:min(520px,92vw);background:var(--solido);color:var(--ink)}dialog::backdrop{background:rgba(10,20,36,.6)}
+dialog h2{font-size:26px;margin-bottom:8px}dialog li{margin:6px 0}dialog .pastilla{margin-top:10px}
+.conf{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<section class="acc"><button id="bJugar">▶ ¡A jugar!</button><button id="bRep" disabled>↻ Repetir</button></section>
+<section class="extra" id="extra"></section>
+<div class="fila" style="align-items:center;gap:10px"><label for="inst" style="font-weight:900;color:var(--mut)">Instrumento</label><select id="inst" aria-label="Instrumento"><option value="piano">🎹 Piano</option><option value="xilo">🎼 Xilófono</option><option value="flauta">🎶 Flauta</option><option value="campana">🔔 Campanas</option></select></div>
+<footer class="pie"><span>🏆 Récord <b id="record">0</b></span><button id="bAyuda">¿Cómo jugar?</button><button id="bReini">Reiniciar</button></footer>
+
+<p style="margin:0;text-align:center;font-size:13px;color:var(--mut)"><a href="../" style="color:var(--sun);font-weight:900">← Escuela Sabática</a> · <a href="../../" style="color:var(--mut)">Recursos Adventistas</a><br>Sitio personal, sin relación oficial con la Iglesia Adventista del Séptimo Día.</p>
+<dialog id="ayuda" aria-labelledby="ayT">
+  <h2 id="ayT">¿Cómo jugar?</h2>
+  <ul>
+    <li><b>Memoria:</b> Sol toca unas notas. Repítelas en el mismo orden. Cada ronda añade una más.</li>
+    <li><b>Canciones:</b> aprende una canción frase a frase. Sol toca, tú repites.</li>
+    <li><b>Oído:</b> Sol toca una nota sin enseñarla. ¿Cuál fue?</li>
+    <li><b>Libre:</b> toca lo que quieras, grábalo y escúchalo.</li>
+    <li><b>Niveles:</b> Peques usa 3 notas y va despacio. Maestro usa las 13 teclas y no enciende luces: solo oído.</li>
+    <li>Con teclado: A S D F G H J K son las blancas y W E T Y U las negras.</li>
+  </ul>
+  <button class="pastilla" id="ayCerrar">Entendido</button>
+</dialog>
+<canvas class="conf" id="conf" aria-hidden="true"></canvas>
+</main>
+
+<script>
+/* ---------- Datos ---------- */
+const NOTAS = ["Do", "Do♯", "Re", "Re♯", "Mi", "Fa", "Fa♯", "Sol", "Sol♯", "La", "La♯", "Si", "Do"];
+const COLOR = ["#ef5d60", "#f08a4b", "#f6a13a", "#f2c12e", "#f7d046", "#57b86a", "#35a99a", "#2a9fd6", "#4b83e0", "#5a6fe0", "#8a63d8", "#b25fc7", "#ef5d60"];
+const BLANCAS = [0, 2, 4, 5, 7, 9, 11, 12], NEGRAS = [1, 3, 6, 8, 10], TECLADO = { a: 0, w: 1, s: 2, e: 3, d: 4, f: 5, t: 6, g: 7, y: 8, h: 9, u: 10, j: 11, k: 12 };
+const LETRA = Object.fromEntries(Object.entries(TECLADO).map(([k, v]) => [v, k.toUpperCase()]));
+const NIVELES = {
+  peques:   { n: "Peques",     c: "#57b86a", notas: [0, 4, 7],                 ms: 760, rondas: 6,  ini: 1, vidas: 5, rep: 99, luces: true },
+  facil:    { n: "Fácil",      c: "#2a9fd6", notas: [0, 2, 4],                 ms: 620, rondas: 8,  ini: 1, vidas: 3, rep: 99, luces: true },
+  medio:    { n: "Intermedio", c: "#f2c12e", notas: [0, 2, 4, 5, 7],           ms: 500, rondas: 10, ini: 2, vidas: 3, rep: 5,  luces: true },
+  experto:  { n: "Experto",    c: "#ef5d60", notas: [0, 2, 4, 5, 7, 9, 11, 12], ms: 400, rondas: 12, ini: 3, vidas: 3, rep: 3,  luces: true },
+  maestro:  { n: "Maestro",    c: "#8a63d8", notas: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], ms: 360, rondas: 12, ini: 3, vidas: 3, rep: 2, luces: false }
+};
+const MODOS = { memoria: ["🧠", "Memoria"], canciones: ["🎵", "Canciones"], oido: ["👂🏼", "Oído"], libre: ["🎹", "Libre"] };
+/* Melodías tradicionales, por frases. Cada nota: semitono desde Do; un número negativo alarga la nota anterior. */
+const CANCIONES = {
+  estrellita: ["Estrellita, ¿dónde estás?", [[0, 0, 7, 7, 9, 9, 7], [5, 5, 4, 4, 2, 2, 0], [7, 7, 5, 5, 4, 4, 2], [7, 7, 5, 5, 4, 4, 2], [0, 0, 7, 7, 9, 9, 7], [5, 5, 4, 4, 2, 2, 0]]],
+  pollitos: ["Los pollitos dicen", [[0, 2, 4, 5, 7, 7], [9, 9, 9, 9, 7], [5, 5, 5, 5, 4, 4], [2, 2, 2, 2, 0]]],
+  corderito: ["María tenía un corderito", [[4, 2, 0, 2, 4, 4, 4], [2, 2, 2], [4, 7, 7], [4, 2, 0, 2, 4, 4, 4], [4, 2, 2, 4, 2, 0]]],
+  alegria: ["Himno de la alegría", [[4, 4, 5, 7], [7, 5, 4, 2], [0, 0, 2, 4], [4, 2, 2], [4, 4, 5, 7], [7, 5, 4, 2], [0, 0, 2, 4], [2, 0, 0]]],
+  navidad: ["Navidad, Navidad", [[4, 4, 4], [4, 4, 4], [4, 7, 0, 2, 4], [5, 5, 5, 5], [5, 4, 4, 4], [4, 2, 2, 4, 2, 7]]]
+};
+const $ = id => document.getElementById(id), espera = ms => new Promise(r => setTimeout(r, ms));
+const lee = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+/* ---------- Estado ---------- */
+let E = { modo: "memoria", nivel: "facil", inst: "piano", son: true, cancion: "estrellita" };
+let J = { fase: "idle", ronda: 1, puntos: 0, vidas: 3, sec: [], pos: 0, reps: 0, turno: 0, frase: 0, objetivo: null, hechas: 0 };
+let records = lee("piano-sol-records") || {}, grab = null, grabado = lee("piano-sol-grabacion") || [];
+const N = () => NIVELES[E.nivel], claveRec = () => E.modo + "-" + E.nivel + (E.modo === "canciones" ? "-" + E.cancion : "");
+
+/* ---------- Sonido ---------- */
+let ctx = null, salida = null, mudoIOS = null;
+const SILENCIO = "data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+function audio() {
+  if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); salida = ctx.createGain(); salida.gain.value = 0.9; salida.connect(ctx.destination); }
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  try { if (!mudoIOS) { mudoIOS = new Audio(SILENCIO); mudoIOS.loop = true; mudoIOS.setAttribute("playsinline", ""); } const p = mudoIOS.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  if (ctx.state !== "running") ctx.resume().catch(() => {});
+  return ctx;
+}
+function suena(semi, dur = 0.7) {
+  if (!E.son) return; audio(); const t = ctx.currentTime + 0.01, f = 261.63 * Math.pow(2, semi / 12), g = ctx.createGain(); g.connect(salida);
+  const osc = (tipo, fr, vol) => { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = tipo; o.frequency.value = fr; a.gain.value = vol; o.connect(a); a.connect(g); o.start(t); o.stop(t + dur + 1.4); return o; };
+  if (E.inst === "xilo") { osc("sine", f * 2, 0.7); osc("sine", f * 6, 0.12); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.7, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); }
+  else if (E.inst === "flauta") { const o = osc("sine", f * 2, 0.6); osc("triangle", f * 2, 0.12); const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = 5; lg.gain.value = 5; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur + 0.4); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5, t + 0.07); g.gain.setValueAtTime(0.5, t + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.25); }
+  else if (E.inst === "campana") { osc("sine", f * 2, 0.5); osc("sine", f * 4.2, 0.2); osc("sine", f * 5.4, 0.1); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5); }
+  else { osc("triangle", f, 0.6); osc("sine", f * 2, 0.22); osc("sine", f * 3, 0.07); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.75, t + 0.006); g.gain.exponentialRampToValueAtTime(0.25, t + 0.18); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.9); }
+}
+function efecto(tipo) {
+  if (!E.son) return; audio(); const t = ctx.currentTime + 0.01;
+  const nota = (f, d, cuando, tipoO = "sine", v = 0.3) => { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = tipoO; o.frequency.value = f; a.gain.setValueAtTime(0.0001, t + cuando); a.gain.exponentialRampToValueAtTime(v, t + cuando + 0.01); a.gain.exponentialRampToValueAtTime(0.0001, t + cuando + d); o.connect(a); a.connect(salida); o.start(t + cuando); o.stop(t + cuando + d + 0.05); };
+  if (tipo === "mal") { nota(180, 0.25, 0, "sawtooth", 0.18); nota(140, 0.3, 0.12, "sawtooth", 0.18); }
+  if (tipo === "bien") { nota(784, 0.12, 0); nota(1047, 0.18, 0.1); }
+  if (tipo === "gana") [523, 659, 784, 1047, 1319].forEach((f, i) => nota(f, 0.25, i * 0.11));
+}
+
+/* ---------- Piano ---------- */
+const tecla = s => document.querySelector(`[data-s="${s}"]`);
+function pintaPiano() {
+  $("blancas").innerHTML = BLANCAS.map(s => `<button class="tecla" data-s="${s}" style="--c:${COLOR[s]}" aria-label="${NOTAS[s]}${s === 12 ? " agudo" : ""}">${NOTAS[s]}<small>${LETRA[s]}</small></button>`).join("");
+  $("negras").innerHTML = NEGRAS.map(s => `<button class="negra" data-s="${s}" style="--c:${COLOR[s]};left:${(BLANCAS.filter(b => b < s).length) / 8 * 100}%" aria-label="${NOTAS[s]}"></button>`).join("");
+}
+function activas() { const set = E.modo === "libre" ? NIVELES.maestro.notas : E.modo === "canciones" ? NIVELES.experto.notas : N().notas; document.querySelectorAll("[data-s]").forEach(b => b.classList.toggle("off", !set.includes(+b.dataset.s))); }
+function luz(s, ms = 320, cls = "luz") { const b = tecla(s); if (!b) return; b.classList.add(cls); setTimeout(() => b.classList.remove(cls), ms); }
+function pulsa(s) {
+  if (tecla(s).classList.contains("off") || $("piano").classList.contains("espera")) return;
+  suena(s); luz(s, 220); if (grab) grab.push([performance.now() - grab.t0, s]);
+  if (J.fase === "toca") comprueba(s); else if (J.fase === "adivina") adivina(s); else if (E.modo === "libre") sol("canta", 600);
+}
+
+/* ---------- Sol ---------- */
+let tSol = null;
+function sol(estado, ms = 1200) { const b = $("buho"); b.classList.remove("canta", "feliz", "triste"); void b.offsetWidth; if (estado) b.classList.add(estado); clearTimeout(tSol); if (estado && ms) tSol = setTimeout(() => b.classList.remove(estado), ms); }
+function dice(t, p = "") { $("msgT").textContent = t; $("msgP").textContent = p; }
+function puntitos(total, hechos = 0, sonando = -1) { $("puntosSec").innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i < hechos ? "ya" : ""} ${i === sonando ? "son" : ""}"></i>`).join(""); }
+function marcador() {
+  const n = N(), tot = E.modo === "canciones" ? CANCIONES[E.cancion][1].length : E.modo === "oido" ? 10 : n.rondas;
+  $("tRonda").textContent = E.modo === "canciones" ? "Frase" : E.modo === "oido" ? "Pregunta" : "Ronda";
+  $("ronda").textContent = E.modo === "libre" ? "∞" : `${Math.min(J.ronda, tot)} / ${tot}`; $("puntos").textContent = J.puntos;
+  $("vidas").textContent = E.modo === "libre" ? "🎶" : "❤️".repeat(Math.max(0, J.vidas)) + "🤍".repeat(Math.max(0, n.vidas - J.vidas));
+  $("record").textContent = records[claveRec()] || 0;
+  $("bRep").disabled = !(J.fase === "toca" || J.fase === "adivina") || J.reps >= n.rep; $("bRep").textContent = n.rep > 20 ? "↻ Repetir" : `↻ Repetir (${Math.max(0, n.rep - J.reps)})`;
+  $("bJugar").textContent = J.fase === "idle" || J.fase === "fin" ? (E.modo === "libre" ? "▶ Tocar con Sol" : "▶ ¡A jugar!") : "■ Parar";
+}
+
+/* ---------- Juego ---------- */
+let turno = 0;
+async function tocaSec(sec, conLuz = true) {
+  const mio = ++turno; J.fase = "escucha"; $("piano").classList.add("espera"); sol("canta", 0); marcador();
+  await espera(450);
+  for (let i = 0; i < sec.length; i++) { if (mio !== turno) return false; puntitos(sec.length, 0, i); suena(sec[i], N().ms / 900); if (conLuz) luz(sec[i], N().ms * 0.7); await espera(N().ms); }
+  if (mio !== turno) return false; $("piano").classList.remove("espera"); sol(null); puntitos(sec.length, 0); return true;
+}
+function nuevaNota(prev) { const s = N().notas; let x; do { x = s[Math.floor(Math.random() * s.length)]; } while (prev.length >= 2 && prev[prev.length - 1] === x && prev[prev.length - 2] === x); return x; }
+async function ronda() {
+  const n = N();
+  if (E.modo === "memoria") { while (J.sec.length < n.ini + J.ronda - 1) J.sec.push(nuevaNota(J.sec)); dice(`Ronda ${J.ronda}: escucha`, `${J.sec.length} nota${J.sec.length > 1 ? "s" : ""}. ${n.luces ? "Mira qué teclas se encienden." : "Sin luces: solo con el oído."}`); }
+  if (E.modo === "canciones") { J.sec = CANCIONES[E.cancion][1][J.ronda - 1]; dice(`Frase ${J.ronda}: escucha`, CANCIONES[E.cancion][0]); }
+  if (!(await tocaSec(J.sec, E.modo === "canciones" ? E.nivel !== "maestro" : n.luces))) return;
+  J.fase = "toca"; J.pos = 0; dice("¡Tu turno!", "Repite las notas en el mismo orden."); pista(); marcador();
+}
+function pista() { document.querySelectorAll(".pista").forEach(b => b.classList.remove("pista")); if (J.fase === "toca" && (E.nivel === "peques" || (E.modo === "canciones" && E.nivel === "facil"))) tecla(J.sec[J.pos])?.classList.add("pista"); }
+async function comprueba(s) {
+  if (s === J.sec[J.pos]) {
+    J.pos++; J.puntos += 10; puntitos(J.sec.length, J.pos); pista(); marcador();
+    if (J.pos < J.sec.length) return;
+    J.fase = "pausa"; J.puntos += 10 * J.ronda; efecto("bien"); sol("feliz"); const tot = E.modo === "canciones" ? CANCIONES[E.cancion][1].length : N().rondas;
+    dice(["¡Muy bien!", "¡Genial!", "¡Qué oído!", "¡Perfecto!"][J.ronda % 4], J.ronda < tot ? "Vamos con la siguiente." : ""); marcador();
+    await espera(1100); if (J.fase !== "pausa") return;
+    if (J.ronda >= tot) return E.modo === "canciones" ? cancionEntera() : fin(true);
+    J.ronda++; ronda();
+  } else falla(s);
+}
+async function falla(s) {
+  J.fase = "pausa"; J.vidas--; efecto("mal"); luz(s, 350, "mal"); sol("triste"); document.querySelectorAll(".pista").forEach(b => b.classList.remove("pista")); marcador();
+  if (J.vidas <= 0) return fin(false);
+  dice("¡Casi!", "Escucha otra vez con atención."); await espera(1100); if (J.fase !== "pausa") return;
+  if (!(await tocaSec(J.sec, true))) return; J.fase = "toca"; J.pos = 0; dice("¡Tu turno!", "Inténtalo de nuevo."); pista(); marcador();
+}
+async function cancionEntera() {
+  dice("¡Te la sabes!", "Escucha la canción entera."); const todo = CANCIONES[E.cancion][1].flat(); J.sec = todo; if (!(await tocaSec(todo, true))) return; fin(true);
+}
+async function pregunta() {
+  const n = N(), mio = ++turno; J.fase = "escucha"; $("piano").classList.add("espera"); sol("canta", 0); dice(`Pregunta ${J.ronda}: escucha`, "Primero suena Do, y luego la nota misteriosa."); puntitos(0); marcador();
+  await espera(500); if (mio !== turno) return; suena(0, 0.5); luz(0, 400); await espera(800); if (mio !== turno) return;
+  J.objetivo = n.notas[Math.floor(Math.random() * n.notas.length)]; suena(J.objetivo, 0.7); await espera(700); if (mio !== turno) return;
+  $("piano").classList.remove("espera"); sol(null); J.fase = "adivina"; dice("¿Qué nota fue?", "Toca la tecla que crees."); marcador();
+}
+async function adivina(s) {
+  J.fase = "pausa";
+  if (s === J.objetivo) { J.puntos += 20; J.hechas++; efecto("bien"); sol("feliz"); dice("¡Sí! Era " + NOTAS[s], ""); }
+  else { J.vidas--; efecto("mal"); luz(s, 350, "mal"); sol("triste"); dice("Era " + NOTAS[J.objetivo], "Mira cuál se enciende y escúchala."); await espera(500); suena(J.objetivo); luz(J.objetivo, 700); }
+  marcador(); await espera(1300); if (J.fase !== "pausa") return;
+  if (J.vidas <= 0) return fin(false); if (J.ronda >= 10) return fin(true); J.ronda++; pregunta();
+}
+function fin(gano) {
+  J.fase = "fin"; turno++; $("piano").classList.remove("espera"); document.querySelectorAll(".pista").forEach(b => b.classList.remove("pista"));
+  const k = claveRec(), nuevo = J.puntos > (records[k] || 0); if (nuevo) { records[k] = J.puntos; guarda("piano-sol-records", records); }
+  if (gano) { efecto("gana"); sol("feliz", 2400); confeti(); dice(nuevo ? "¡Nuevo récord!" : "¡Lo conseguiste!", `${J.puntos} puntos en ${N().n}. ${sigNivel() ? "¿Probamos " + NIVELES[sigNivel()].n + "?" : "¡Eres maestro del piano!"}`); }
+  else { sol("triste"); dice("Se acabaron las vidas", `Hiciste ${J.puntos} puntos${nuevo ? ": ¡nuevo récord!" : ""}. Pulsa «¡A jugar!» para intentarlo otra vez.`); }
+  marcador(); extras();
+}
+const sigNivel = () => { const k = Object.keys(NIVELES), i = k.indexOf(E.nivel); return i < k.length - 1 ? k[i + 1] : null; };
+function empezar() {
+  audio(); turno++; J = { fase: "pausa", ronda: 1, puntos: 0, vidas: N().vidas, sec: [], pos: 0, reps: 0, objetivo: null, hechas: 0 }; extras();
+  if (E.modo === "libre") { J.fase = "idle"; return demo(); }
+  if (E.modo === "oido") return pregunta(); ronda();
+}
+function parar() { turno++; J.fase = "idle"; J.ronda = 1; J.puntos = 0; J.vidas = N().vidas; J.sec = []; $("piano").classList.remove("espera"); document.querySelectorAll(".pista").forEach(b => b.classList.remove("pista")); sol(null); saludo(); puntitos(0); marcador(); extras(); }
+async function demo() { dice("¡Escucha esto!", "Luego toca tú lo que quieras."); const s = CANCIONES.alegria[1].slice(0, 4).flat(); await tocaSec(s, true); J.fase = "idle"; dice("Ahora tú", "Toca libre. Puedes grabarte y escucharte."); marcador(); }
+function saludo() {
+  const n = N(), t = { memoria: `${n.n}: ${n.notas.length} notas${n.luces ? "" : ", sin luces"}. Yo toco y tú repites.`, canciones: `Vamos a aprender «${CANCIONES[E.cancion][0]}», frase a frase.`, oido: `Yo toco una nota escondida entre ${n.notas.length}. ¿Sabrás cuál es?`, libre: "Toca lo que quieras. Yo bailo contigo." }[E.modo];
+  dice("¡Hola! Soy Sol", t + (E.modo === "libre" ? "" : " Pulsa «¡A jugar!»."));
+}
+
+/* ---------- Pantalla ---------- */
+function extras() {
+  const x = $("extra"); x.innerHTML = "";
+  if (E.modo === "canciones") x.innerHTML = Object.entries(CANCIONES).map(([k, v]) => `<button class="pastilla" data-can="${k}" aria-pressed="${k === E.cancion}">${v[0]}</button>`).join("");
+  if (E.modo === "libre") x.innerHTML = `<button class="pastilla" id="bGrab" aria-pressed="${!!grab}">${grab ? "⏹ Parar grabación" : "⏺ Grabar"}</button><button class="pastilla" id="bOir" ${grabado.length ? "" : "disabled"}>▶ Escuchar lo grabado${grabado.length ? ` (${grabado.length} notas)` : ""}</button>`;
+  if (J.fase === "fin" && sigNivel() && E.modo !== "libre" && J.vidas > 0) x.insertAdjacentHTML("beforeend", `<button class="pastilla" data-niv="${sigNivel()}">Subir a ${NIVELES[sigNivel()].n} →</button>`);
+}
+function pinta() {
+  $("modos").innerHTML = Object.entries(MODOS).map(([k, v]) => `<button class="pastilla" data-modo="${k}" aria-pressed="${k === E.modo}"><span aria-hidden="true">${v[0]}</span>${v[1]}</button>`).join("");
+  $("niveles").innerHTML = Object.entries(NIVELES).map(([k, v]) => `<button class="pastilla" data-niv="${k}" style="--c:${v.c}" aria-pressed="${k === E.nivel}">${v.n}</button>`).join("");
+  $("niveles").style.display = E.modo === "libre" ? "none" : ""; $("inst").value = E.inst; $("bSon").textContent = E.son ? "🔊" : "🔇"; $("bSon").setAttribute("aria-pressed", E.son);
+  activas(); marcador(); extras(); guarda("piano-sol-ajustes", E);
+}
+function confeti() {
+  const c = $("conf"), g = c.getContext("2d"); c.width = innerWidth; c.height = innerHeight; const P = Array.from({ length: 90 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * 0.4, v: 2 + Math.random() * 4, d: Math.random() * 6.28, c: COLOR[Math.floor(Math.random() * 12)], s: 5 + Math.random() * 7 })); let f = 0;
+  (function paso() { g.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.y += p.v; p.x += Math.sin(p.d + f / 14) * 1.6; g.fillStyle = p.c; g.fillRect(p.x, p.y, p.s, p.s * 0.6); }); if (f++ < 150) requestAnimationFrame(paso); else g.clearRect(0, 0, c.width, c.height); })();
+}
+
+/* ---------- Arranque ---------- */
+function arranca(d) {
+  E = { ...E, ...(lee("piano-sol-ajustes") || {}), ...(d && d.modo ? d : {}) }; if (!NIVELES[E.nivel]) E.nivel = "facil"; if (!MODOS[E.modo]) E.modo = "memoria"; if (!CANCIONES[E.cancion]) E.cancion = "estrellita";
+  pintaPiano(); J.vidas = N().vidas; pinta(); saludo();
+  window.claude?.hot?.snapshot(() => E);
+  $("piano").addEventListener("pointerdown", e => { const b = e.target.closest("[data-s]"); if (!b) return; e.preventDefault(); pulsa(+b.dataset.s); });
+  addEventListener("keydown", e => { if (e.repeat || e.ctrlKey || e.metaKey || /SELECT|INPUT/.test(e.target.tagName)) return; const s = TECLADO[e.key.toLowerCase()]; if (s !== undefined) pulsa(s); else if (e.code === "Space") { e.preventDefault(); $("bJugar").click(); } });
+  $("bJugar").onclick = () => (J.fase === "idle" || J.fase === "fin") ? empezar() : parar();
+  $("bRep").onclick = async () => { if (J.reps >= N().rep) return; J.reps++; if (J.fase === "adivina") { $("piano").classList.add("espera"); suena(0, 0.5); luz(0, 400); await espera(800); suena(J.objetivo); await espera(600); $("piano").classList.remove("espera"); return marcador(); }
+    if (await tocaSec(J.sec, true)) { J.fase = "toca"; J.pos = 0; dice("¡Tu turno!", "Repite las notas en el mismo orden."); pista(); marcador(); } };
+  $("bReini").onclick = parar;
+  $("modos").onclick = e => { const b = e.target.closest("[data-modo]"); if (!b) return; E.modo = b.dataset.modo; parar(); pinta(); };
+  $("niveles").onclick = e => { const b = e.target.closest("[data-niv]"); if (!b) return; E.nivel = b.dataset.niv; parar(); pinta(); };
+  $("extra").onclick = e => {
+    const c = e.target.closest("[data-can]"), n = e.target.closest("[data-niv]");
+    if (c) { E.cancion = c.dataset.can; parar(); return pinta(); }
+    if (n) { E.nivel = n.dataset.niv; pinta(); return empezar(); }
+    if (e.target.id === "bGrab") { if (grab) { grabado = grab.slice(); guarda("piano-sol-grabacion", grabado); grab = null; dice("¡Grabado!", `${grabado.length} notas. Pulsa «Escuchar lo grabado».`); } else { audio(); grab = []; grab.t0 = performance.now(); dice("Grabando…", "Toca tu melodía y pulsa «Parar grabación»."); } extras(); }
+    if (e.target.id === "bOir" && grabado.length) { const mio = ++turno, t0 = grabado[0][0]; sol("canta", grabado[grabado.length - 1][0] - t0 + 600); grabado.forEach(([t, s]) => setTimeout(() => { if (mio === turno) { suena(s); luz(s, 220); } }, t - t0)); }
+  };
+  $("inst").onchange = e => { E.inst = e.target.value; guarda("piano-sol-ajustes", E); suena(0); setTimeout(() => suena(4), 220); setTimeout(() => suena(7), 440); };
+  $("bSon").onclick = () => { E.son = !E.son; pinta(); if (E.son) suena(7); };
+  $("bAyuda").onclick = () => $("ayuda").showModal(); $("ayCerrar").onclick = () => $("ayuda").close();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(arranca) : arranca(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

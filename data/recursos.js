@@ -37,6 +37,21 @@ window.CATEGORIAS = {
 
 window.RECURSOS = [
   {
+    id: "piano-memoria-sol",
+    titulo: "Piano Memoria Sol",
+    descripcion: "Juego musical para niños: el búho Sol toca unas notas y hay que repetirlas en el piano. Cinco niveles, de Peques a Maestro, canciones para aprender frase a frase, juego de oído y piano libre con grabación.",
+    categoria: "musica",
+    formato: "Enlace",
+    tipo: "gratis",
+    destacado: true,
+    peso: "",
+    detalles: "5 niveles · 4 modos · 4 instrumentos",
+    etiquetas: ["piano", "música", "memoria", "niños", "juego", "notas", "do re mi", "oído", "canciones"],
+    portada: "",
+    archivo: "escuela-sabatica/piano-memoria/",
+    fecha: "2026-12-22"
+  },
+  {
     id: "compas-metronomo",
     titulo: "Compás: metrónomo para ensayar",
     descripcion: "Metrónomo completo que funciona en el móvil y en el ordenador. Botones grandes que se iluminan en cada tiempo, con sonidos y dibujos para niños, entrenador de velocidad, compases en silencio y lista de temas.",

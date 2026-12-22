@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>¿Qué es la Biblia? · Lección 1 · Menores A</title>
+<title>¿Qué es la Biblia? · Menores A</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0c1030">
 <link rel="icon" href="icon-192.png">
@@ -19,6 +19,19 @@
 .libro{flex:none;margin:0 auto clamp(8px,1.4vw,18px);display:flex;align-items:center;gap:.8em;padding:.5em 1.1em;border-radius:1em;background:#fff;color:#1a2140;font-weight:900;font-size:clamp(22px,3.6vw,48px);box-shadow:0 14px 34px rgba(0,0,0,.4);animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
 .libro i{font-style:normal;font-size:1.2em}.libro small{display:block;font-size:.36em;color:#6a7396;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 @media (max-width:700px){.est{grid-template-columns:repeat(2,1fr)}}
+
+.cita{display:flex;gap:.5em;justify-content:center;margin:.5em 0 0}.cita span{background:#fff;color:#1a2140;font-weight:900;font-size:clamp(26px,4.4vw,60px);padding:.2em .5em;border-radius:.4em;animation:pop .5s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.cita small{display:block;font-size:.26em;letter-spacing:.1em;text-transform:uppercase;color:#6a7396}
+.p2t{flex:none;font-size:clamp(16px,2.2vw,28px);font-weight:900;color:var(--gold);margin-bottom:.5em;text-wrap:balance}
+.hueco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(3px,.8vw,12px);font-weight:900;font-size:clamp(34px,8.4vw,120px);letter-spacing:.02em;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+.hueco span{display:inline-block;min-width:.62em;text-align:center}.hueco .vac{color:rgba(255,255,255,.45)}.hueco .vac.ya{color:var(--gold);animation:lat 1s ease-in-out infinite}.hueco .ok{color:var(--ok);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes lat{50%{opacity:.35}}
+.voc{flex:none;display:flex;gap:clamp(8px,1.6vw,20px);justify-content:center;margin:.3em 0 .6em}.voc button{width:clamp(52px,9vw,110px);aspect-ratio:1;border-radius:22%;background:#fff;color:#1a2140;font-weight:900;font-size:clamp(26px,4.6vw,60px);box-shadow:0 10px 24px rgba(0,0,0,.3)}.voc button:active{transform:scale(.94)}
+.hechos{flex:none;min-height:2.4em;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.hechos span{background:rgba(255,255,255,.14);padding:.3em .7em;border-radius:99px;font-weight:800;font-size:clamp(12px,1.5vw,19px);animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+
+.nav .btn{white-space:nowrap}
+
+.slide .tx{padding-bottom:clamp(92px,13vh,130px)}
 </style>
 </head>
 <body>
@@ -28,26 +41,55 @@
   sub: "Una biblioteca entera en un solo libro, escrita para que conozcamos a Dios.",
   credito: "Basado en la lección 1 de «Mi Biblia, mi tesoro» (Aula7activa). Recurso personal, no oficial.",
   repaso: [
-    { img: "img/biblioteca.jpg", kick: "1 · Una biblioteca", titulo: "No es un libro: ¡son 66!", texto: "La Biblia junta muchos libros en un solo tomo, en dos grandes partes.",
+    { kick: "1 · Un libro único", titulo: "El más vendido y el más traducido", texto: "Ningún otro libro ha llegado a tantos idiomas. Compáralo con el Quijote.",
+      antes: '<div class="count"><div>2.454<small>lenguas · la Biblia</small></div><span>vs</span><div>50<small>idiomas · el Quijote</small></div></div>',
+      pregunta: "¿Dónde guardáis la Biblia en casa?", respuesta: "Contadlo: seguro que está en un sitio fácil de encontrar" },
+    { img: "img/biblioteca.jpg", kick: "2 · Una biblioteca", titulo: "No es un libro: ¡son 66!", texto: "La Biblia junta muchos libros en un solo tomo, en dos grandes partes.",
       antes: '<div class="count"><div>39<small>Antiguo Testamento</small></div><span>+</span><div>27<small>Nuevo Testamento</small></div><span class="eq">=</span><div class="eq">66</div></div>',
       pregunta: "¿Qué parte se escribió antes de que naciera Jesús?", respuesta: "El Antiguo Testamento" },
-    { img: "img/imprenta.jpg", kick: "2 · Cómo llegó hasta hoy", titulo: "Copiada letra por letra", texto: "Durante siglos se copió a mano, con muchísimo cuidado. Hacia 1450 llegó la imprenta, y la Biblia fue el primer gran libro impreso.",
+    { kick: "3 · Los numeritos", titulo: "Capítulos y versículos", texto: "Los autores no los pusieron. Se añadieron siglos después, para encontrar rápido cualquier frase.",
+      extra: '<div class="cita"><span style="animation-delay:1.2s">Juan<small>libro</small></span><span style="animation-delay:1.7s">3<small>capítulo</small></span><span style="animation-delay:2.2s">16<small>versículo</small></span></div>',
+      pregunta: "Sin capítulos ni versículos, ¿cómo buscarían una historia?", respuesta: "Leyendo el libro desde el principio" },
+    { kick: "4 · Antes de los libros", titulo: "La casa era la escuela", texto: "Los padres enseñaban las Escrituras de memoria a sus hijos, y ellos a los suyos. Un error podía pasar a muchas generaciones.", ref: "Deuteronomio 11:18-20",
+      pregunta: "¿Quién te enseña a ti la Biblia en casa?", respuesta: "Decidlo en voz alta" },
+    { img: "img/imprenta.jpg", kick: "5 · Cómo llegó hasta hoy", titulo: "Copiada letra por letra", texto: "Durante siglos se copió a mano, con muchísimo cuidado. Hacia 1450 llegó la imprenta, y la Biblia fue el primer gran libro impreso.",
+      extra: '<div class="chips"><span style="animation-delay:2.4s">🖨️ 180 ejemplares</span><span style="animation-delay:2.7s">📏 42 líneas por página</span><span style="animation-delay:3s">🇪🇸 Una está en Burgos</span></div>',
       pregunta: "¿Por qué copiaban con tanto cuidado?", respuesta: "Para no cambiar nada de lo que Dios quiso decir" },
-    { kick: "3 · ¿Quién la escribió?", titulo: "Dios puso las ideas", texto: "Personas guiadas por Dios las escribieron con sus propias palabras.", ref: "2 Pedro 1:21",
+    { kick: "6 · ¿Quién la escribió?", titulo: "Dios puso las ideas", texto: "Personas guiadas por Dios las escribieron con sus propias palabras.", ref: "2 Pedro 1:21",
       extra: '<div class="chips">' + ["Moisés", "David", "Isaías", "Jeremías", "Daniel", "Mateo", "Lucas", "Juan", "Pablo"].map((n, i) => `<span style="animation-delay:${(1.2 + i * .18).toFixed(2)}s">✍🏽 ${n}</span>`).join("") + "</div>" },
-    { kick: "4 · ¿Qué nos cuenta?", titulo: "Cuatro cosas que no sabríamos sin ella", texto: "Toca cada tarjeta y di qué significa para ti.",
+    { kick: "7 · Una parte muy especial", titulo: "Escrita con el dedo de Dios", texto: "Casi toda la Biblia la escribieron personas inspiradas. Pero hay una parte que Dios mismo escribió, sobre piedra.", ref: "Éxodo 24:12",
+      pregunta: "¿Qué parte fue?", respuesta: "Los Diez Mandamientos" },
+    { kick: "8 · ¿Qué nos cuenta?", titulo: "Cuatro cosas que no sabríamos sin ella", texto: "Toca cada tarjeta y di qué significa para ti.",
       extra: '<div class="cards4">' + [["🌍", "Dios nos creó", "Génesis 1:1"], ["🛡️", "Nos cuida", "Salmo 46:1"], ["❤️", "Nos ama", "1 Juan 4:16"], ["☁️", "Volverá", "Juan 14:1-3"]].map((c, i) => `<button style="animation-delay:${(1 + i * .2).toFixed(1)}s"><i>${c[0]}</i>${c[1]}<small>${c[2]}</small></button>`).join("") + "</div>" },
-    { img: "img/linterna.jpg", kick: "5 · Para qué sirve", titulo: "Una lámpara para el camino", texto: "Si la lees para conocer a Jesús, te enseña por dónde caminar.", ref: "Salmo 119:105",
+    { img: "img/linterna.jpg", kick: "9 · Para qué sirve", titulo: "Una lámpara para el camino", texto: "Si la lees para conocer a Jesús, te enseña por dónde caminar.", ref: "Salmo 119:105",
       pregunta: "¿Hacia dónde hay que apuntar la linterna?", respuesta: "Al camino, justo delante de los pies" }
   ],
   actividad: {
-    nombre: "La estantería",
+    nombre: "La estantería y los escritores",
     montar(el, api) {
       const B = [["pen", "Pentateuco", "Los 5 de Moisés", "#c0392b"], ["his", "Históricos", "La historia del pueblo", "#d35400"], ["poe", "Poéticos", "Canciones y consejos", "#8e44ad"], ["pro", "Proféticos", "Mensajes de Dios", "#16a085"], ["eva", "Evangelios", "La vida de Jesús", "#2980b9"], ["car", "Cartas", "A las iglesias", "#2c3e50"]];
       const L = [["Génesis", "pen"], ["Salmos", "poe"], ["Mateo", "eva"], ["Josué", "his"], ["Isaías", "pro"], ["Romanos", "car"], ["Éxodo", "pen"], ["Proverbios", "poe"], ["Juan", "eva"], ["Rut", "his"], ["Daniel", "pro"], ["Filipenses", "car"]];
       let k = 0, fallos = 0;
+      /* Parte 2: los escritores sin vocales */
+      const parte2 = () => {
+        const N = ["MOISÉS", "DAVID", "ISAÍAS", "LUCAS", "JUAN", "DANIEL", "JEREMÍAS", "MATEO"], base = c => c.normalize("NFD").replace(/[\u0300-\u036f]/g, ""), esV = c => "AEIOU".includes(base(c));
+        let n = 0, pos = 0;
+        el.innerHTML = `<div class="p2t">Parte 2 · ¿Quién escribió? Poned las vocales que faltan</div><div class="hueco" id="hue"></div><div class="voc">${"AEIOU".split("").map(v => `<button data-v="${v}">${v}</button>`).join("")}</div><div class="hechos" id="hec"></div>`;
+        const sig = () => { const w = N[n]; while (pos < w.length && !esV(w[pos])) pos++; return pos < w.length; };
+        const pinta2 = () => { api.puntos(`✍🏽 ${n} de ${N.length}`); const w = N[n]; let vista = 0;
+          el.querySelector("#hue").innerHTML = [...w].map((c, i) => esV(c) ? (i < pos ? `<span class="ok">${c}</span>` : `<span class="vac ${vista++ === 0 ? "ya" : ""}">_</span>`) : `<span>${c}</span>`).join(""); };
+        const nuevo = () => { pos = 0; sig(); const h = el.querySelector("#hue"); h.style.animation = "none"; void h.offsetWidth; h.style.animation = ""; pinta2(); };
+        el.querySelectorAll(".voc button").forEach(b => b.onclick = () => { if (n >= N.length) return; const w = N[n];
+          if (base(w[pos]) === b.dataset.v) { pos++; api.snd.tick();
+            if (!sig()) { pinta2(); api.snd.ok(); el.querySelector("#hec").insertAdjacentHTML("beforeend", `<span>✍🏽 ${w[0] + w.slice(1).toLowerCase()}</span>`); n++;
+              if (n >= N.length) { api.puntos(`✍🏽 ${n} de ${N.length}`); el.querySelector(".p2t").textContent = "¡Todos escribieron guiados por Dios!"; return api.fin(); }
+              return setTimeout(nuevo, 900); }
+            pinta2(); }
+          else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); api.snd.no(); } });
+        nuevo();
+      };
       el.innerHTML = `<div class="libro" id="lib"></div><div class="est">${B.map(b => `<button class="balda" data-b="${b[0]}"><b>${b[1]}</b><small>${b[2]}</small><div class="lomos"></div></button>`).join("")}</div>`;
-      const pinta = () => { api.puntos(`📚 ${k} de ${L.length}`); if (k >= L.length) { el.querySelector("#lib").innerHTML = `<i>🎉</i><div>¡Biblioteca ordenada!<small>${fallos ? fallos + " intento" + (fallos > 1 ? "s" : "") + " de más" : "sin un solo fallo"}</small></div>`; return api.fin(); }
+      const pinta = () => { api.puntos(`📚 ${k} de ${L.length}`); if (k >= L.length) { el.querySelector("#lib").innerHTML = `<i>🎉</i><div>¡Biblioteca ordenada!<small>${fallos ? fallos + " intento" + (fallos > 1 ? "s" : "") + " de más" : "sin un solo fallo"}</small></div>`; api.snd.fin(); api.confeti(); return setTimeout(parte2, 2200); }
         const d = el.querySelector("#lib"); d.style.animation = "none"; void d.offsetWidth; d.style.animation = ""; d.innerHTML = `<i>📕</i><div>${L[k][0]}<small>¿En qué estante va?</small></div>`; };
       el.querySelectorAll(".balda").forEach(b => b.onclick = () => { if (k >= L.length) return;
         if (b.dataset.b === L[k][1]) { const c = B.find(x => x[0] === L[k][1])[3]; b.querySelector(".lomos").insertAdjacentHTML("beforeend", `<span class="lomo" style="background:${c}">${L[k][0]}</span>`); b.classList.add("bien"); setTimeout(() => b.classList.remove("bien"), 500); api.snd.ok(); k++; pinta(); }

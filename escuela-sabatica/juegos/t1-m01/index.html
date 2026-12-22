@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>«Soy Conquistador fuerte y fiel» · Misionero · Menores A</title>
+<title>«Soy Conquistador fuerte y fiel» · Menores A</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0c1030">
 <link rel="icon" href="icon-192.png">
@@ -28,6 +28,15 @@
 .circulo .am:nth-of-type(2),.circulo .am:nth-of-type(4){order:1}.circulo .am:nth-of-type(3),.circulo .am:nth-of-type(5),.circulo .am:nth-of-type(6){order:5}
 @keyframes llega{from{opacity:0;transform:translateY(40px) scale(.2)}}
 @media (max-width:640px){.ops{grid-template-columns:1fr}}
+
+.circulo{gap:clamp(4px,1vw,14px)}.circulo .am:nth-of-type(7),.circulo .am:nth-of-type(9){order:1}.circulo .am:nth-of-type(8){order:5}
+.frase{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25em;font-size:clamp(24px,4.6vw,64px);font-weight:900;line-height:1.2;text-align:center;text-wrap:balance;padding:.3em}
+.frase b{color:#fff;animation:pop .35s cubic-bezier(.2,1.6,.4,1);margin:0 .12em}.frase i{font-style:normal;color:rgba(255,255,255,.3);margin:0 .12em;letter-spacing:.08em}
+.pals{flex:none;display:flex;gap:clamp(8px,1.4vw,16px);flex-wrap:wrap;justify-content:center;margin-bottom:.6em}.pals button{padding:.55em 1em;border-radius:.9em;background:#fff;color:#1a2140;font-weight:900;font-size:clamp(18px,2.8vw,36px);box-shadow:0 10px 24px rgba(0,0,0,.3)}.pals button:disabled{opacity:.25;box-shadow:none}
+
+.circulo{align-content:center}.frase{align-content:center}.nav .btn{white-space:nowrap}
+
+.slide .tx{padding-bottom:clamp(92px,13vh,130px)}
 </style>
 </head>
 <body>
@@ -44,10 +53,21 @@
     { kick: "3 · De vuelta a casa", titulo: "La familia regresa a Guinea Ecuatorial", texto: "José cree que nunca volverá a ver a aquellos niños. Pero Dios sigue guiando su vida.",
       extra: '<div class="mapa"><div class="p mar">Golfo de Guinea</div><div class="p cm">CAMERÚN</div><div class="p ge">GUINEA ECUATORIAL</div><div class="yo">🧒🏿</div></div>',
       pregunta: "¿En qué idioma se habla en Guinea Ecuatorial?", respuesta: "¡En español! Es oficial allí, junto con el francés y el portugués" },
-    { img: "img/club.jpg", kick: "4 · La sorpresa", titulo: "¡Son como aquellos niños!", texto: "En su nueva escuela hay chicos amables y alegres. Son adventistas, del club de Conquistadores, y le invitan a ir con ellos.",
+    { img: "img/club.jpg", kick: "4 · La sorpresa", titulo: "¡Son como aquellos niños!", texto: "José tiene ya catorce años. En su nueva escuela hay chicos amables, respetuosos y alegres, que se juntan todas las tardes.",
+      pregunta: "¿A quién le recordaban?", respuesta: "A los niños que cantaban frente a la iglesia en Camerún" },
+    { kick: "5 · El uniforme", titulo: "¡Son Conquistadores!", texto: "No solo cantan y juegan: desfilan con su uniforme. Todos son adventistas, y le invitan a ir con ellos.",
+      extra: '<div class="chips"><span style="animation-delay:1.4s">🎵 Cantan</span><span style="animation-delay:1.7s">⚽ Juegan</span><span style="animation-delay:2s">🥾 Desfilan</span><span style="animation-delay:2.3s">🤝🏽 Invitan</span></div>',
       pregunta: "¿Qué descubrió José al ir al club?", respuesta: "Que Dios le llamaba desde Camerún" },
-    { kick: "5 · Una decisión", titulo: "A los 17 años, José se bautiza", texto: "Sus padres ven cuánto ha cambiado. Después se bautiza su hermana, y más tarde ellos también. Hoy José enseña la Biblia a otros jóvenes.",
-      extra: '<div class="chips"><span style="animation-delay:1.6s">🧒🏿 José</span><span style="animation-delay:2.1s">👧🏿 su hermana</span><span style="animation-delay:2.6s">👨🏿‍🦱👩🏿 sus padres</span></div>' }
+    { kick: "6 · Sin prisa", titulo: "Tres años aprendiendo", texto: "José va a la Escuela Sabática, a las reuniones de jóvenes y a los Conquistadores. Todavía no está bautizado.",
+      antes: '<div class="count"><div>3<small>años yendo cada semana</small></div></div>',
+      pregunta: "¿Hace falta estar bautizado para venir a la Escuela Sabática?", respuesta: "No: todos están invitados, como José" },
+    { kick: "7 · Una decisión", titulo: "José pasa al frente", texto: "Un predicador invita a quien quiera bautizarse. José siente que Dios le habla a él, se arma de valor y se levanta. Tiene diecisiete años.",
+      pregunta: "Sus padres no eran adventistas. ¿Qué hicieron?", respuesta: "Respetaron su decisión" },
+    { kick: "8 · Una familia entera", titulo: "El cambio se nota en casa", texto: "Antes era a veces rebelde y desobediente. Sus padres ven cómo cambia. Después se bautiza su hermana, y más tarde ellos también. Hoy José es maestro de Biblia.",
+      extra: '<div class="chips"><span style="animation-delay:1.6s">🧒🏿 José</span><span style="animation-delay:2.1s">👧🏿 su hermana</span><span style="animation-delay:2.6s">👨🏿‍🦱👩🏿 sus padres</span></div>' },
+    { kick: "9 · Guinea Ecuatorial", titulo: "Una iglesia que empezó desde España", texto: "En 1960 llegó un matrimonio misionero español. Hoy hay iglesias y escuelas adventistas por todo el país.",
+      antes: '<div class="count"><div>12<small>escuelas</small></div><span>·</span><div>4.500<small>alumnos</small></div></div>',
+      pregunta: "¿A qué ayudará nuestra ofrenda este trimestre?", respuesta: "A construir escuelas adventistas, una de ellas en Bata" }
   ],
   actividad: {
     nombre: "Amigos que acercan",
@@ -57,13 +77,26 @@
         ["Mis amigos se ríen de un compañero.", "Me río también, para no quedar mal", "No me río y me pongo a su lado", 1, "Un buen amigo se nota cuando cuesta."],
         ["Una compañera me pregunta qué hago los sábados.", "Le cuento y la invito un día", "Cambio de tema, me da vergüenza", 0, "A José nadie le obligó: le invitaron."],
         ["Un amigo está triste y no quiere hablar.", "Le dejo solo, ya se le pasará", "Me quedo cerca y oro por él", 1, "Estar cerca también es ayudar."],
-        ["En el club toca recoger y nadie quiere.", "Empiezo yo, con una sonrisa", "Me escondo hasta que acaben", 0, "José vio chicos alegres y respetuosos."]];
-      const AM = ["🧒🏽", "👧🏻", "🧒🏾", "👧🏿", "🧒🏼"];
+        ["En el club toca recoger y nadie quiere.", "Empiezo yo, con una sonrisa", "Me escondo hasta que acaben", 0, "José vio chicos alegres y respetuosos."],
+        ["Mi amigo quiere que desobedezcamos por diversión.", "Le sigo, para eso es mi amigo", "Le digo que no y propongo otra cosa", 1, "A José sus amigos le ayudaron a cambiar."],
+        ["Alguien no tiene con quién sentarse en la iglesia.", "Le hago sitio a mi lado", "Miro para otro lado", 0, "Un sitio a tu lado puede ser el comienzo."],
+        ["Me invitan a un plan el sábado por la mañana.", "Invento una excusa rara", "Digo que voy a la iglesia y les invito", 1, "José se armó de valor para decidir."]];
+      const AM = ["🧒🏽", "👧🏻", "🧒🏾", "👧🏿", "🧒🏼", "👧🏽", "🧒🏻", "👧🏾"];
       let k = 0, n = 0;
+      /* Parte 2: ordenar lo que dijo José */
+      const parte2 = () => {
+        const F = ["Dios", "puso", "buenos", "amigos", "a", "mi", "alrededor"], mez = [3, 6, 0, 5, 2, 4, 1]; let p = 0;
+        el.innerHTML = `<div class="sit"><small>Parte 2 · ordenad las palabras</small>¿Qué dice José, agradecido?</div><div class="frase" id="fra"></div><div class="pals">${mez.map(i => `<button data-i="${i}">${F[i]}</button>`).join("")}</div>`;
+        const pf = () => { el.querySelector("#fra").innerHTML = "«" + F.map((w, i) => i < p ? `<b>${w}</b>` : `<i>${"·".repeat(Math.min(w.length, 5))}</i>`).join(" ") + "»"; api.puntos(`🧩 ${p} de ${F.length}`); };
+        el.querySelectorAll(".pals button").forEach(b => b.onclick = () => { if (b.disabled) return;
+          if (+b.dataset.i === p) { b.disabled = true; p++; api.snd.tick(); pf(); if (p >= F.length) { api.snd.ok(); el.querySelector(".sit").innerHTML = "<small>José, hoy maestro de Biblia</small>Los buenos amigos acercan a Jesús."; api.fin(); } }
+          else { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); api.snd.no(); } });
+        pf();
+      };
       el.innerHTML = `<div class="sit" id="sit"></div><div class="ops" id="ops"></div><div class="coment" id="com"></div><div class="circulo" id="cir"><div class="jose">🧒🏿<small>José</small></div></div>`;
       const cir = el.querySelector("#cir");
       const pinta = () => { api.puntos(`🤝🏽 ${n} amigos`);
-        if (k >= Q.length) { el.querySelector("#sit").innerHTML = `<small>Fin</small>${n === Q.length ? "¡José ya no está solo: tiene un círculo de buenos amigos!" : "Los buenos amigos acercan a Jesús. ¿Probamos otra vez?"}`; el.querySelector("#ops").innerHTML = ""; el.querySelector("#com").textContent = "«Dios puso buenos amigos a mi alrededor».  José"; return api.fin(); }
+        if (k >= Q.length) { el.querySelector("#sit").innerHTML = `<small>Fin</small>${n === Q.length ? "¡José ya no está solo: tiene un círculo de buenos amigos!" : "Los buenos amigos acercan a Jesús. ¿Probamos otra vez?"}`; el.querySelector("#ops").innerHTML = ""; el.querySelector("#com").textContent = ""; api.snd.fin(); api.confeti(); return setTimeout(parte2, 2600); }
         const q = Q[k]; el.querySelector("#sit").style.animation = "none"; void el.querySelector("#sit").offsetWidth; el.querySelector("#sit").style.animation = "";
         el.querySelector("#sit").innerHTML = `<small>Situación ${k + 1} de ${Q.length} · ¿qué haría un buen amigo?</small>${q[0]}`; el.querySelector("#com").textContent = "";
         el.querySelector("#ops").innerHTML = [q[1], q[2]].map((t, i) => `<button data-i="${i}">${t}</button>`).join("");

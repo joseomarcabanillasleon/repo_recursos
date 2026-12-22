@@ -19,20 +19,25 @@
       <div class="row"><button class="btn" data-go="repaso">▶ Empezar el repaso</button><button class="btn sec" data-go="act">Ir a la actividad</button></div>
       <div class="credito">${esc(S.credito || '')}</div></section>
     <section class="scr" id="repaso"><div id="slides"></div><div class="nav"><button class="btn sec" id="prev">←</button><div class="dots" id="dots"></div><button class="btn" id="next">Siguiente →</button></div></section>
-    <section class="scr" id="act"><div class="acth"><h2>${esc(S.actividad.nombre)}</h2><div class="sc" id="sc"></div><button class="btn sec" id="rein" style="font-size:clamp(13px,1.5vw,18px)">↻</button></div><div class="actb" id="actb"></div></section>
+    <section class="scr" id="act"><div class="acth"><h2>${esc(S.actividad.nombre)}</h2><div class="sc" id="sc"></div><button class="btn sec" id="rein" title="Empezar la actividad de nuevo" style="font-size:clamp(13px,1.5vw,18px)">↻</button></div><div class="actnav"><button class="btn sec" data-go="repaso">← Volver al repaso</button><button class="btn sec" data-go="fin">Terminar e ir al cierre →</button></div><div class="actb" id="actb"></div></section>
     <section class="scr fin" id="fin"><div class="kick">Para llevar a casa</div><div class="v">«${esc(S.cierre.texto)}»</div><div class="r">${esc(S.cierre.ref)}</div><div class="q">💬 ${esc(S.cierre.pregunta)}</div>
       <div class="row" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="btn sec" data-go="repaso">↻ Ver el repaso otra vez</button><a class="btn" href="../../">Volver a Escuela Sabática</a></div></section>
   </main><canvas id="conf"></canvas>`;
-  let i = 0;
+  let i = 0; const V = window.VERSOS || {};
   function pinta() {
     const s = S.repaso[i];
     $('#slides').innerHTML = `<div class="slide on ${s.img ? '' : 'plain'}">${s.img ? `<div class="bg ${i % 2 ? 'k2' : ''}" style="background-image:url(${s.img})"></div>` : ''}<div class="sh"></div>
-      <div class="tx"><div class="kick">${esc(s.kick || '')}</div><h2>${palabras(s.titulo)}</h2>${s.antes || ''}<p>${palabras(s.texto, .5)}</p>${s.ref ? `<span class="ref">${esc(s.ref)}</span>` : ''}${s.extra || ''}
+      <div class="tx"><div class="kick">${esc(s.kick || '')}</div><h2>${palabras(s.titulo)}</h2>${s.antes || ''}<p>${palabras(s.texto, .5)}</p>${s.ref ? (V[s.ref] ? `<button class="ref tap" id="ref">📖 ${esc(s.ref)}</button>` : `<span class="ref">${esc(s.ref)}</span>`) : ''}${s.extra || ''}
       ${s.pregunta ? `<br><button class="ask" id="ask"><span class="q">🙋🏽 <b>¿Lo recuerdas?</b> ${esc(s.pregunta)}</span><span class="ans"> → ${esc(s.respuesta)}</span></button>` : ''}</div></div>`;
     $('#dots').innerHTML = S.repaso.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
     $('#next').textContent = i === S.repaso.length - 1 ? 'A la actividad →' : 'Siguiente →'; $('#prev').style.visibility = i ? 'visible' : 'hidden';
     const a = $('#ask'); if (a) a.onclick = () => { a.classList.add('open'); snd.ok(); };
-    document.querySelectorAll('.cards4 button').forEach(b => b.onclick = () => { b.classList.add('open'); snd.tick(); });
+    const r = $('#ref'); if (r) r.onclick = () => verso(s.ref, V[s.ref]);
+    document.querySelectorAll('.cards4 button').forEach(b => { const sm = b.querySelector('small'), k = sm ? sm.textContent.trim() : '', tit = [...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(), bk = V[k] || V[tit]; if (bk) b.classList.add('gira');
+      b.onclick = () => { snd.tick(); if (!bk) return b.classList.add('open'); if (!b.dataset.f) b.dataset.f = b.innerHTML; const v = !b.classList.contains('vuelta'); b.classList.add('open'); b.classList.toggle('vuelta', v); b.style.opacity = 1; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = 'giro .45s ease'; b.innerHTML = v ? `<span class="bk">${esc(bk.length > 150 ? bk.slice(0, 150).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '…' : bk)}<small>${esc(V[k] ? k : tit)}</small></span>` : b.dataset.f; }; });
+    document.querySelectorAll('.slide .chips span').forEach(c => c.onclick = () => { c.classList.toggle('on'); snd.tick(); });
+  }
+  function verso(ref, txt) { snd.ok(); const d = document.createElement('div'); d.className = 'vs'; d.innerHTML = `<div class="vsb"><b>📖 ${esc(ref)}</b><p>${esc(txt)}</p><small>Reina-Valera 1909</small><button class="btn sec">Cerrar</button></div>`; d.onclick = e => { if (e.target === d || e.target.tagName === 'BUTTON') d.remove(); }; $('#slides').appendChild(d);
   }
   const api = { snd, confeti, esc, puntos: t => { $('#sc').textContent = t; }, fin: () => { snd.fin(); confeti(); setTimeout(() => go('fin'), 1600); } };
   function go(k) {

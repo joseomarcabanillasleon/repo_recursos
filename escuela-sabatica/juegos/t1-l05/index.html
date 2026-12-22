@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0c1030">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="../t1/base.css?v=1">
+<link rel="stylesheet" href="../t1/base.css?v=2">
 <style>[hidden]{display:none!important}
 .slide .tx{padding-bottom:clamp(92px,13vh,130px)}.nav .btn{white-space:nowrap}
 .cita{display:flex;gap:.5em;justify-content:center;margin:.4em 0 0}.cita span{background:#fff;color:#1a2140;font-weight:900;font-size:clamp(26px,4.4vw,60px);padding:.2em .6em;border-radius:.4em;animation:pop .5s cubic-bezier(.2,1.5,.4,1) both;box-shadow:0 10px 24px rgba(0,0,0,.35)}.cita small{display:block;font-size:.26em;letter-spacing:.1em;text-transform:uppercase;color:#6a7396}
@@ -15,12 +15,12 @@
 .m-el,.m-or,.m-par,.m-mem,.m-let,.m-rul,.m-mul,.m-gir{flex:1;min-height:0;display:flex;flex-direction:column;width:100%}
 .m-q{flex:none;width:100%;padding:.6em 1em;border-radius:1.1em;background:rgba(255,255,255,.14);font-size:clamp(18px,2.6vw,34px);font-weight:900;line-height:1.2;text-wrap:balance;margin-bottom:clamp(8px,1.4vw,16px);animation:pop .45s cubic-bezier(.2,1.5,.4,1);text-align:center}
 .m-q small{display:block;font-size:.5em;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3em}
-.m-ops{display:grid;gap:clamp(8px,1.3vw,16px);flex:none;grid-template-columns:1fr 1fr}.m-ops.n3{grid-template-columns:repeat(3,1fr)}.m-ops.n4{grid-template-columns:repeat(4,1fr)}.m-ops.n5{grid-template-columns:repeat(5,1fr)}.m-ops.n6{grid-template-columns:repeat(3,1fr)}
+.m-ops{display:grid;gap:clamp(8px,1.3vw,16px);flex:none;grid-template-columns:1fr 1fr}.m-ops.n3{grid-template-columns:repeat(3,1fr)}.m-ops.n4{grid-template-columns:repeat(4,1fr)}.m-ops.n5{grid-template-columns:repeat(5,1fr)}.m-ops.n6{grid-template-columns:repeat(3,1fr)}.m-ops.n8{grid-template-columns:repeat(4,1fr)}
 .m-ops button{padding:.8em .6em;border-radius:1em;background:#fff;color:#1a2140;font-weight:800;font-size:clamp(15px,2vw,26px);line-height:1.2;box-shadow:0 10px 24px rgba(0,0,0,.3);text-wrap:balance}
 .m-ops button.si{background:var(--ok);color:#06351b}.m-ops button.no{opacity:.4}
 .m-com{min-height:2.4em;margin:.5em 0 0;font-size:clamp(15px,2vw,24px);font-weight:800;color:#b9f5d2;text-align:center}
 .m-esc{flex:1;min-height:clamp(90px,18vh,220px);position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:.4em}
-@media (max-width:640px){.m-ops,.m-ops.n3{grid-template-columns:1fr}.m-ops.n4,.m-ops.n6{grid-template-columns:1fr 1fr}.m-ops.n5{grid-template-columns:repeat(5,1fr)}.m-ops.n5 button{padding:.8em .1em;font-size:14px}}
+@media (max-width:640px){.m-ops,.m-ops.n3{grid-template-columns:1fr}.m-ops.n4,.m-ops.n6,.m-ops.n8{grid-template-columns:1fr 1fr}.m-ops.n5{grid-template-columns:repeat(5,1fr)}.m-ops.n5 button{padding:.8em .1em;font-size:14px}}
 /* cielo: las opciones son estrellas */
 .cielo .m-ops{flex:1;align-content:center;order:3}.cielo .m-ops button{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18);padding:1.1em .4em}
 .cielo .m-ops button::before{content:"☆";display:block;font-size:1.7em;line-height:1;opacity:.5}
@@ -77,7 +77,8 @@
 </head>
 <body>
 <div id="app"></div>
-<script>const chips = xs => '<div class="chips">' + xs.map((x, i) => `<span style="animation-delay:${(1.2 + i * .2).toFixed(2)}s">${x}</span>`).join("") + "</div>";
+<script>window.VERSOS = {"Génesis 2:2": "Y acabó Dios en el día séptimo su obra que hizo, y reposó el día séptimo de toda su obra que había hecho.", "Génesis 2:3": "Y bendijo Dios al día séptimo, y santificólo, porque en él reposó de toda su obra que había Dios criado y hecho.", "Génesis 1:5": "Y llamó Dios a la luz Día, y a las tinieblas llamó Noche: y fue la tarde y la mañana un día.", "Éxodo 31:16": "Guardarán, pues, el sábado los hijos de Israel: celebrándolo por sus edades por pacto perpetuo:", "Isaías 58:13-14": "Si retrajeres del sábado tu pie, de hacer tu voluntad en mi día santo, y al sábado llamares delicias, santo, glorioso de Jehová; y lo venerares, no haciendo tus caminos, ni buscando tu voluntad, ni hablando tus palabras: Entonces te deleitarás en Jehová; y yo te haré subir sobre las alturas de la tierra, y te daré a comer la…", "Éxodo 20:8": "Acordarte has del día del reposo, para santificarlo:"};
+const chips = xs => '<div class="chips">' + xs.map((x, i) => `<span style="animation-delay:${(1.2 + i * .2).toFixed(2)}s">${x}</span>`).join("") + "</div>";
 const cards = xs => '<div class="cards4">' + xs.map((c, i) => `<button style="animation-delay:${(1 + i * .2).toFixed(1)}s"><i>${c[0]}</i>${c[1]}<small>${c[2]}</small></button>`).join("") + "</div>";
 const count = (...p) => '<div class="count">' + p.map(x => typeof x === "string" ? `<span>${x}</span>` : `<div>${x[0]}<small>${x[1]}</small></div>`).join("") + "</div>";
 /* Mecánicas de actividad compartidas por los sábados de enero (Menores A). Cada una: fn(el, api, opciones, alTerminar). */
@@ -219,6 +220,6 @@ window.SESION = {
         { t: "Limpiar la habitación", ok: 0 }, { t: "Visitar a alguien que está solo", ok: 1 }, { t: "Estudiar para el examen", ok: 0 }, { t: "Cantar y aprender en la Escuela Sabática", ok: 1 }] }, fin)]); } },
   cierre: { texto: "Acuérdate del día de sábado para santificarlo", ref: "Éxodo 20:8", pregunta: "Propón en casa algo especial para recibir el sábado el viernes por la tarde. ¿Qué será?" }
 };</script>
-<script src="../t1/base.js?v=1"></script>
+<script src="../t1/base.js?v=2"></script>
 </body>
 </html>

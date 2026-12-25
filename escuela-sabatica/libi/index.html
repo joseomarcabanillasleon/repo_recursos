@@ -754,7 +754,7 @@ function vCierre(){
       ${nota("a","Cómo lo hemos vivido",R.ev,"ev",true)}
     </div>
    </div>
-   <div class="row noprint pz-bar"><button class="btn main" id="pzTour">Recorrer el resumen</button><button class="btn" id="evBtn">Evaluación con imágenes</button><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}<small class="pz-ayuda">Toca un bloque para añadir o corregir</small></div>`+coach();
+   <div class="row noprint pz-bar"><button class="btn main" id="pzTour">Recorrer el resumen</button><button class="btn" id="evBtn">Evaluación con imágenes</button><button class="btn" id="lamina">Guardar imagen</button><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}<small class="pz-ayuda">Toca un bloque para añadir o corregir</small></div>`+coach();
 }
 /* Cada bloque del cierre se puede abrir para añadir, corregir o quitar lo escrito. */
 function pzBloque(b){
@@ -803,6 +803,66 @@ function textoResumen(){
   return `*LIBI${numero?` · Lección ${numero}`:""} · ${titulo}*${pasaje()?`\n${pasaje()}`:""}\n${R.v?`\nNuestro texto: ${R.v}\n`:""}${R.q?`Pregunta: ${R.q}\n`:""}${R.f?(R.fn.some(a=>a.length)?`\n*${R.fs.length>1?"Nuestras frases":"Nuestra frase"}*\n${R.fs.map((t,i)=>"• «"+t+"»"+(R.fn[i].length?"\n"+R.fn[i].map(x=>"   – "+x).join("\n"):"")).join("\n")}\n`:`${R.fs.length>1?"Nuestras frases":"Nuestra frase"}: ${R.fs.map(t=>"«"+t+"»").join(" · ")}\n`):""}`+sec("Otras frases importantes",R.frn)+L.vida.map((b,k)=>sec(tituloVida(k),R.vida[k])).join("")+sec(L.reto,R.retos)+sec("Todas las respuestas",R.ans)+sec("Preguntas que guardamos",R.otras)+sec("Seguimos investigando",R.dudas)+sec("Cómo lo hemos vivido",R.ev)+"\n_"+CREDITO+"_";
 }
 
+/* ---------- lámina: el resumen como imagen, con el diseño del cierre ---------- */
+function laminaCanvas(){
+  const R=resumen(),W=1400,P=56,G=28,cs=getComputedStyle(document.body),
+    DISP=(cs.getPropertyValue("--disp")||"Georgia,serif").trim(),BODY=(cs.getPropertyValue("--body")||"system-ui,sans-serif").trim();
+  const cv=document.createElement("canvas"),x=cv.getContext("2d");
+  const F=(w,s,f)=>`${w} ${s}px ${f}`;
+  const wrap=(t,font,mw)=>{x.font=font;const out=[];String(t).split("\n").forEach(par=>{let l="";par.split(/\s+/).forEach(w=>{const c=l?l+" "+w:w;if(x.measureText(c).width<=mw||!l)l=c;else{out.push(l);l=w;}});out.push(l);});return out;};
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();};
+  /* Cada bloque se describe una vez y se usa para medir (dib=false) y para pintar (dib=true). */
+  const ops=[];let y=0;
+  const texto=(lines,font,color,lh,X)=>{ops.push({k:"t",lines,font,color,lh,X,y});y+=lines.length*lh;};
+  const iw=W-2*P;
+  /* cabecera */
+  const cab=[];let yc=40;
+  const kick=("Nuestro LIBI"+(numero?` · Lección ${numero}`:"")+(pasaje()?` · ${pasaje()}`:"")).toUpperCase();
+  const lk=wrap(kick,F(800,24,BODY),iw-80),lt=wrap(R.q||titulo,F(800,62,DISP),iw-80),
+    lv=R.v?wrap(R.v+(R.vt?` «${R.vt}»`:""),F(500,30,BODY),iw-80):[];
+  const hCab=40+lk.length*34+10+lt.length*70+(lv.length?16+lv.length*42:0)+40;
+  /* frases */
+  const fr=R.fs.map((t,i)=>({l:wrap("«"+t+"»",F(800,38,DISP),iw-80),n:R.fn[i].length?wrap(R.fn[i].join(" · "),F(600,24,BODY),iw-80):[]}));
+  const hFr=R.fs.length?34+34+fr.reduce((s,f)=>s+f.l.length*48+f.n.length*32+10,0)+24:0;
+  /* notas en dos columnas */
+  const cw=(iw-G)/2,notas=[["#F7D56B","Otras frases importantes",R.frn]]
+    .concat(L.vida.map((b,k)=>[k?"#FF8FB8":"#7CC8FF",tituloVida(k),R.vida[k]]))
+    .concat([["#7EE2A8",L.reto,R.retos],["#FFB56B","Preguntas que guardamos",R.otras],["#B9A6FF","Seguimos investigando",R.dudas],["#F7D56B","Cómo lo hemos vivido",R.ev]])
+    .filter(n=>n[2]&&n[2].length).map(([c,t,a])=>{const lt=wrap(t.toUpperCase(),F(800,22,BODY),cw-70),it=a.map(s=>wrap(s,F(600,28,BODY),cw-100));
+      return {c,lt,it,h:28+lt.length*30+10+it.reduce((s,l)=>s+l.length*38+8,0)+22};});
+  const col=[0,0];notas.forEach(n=>{const k=col[0]<=col[1]?0:1;n.k=k;n.y=col[k];col[k]+=n.h+G;});
+  const hNotas=Math.max(col[0],col[1]),pie=wrap("Basado en el método LIBI (Laboratorio de Investigación Bíblica), Manual ESI 2026, Unión Adventista Española. Texto bíblico: Reina-Valera 1909 (dominio público).",F(500,20,BODY),iw);
+  const H=P+hCab+G+(hFr?hFr+G:0)+hNotas+pie.length*28+P;
+  const S2=Math.min(2,Math.floor(16000/H*10)/10||1);cv.width=W*S2;cv.height=H*S2;x.scale(S2,S2);x.textBaseline="top";
+  /* fondo */
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0B1220");g.addColorStop(.55,"#1A2236");g.addColorStop(1,"#3A2A2A");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const tx=(lines,font,color,lh,X,Y)=>{x.font=font;x.fillStyle=color;lines.forEach((l,i)=>x.fillText(l,X,Y+i*lh));return Y+lines.length*lh;};
+  y=P;
+  rr(P,y,iw,hCab,34);x.fillStyle="rgba(255,255,255,.06)";x.fill();x.strokeStyle="rgba(255,255,255,.16)";x.lineWidth=2;x.stroke();
+  let yy=y+40;yy=tx(lk,F(800,24,BODY),"#F7D56B",34,P+40,yy)+10;yy=tx(lt,F(800,62,DISP),"#F4EFE3",70,P+40,yy);
+  if(lv.length)tx(lv,F(500,30,BODY),"#C9D2E0",42,P+40,yy+16);
+  y+=hCab+G;
+  if(hFr){const gg=x.createLinearGradient(P,y,P+iw,y+hFr);gg.addColorStop(0,"#FFD766");gg.addColorStop(1,"#FFB347");rr(P,y,iw,hFr,34);x.fillStyle=gg;x.fill();
+    yy=y+34;yy=tx([(R.fs.length>1?"Nuestras frases":"Nuestra frase").toUpperCase()],F(800,22,BODY),"#6B4A00",34,P+40,yy);
+    fr.forEach(f=>{yy=tx(f.l,F(800,38,DISP),"#1B1405",48,P+40,yy);if(f.n.length)yy=tx(f.n,F(600,24,BODY),"#5A4208",32,P+40,yy);yy+=10;});
+    y+=hFr+G;}
+  notas.forEach(n=>{const X=P+n.k*(cw+G),Y=y+n.y;rr(X,Y,cw,n.h,28);x.fillStyle="rgba(255,255,255,.07)";x.fill();x.strokeStyle="rgba(255,255,255,.16)";x.lineWidth=2;x.stroke();
+    x.save();rr(X,Y,cw,n.h,28);x.clip();x.fillStyle=n.c;x.fillRect(X,Y,10,n.h);x.restore();
+    let q=Y+28;q=tx(n.lt,F(800,22,BODY),n.c,30,X+36,q)+10;
+    n.it.forEach(l=>{x.fillStyle=n.c;x.beginPath();x.arc(X+44,q+17,6,0,7);x.fill();q=tx(l,F(600,28,BODY),"#F4EFE3",38,X+66,q)+8;});});
+  y+=hNotas;tx(pie,F(500,20,BODY),"rgba(244,239,227,.6)",28,P,y);
+  return cv;
+}
+function laminaNombre(){return ("LIBI "+(refVerso()||pasaje()||titulo||"resumen")).replace(/[^\p{L}\p{N} ._-]+/gu," ").replace(/\s+/g," ").trim()+".png";}
+function lamina(){
+  const hacer=()=>{let cv;try{cv=laminaCanvas();}catch(e){toast("No se pudo crear la imagen");return;}
+    cv.toBlob(b=>{if(!b){toast("No se pudo crear la imagen");return;}
+      const f=new File([b],laminaNombre(),{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Resumen LIBI"}).catch(()=>{});return;}
+      const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Imagen guardada");},"image/png");};
+  hacer();
+}
+
 /* ---------- pintar ---------- */
 const VIEWS=[vPortada,vLeer,vTexto,vPreguntas,vRespuestas,vFrases,vVida,vCierre];
 const falta=n=>n>2&&!verso()?2:n>3&&!pregunta()?3:n>4&&!S.ans.length?4:n>5&&!S.fr.length?5:0;
@@ -846,11 +906,8 @@ function bind(){
   on("topV",()=>{audio();const id=topVoted(S.vs);if(id){S.vpick=id;lightning();tone("win");render(true);}});
   on("topQ",()=>{audio();const id=topVoted(S.qs);if(id){S.qpick=id;lightning();tone("win");render(true);}});
   on("copy",()=>{const t=textoResumen();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Resumen copiado")).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Resumen copiado");}catch(e){}a.remove();});});
-  on("print",()=>{const app=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
-    if(app||typeof window.print!=="function"){const t=textoResumen();
-      if(navigator.share){navigator.share({title:"Resumen LIBI",text:t}).catch(e=>{if(!e||e.name!=="AbortError")toast("Aquí no se puede imprimir: abre la página en Safari");});}
-      else toast("Aquí no se puede imprimir: abre la página en Safari o usa «Copiar resumen»");
-      return;}
+  on("lamina",lamina);on("print",()=>{const app=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+    if(app||typeof window.print!=="function"){lamina();return;}
     window.print();});on("evBtn",evalOv);on("pzTour",pzSig);pzI=-1;ajustaPizarra();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustaPizarra);
   on("lumiBtn",()=>{audio();di(COACH.kid);globo(COACH.kid);});
   on("hintBtn",()=>{ov(coachHTML());$("#ov .panel").style.width="min(760px,100%)";$("#hOk").onclick=cov;});

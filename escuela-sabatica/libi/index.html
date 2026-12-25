@@ -725,7 +725,7 @@ function vVida(){
 }
 function resumen(){
   return {dudas:S.ans.filter(a=>a.s===2||a.s===3).map(a=>a.t).concat((S.abiertas||[]).map(a=>a.t)),ev:Object.entries(S.ev||{}).map(([k,n])=>{const [a,i]=k.split("|");return `${a}: ${EVI[i][0]} ${EVI[i][1]}${n>1?" ×"+n:""}`;}),v:refVerso(),vt:textoVerso(),q:pregunta()?pregunta().t:"",f:elegidas().map(x=>x.t).join(" · "),fs:elegidas().map(x=>x.t),fn:elegidas().map(x=>(x.n||[]).map(n=>n.t)),frn:S.fr.filter(x=>!elegidas().includes(x)).map(x=>x.t+((x.n||[]).length?": "+x.n.map(n=>n.t).join("; "):"")),fr:S.fr.filter(x=>!elegidas().includes(x)).map(x=>x.t),ans:S.ans.map(a=>a.t),
-    otras:S.qs.filter(x=>x.id!==S.qpick).map(x=>x.t),vida:S.vida.map(v=>v.map(a=>a.t+(a.f&&byId(S.fr,a.f)&&S.fr.length>1?` («${byId(S.fr,a.f).t}»)`:""))),retos:S.retos.map(a=>a.t)};
+    otras:S.qs.filter(x=>x.id!==S.qpick).map(x=>x.t),vida:S.vida.map(v=>{const g=[],ix={};v.forEach(a=>{const k=a.t.trim().toLowerCase().replace(/[.!¡]+$/,""),f=a.f&&byId(S.fr,a.f)&&S.fr.length>1?byId(S.fr,a.f).t:"";let o=ix[k];if(!o){o=ix[k]={t:a.t.trim(),fs:[]};g.push(o);}if(f&&!o.fs.includes(f))o.fs.push(f);});return g.map(o=>o.t+(o.fs.length?` (${o.fs.map(f=>"«"+f+"»").join(", ")})`:""));}),retos:S.retos.map(a=>a.t)};
 }
 function evalHTML(){return `<h2>¿Cómo lo hemos vivido?</h2>
     <p style="color:var(--dim);margin:.2em 0 .7em">Cada uno elige qué quiere valorar y la imagen que lo representa, y explica en voz alta por qué.</p>

@@ -257,6 +257,8 @@ details li b{color:var(--foam)}
 .pz-mas{position:absolute;right:.5em;top:.4em;font-style:normal;font-weight:800;font-size:.9em;line-height:1;width:1.3em;height:1.3em;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12);color:var(--c);opacity:.75}
 .nota:hover .pz-mas,.nota:focus-visible .pz-mas{opacity:1;background:var(--c);color:#141a3a}.nota:focus-visible{outline:.14em solid var(--c);outline-offset:.1em}
 .nota h3{padding-right:1.6em}.nota.vacia{background:rgba(255,255,255,.03);border-style:dashed}.pz-hueco{margin:0;font-size:.85em;font-weight:600;opacity:.55}
+.pz-bar .btn{gap:0}
+@media (max-width:640px){.pz-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.pz-bar .pzl{display:none}.pz-bar .pzc{text-transform:capitalize}.pz-bar .btn{justify-content:center;padding:12px 6px;font-size:16px;min-height:50px;grid-column:span 2;white-space:nowrap}.pz-bar #pzTour,.pz-bar #evBtn{grid-column:span 3}.pz-bar a.btn,.pz-bar .pz-ayuda{grid-column:1/-1}}
 .pz-ayuda{flex-basis:100%;text-align:center;color:var(--dim);font-size:13px;margin-top:-2px}
 .pz-ed{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}.pz-fila{display:flex;gap:8px;align-items:stretch}
 .pz-fila textarea{flex:1;min-width:0;font:inherit;font-size:19px;padding:10px 12px;border-radius:12px;border:2px solid var(--bolt);background:#fff;color:#17212F;resize:vertical}
@@ -335,7 +337,7 @@ document.body.className=L.tema==="tormenta"?"tormenta":"amanecer";
 if(semana)document.title=`LIBI · ${titulo}`;
 
 /* ---------- versión: si hay una más nueva publicada, se carga sola (lo escrito está guardado) ---------- */
-const VER="2026-12-25d";
+const VER="2026-12-25e";
 try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/const VER="([^"]+)"/);
   if(m&&m[1]!==VER&&sessionStorage.getItem("libi-ver")!==m[1]){sessionStorage.setItem("libi-ver",m[1]);location.replace(location.pathname+"?v="+encodeURIComponent(m[1]));}}).catch(()=>{});}catch(e){}
 /* ---------- estado (solo en este dispositivo) ---------- */
@@ -758,7 +760,7 @@ function vCierre(){
       ${nota("a","Cómo lo hemos vivido",R.ev,"ev",true)}
     </div>
    </div>
-   <div class="row noprint pz-bar"><button class="btn main" id="pzTour">Recorrer el resumen</button><button class="btn" id="evBtn">Evaluación con imágenes</button><button class="btn" id="lamina">Guardar imagen</button><button class="btn" id="copy">Copiar resumen</button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}<small class="pz-ayuda">Toca un bloque para añadir o corregir</small></div>`+coach();
+   <div class="row noprint pz-bar"><button class="btn main" id="pzTour" aria-label="Recorrer el resumen">Recorrer<span class="pzl">&nbsp;el resumen</span></button><button class="btn" id="evBtn" aria-label="Evaluación con imágenes">Evaluación<span class="pzl">&nbsp;con imágenes</span></button><button class="btn" id="lamina" aria-label="Guardar imagen"><span class="pzl">Guardar&nbsp;</span><span class="pzc">imagen</span></button><button class="btn" id="copy" aria-label="Copiar resumen">Copiar<span class="pzl">&nbsp;resumen</span></button><button class="btn" id="print">Imprimir</button>${juego?`<a class="btn main" href="../juegos/${esc(juego)}/">Ir al juego de la lección ${ARROW}</a>`:""}<small class="pz-ayuda">Toca un bloque para añadir o corregir</small></div>`+coach();
 }
 /* Cada bloque del cierre se puede abrir para añadir, corregir o quitar lo escrito. */
 function pzBloque(b){

@@ -846,7 +846,12 @@ function bind(){
   on("topV",()=>{audio();const id=topVoted(S.vs);if(id){S.vpick=id;lightning();tone("win");render(true);}});
   on("topQ",()=>{audio();const id=topVoted(S.qs);if(id){S.qpick=id;lightning();tone("win");render(true);}});
   on("copy",()=>{const t=textoResumen();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Resumen copiado")).catch(()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Resumen copiado");}catch(e){}a.remove();});});
-  on("print",()=>window.print());on("evBtn",evalOv);on("pzTour",pzSig);pzI=-1;ajustaPizarra();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustaPizarra);
+  on("print",()=>{const app=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+    if(app||typeof window.print!=="function"){const t=textoResumen();
+      if(navigator.share){navigator.share({title:"Resumen LIBI",text:t}).catch(e=>{if(!e||e.name!=="AbortError")toast("Aquí no se puede imprimir: abre la página en Safari");});}
+      else toast("Aquí no se puede imprimir: abre la página en Safari o usa «Copiar resumen»");
+      return;}
+    window.print();});on("evBtn",evalOv);on("pzTour",pzSig);pzI=-1;ajustaPizarra();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustaPizarra);
   on("lumiBtn",()=>{audio();di(COACH.kid);globo(COACH.kid);});
   on("hintBtn",()=>{ov(coachHTML());$("#ov .panel").style.width="min(760px,100%)";$("#hOk").onclick=cov;});
   const pB=$("#pB");if(pB){

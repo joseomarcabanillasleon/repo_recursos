@@ -334,6 +334,10 @@ const juego=semana&&semana.leccion?semana.leccion.juego:null;
 document.body.className=L.tema==="tormenta"?"tormenta":"amanecer";
 if(semana)document.title=`LIBI · ${titulo}`;
 
+/* ---------- versión: si hay una más nueva publicada, se carga sola (lo escrito está guardado) ---------- */
+const VER="2026-12-25d";
+try{fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{const m=t.match(/const VER="([^"]+)"/);
+  if(m&&m[1]!==VER&&sessionStorage.getItem("libi-ver")!==m[1]){sessionStorage.setItem("libi-ver",m[1]);location.replace(location.pathname+"?v="+encodeURIComponent(m[1]));}}).catch(()=>{});}catch(e){}
 /* ---------- estado (solo en este dispositivo) ---------- */
 const KEY="libi3-libre";
 const S0={step:0,sc:0,pasaje:"",bk:0,cap:0,v1:0,v2:0,txt:[],vs:[],vpick:null,vtext:"",qs:[],qpick:null,ans:[],fr:[],fpick:null,fpicks:[],vf:null,vida:[[],[]],retos:[],rev:{},t0:0,ts:0,ev:{},abiertas:[]};

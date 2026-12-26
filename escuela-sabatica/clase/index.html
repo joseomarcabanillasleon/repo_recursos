@@ -289,6 +289,39 @@ body.fam{min-height:100vh}
 #fam .ffoot{text-align:center;font-weight:900;font-size:20px;margin-top:18px}
 @keyframes fin{from{opacity:0;transform:translateY(16px)}}
 
+/* temporizador de la tele */
+#tmr{--tc:hsl(140 85% 55%);position:fixed;inset:0;z-index:40;pointer-events:none;font-variant-numeric:tabular-nums}
+#tmr button{font:inherit;color:#fff;border:0;cursor:pointer;pointer-events:auto}
+.tm-fab{position:absolute;right:2.2vw;bottom:2.4vh;width:max(52px,7vh);height:max(52px,7vh);border-radius:50%;background:rgba(255,255,255,.14)!important;border:2px solid rgba(255,255,255,.3)!important;font-size:max(24px,3.4vh)!important;backdrop-filter:blur(8px);transition:transform .15s}
+.tm-fab:active{transform:scale(.9)}#tmr:not(.cerrado) .tm-fab{display:none}
+.tm-set,.tm-run{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;background:rgba(6,10,26,.82);backdrop-filter:blur(10px);pointer-events:auto;animation:tmin .3s ease}
+@keyframes tmin{from{opacity:0}}
+#tmr.ajuste .tm-set,#tmr.marcha .tm-run{display:flex}
+.tm-set b{font-size:max(26px,4.6vh)}
+.tm-pre{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vh;margin:3vh 0 2vh;width:min(560px,86vw)}
+.tm-pre button{padding:2vh 0;border-radius:2.2vh;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2)!important;font-weight:900;font-size:max(18px,3.2vh)}
+.tm-pre button.on{background:var(--gold);color:#2a1702!important;border-color:#fff!important}
+.tm-adj{display:flex;align-items:center;gap:2.4vw}.tm-adj span{font-size:max(44px,9vh);font-weight:900;min-width:3.2em;text-align:center}
+.tm-adj button,.tm-x{padding:1.2vh 2vh;border-radius:99px;background:rgba(255,255,255,.12);font-weight:800;font-size:max(15px,2.4vh)}
+.tm-row{display:flex;gap:1.6vw;margin-top:3vh;align-items:center}
+.tm-go{padding:1.8vh 5vh;border-radius:99px;background:linear-gradient(135deg,#ffd86b,#ffb648);color:#2a1702!important;font-weight:900;font-size:max(20px,3.6vh);box-shadow:0 1.4vh 4vh rgba(255,182,72,.45)}
+.tm-dial{position:relative;width:min(62vh,78vw);aspect-ratio:1;filter:drop-shadow(0 0 5vh color-mix(in srgb,var(--tc) 55%,transparent))}
+.tm-dial svg{width:100%;height:100%}
+.tm-dial circle{fill:none;stroke-width:7}.tm-dial .bg{stroke:rgba(255,255,255,.12)}.tm-dial .fg{stroke:var(--tc);stroke-linecap:round;transition:stroke .4s}
+.tm-num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.tm-num b{font-size:min(19vh,24vw);font-weight:900;line-height:1;color:#fff;text-shadow:0 .6vh 3vh rgba(0,0,0,.5)}
+.tm-num small{font-size:max(13px,2.4vh);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--tc);margin-top:.6vh}
+.tm-num b.lat{animation:tmlat .5s ease}@keyframes tmlat{30%{transform:scale(1.18)}}
+#tmr.fin10 .tm-run{animation:tmflash 1s infinite}@keyframes tmflash{50%{background:rgba(70,10,10,.86)}}
+#tmr.hecho .tm-dial{animation:tmshake .5s 4}@keyframes tmshake{25%{transform:rotate(-4deg) scale(1.04)}75%{transform:rotate(4deg) scale(1.04)}}
+#tmr.hecho .tm-num b{color:#ff5a4d}
+.tm-ctl{display:flex;gap:1.4vw;margin-top:3vh;flex-wrap:wrap;justify-content:center}
+.tm-ctl button{min-width:max(52px,7.4vh);height:max(52px,7.4vh);padding:0 2vh;border-radius:99px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.22)!important;font-weight:900;font-size:max(18px,2.8vh)}
+/* mini: el marcador sigue a la vista */
+#tmr.mini .tm-run{inset:1.2vh auto auto 50%;transform:translateX(-50%);flex-direction:row;gap:1.2vw;width:auto;background:rgba(6,10,26,.78);border-radius:3vh;padding:1.4vh;border:2px solid rgba(255,255,255,.2);animation:none}
+#tmr.mini .tm-dial{width:max(92px,17vh)}#tmr.mini .tm-num b{font-size:max(24px,5vh)}#tmr.mini .tm-num small{display:none}#tmr.mini .tm-ctl{margin-top:0;gap:6px;flex-direction:column}
+#tmr.mini .tm-ctl button{min-width:36px;height:36px;font-size:15px;padding:0 8px}#tmr.mini #tmPlus,#tmr.mini #tmReset{display:none}
+@media (orientation:portrait){#tmr.mini .tm-run{inset:auto auto 1vh 50%}#tmr.mini .tm-dial{width:84px}#tmr.mini .tm-num b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -318,6 +351,6 @@ body.fam{min-height:100vh}
 <section id="fam" class="hide"></section>
 <canvas id="fx"></canvas>
 <script src="../trimestre.js?v=14"></script>
-<script type="module" src="./app.js?v=26"></script>
+<script type="module" src="./app.js?v=27"></script>
 </body>
 </html>

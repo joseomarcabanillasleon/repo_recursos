@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cuatro amores, un corazón · Lección 13</title>
+<meta name="description" content="Juego de la lección 13, «Y mientras esperamos… amor»: completad el corazón con los cuatro amores que Jesús enseñó.">
+<meta name="theme-color" content="#3a0f2e">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+#city{display:none!important}
+body{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;color:#fff;background:#070a22;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+#sky{position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 0,#a3243b 0,#5a1a56 45%,#1c0b2e 100%)}
+#sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:.95}}
+#city{position:fixed;left:0;right:0;bottom:0;height:26vh;min-height:110px;opacity:.9;pointer-events:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;flex:none;flex-wrap:wrap}
+header .es{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd86b;line-height:1.15}
+header .es b{display:block;color:#fff;font-size:14px;letter-spacing:0;text-transform:none}
+header .sp{flex:1}
+.ib{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:20px;display:grid;place-items:center;text-decoration:none;color:#fff}
+/* orquesta */
+#orq{flex:none;flex-basis:100%;order:5;display:flex;justify-content:center;gap:clamp(6px,2vw,18px);margin:10px 0 6px}
+#orq div{width:clamp(50px,13vw,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(24px,6vw,44px);background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.22);filter:grayscale(1) brightness(.6);transition:.5s;position:relative}
+#orq div.on{filter:none;border:2px solid #ffd86b;background:radial-gradient(circle,#ffe9a8 0,#ffb648 60%,#d9822b 100%);box-shadow:0 0 0 6px rgba(255,216,107,.18),0 0 40px rgba(255,190,80,.75)}
+#orq div.on.play{animation:bop .42s infinite alternate}
+#orq div.now{border-color:#8fd3ff;border-style:solid;filter:grayscale(.3) brightness(.95);box-shadow:0 0 0 5px rgba(143,211,255,.22)}
+@keyframes bop{to{transform:translateY(-9px) scale(1.08) rotate(4deg)}}
+#teams{flex:none;flex-basis:100%;order:6;display:flex;justify-content:center;gap:8px;min-height:38px;flex-wrap:wrap}
+#teams span{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-weight:800;font-size:15px;transition:.3s}
+#teams span.t{background:#ffd86b;color:#2a1702;transform:scale(1.08);box-shadow:0 6px 20px rgba(255,216,107,.45)}
+#teams span b{margin-left:6px}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.panel{width:min(980px,100%);max-height:100%;overflow:auto;background:rgba(40,12,48,.84);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:clamp(14px,3vw,28px);backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;animation:pin .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pin{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.kick{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#ffd86b}
+h1{font-size:clamp(30px,6.5vw,62px);margin:6px 0 8px;line-height:1.02}
+h2{font-size:clamp(23px,4.6vw,40px);margin:6px 0 8px;line-height:1.08}
+p{font-size:clamp(16px,2.6vw,23px);line-height:1.35;margin:6px auto;max-width:34em;color:#dfe5ff}
+.big{font-size:clamp(64px,15vw,130px);line-height:1;display:inline-block;animation:flo 2.4s ease-in-out infinite alternate}
+@keyframes flo{to{transform:translateY(-10px) rotate(-5deg)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:12px 28px;border-radius:99px;font-weight:900;font-size:clamp(18px,3vw,24px);background:linear-gradient(135deg,#ffd86b,#ffb648);color:#2a1702;box-shadow:0 12px 30px rgba(255,182,72,.4);margin:10px 6px 0;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.95)}
+.btn.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.msg{min-height:1.5em;font-weight:900;font-size:clamp(17px,3vw,25px);color:#8fffb5;margin-top:8px}
+.msg.w{color:#ffb38f}
+.cr{font-size:12px;color:#9aa5d6;margin-top:12px}
+/* 1 violín */
+.vio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,14px);margin:12px auto 0;max-width:760px}
+.str{border-radius:20px;padding:10px 6px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);opacity:.45;transition:.3s}
+.str.act{opacity:1;border-color:#8fd3ff;box-shadow:0 0 0 5px rgba(143,211,255,.16)}
+.str.ok{opacity:1;border-color:#3ddc84;background:rgba(61,220,132,.16)}
+.str b{font-size:clamp(17px,3vw,24px)}
+.dial{position:relative;height:clamp(58px,11vw,92px);margin:6px 0;overflow:hidden}
+.dial:before{content:"";position:absolute;left:50%;bottom:0;width:86%;aspect-ratio:2;transform:translateX(-50%);border-radius:999px 999px 0 0;border:5px solid rgba(255,255,255,.25);border-bottom:0;background:conic-gradient(from -90deg at 50% 100%,#ff8f6b 0 60deg,#3ddc84 75deg 105deg,#ff8f6b 120deg 180deg);opacity:.5}
+.ndl{position:absolute;left:50%;bottom:0;width:5px;height:88%;margin-left:-2.5px;border-radius:5px;background:#fff;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.line{height:6px;border-radius:6px;background:linear-gradient(90deg,#d8d8e8,#fff,#d8d8e8);margin:4px 8px}
+.str.vib .line{animation:vib .09s 7 alternate}
+@keyframes vib{to{transform:translateY(4px)}}
+.pegs{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.pegs button{flex:1;min-height:52px;border-radius:14px;background:#1c2a78;border:1px solid rgba(255,255,255,.25);font-size:22px;font-weight:900}
+.str:not(.act) .pegs button{visibility:hidden}
+.vbig .str{opacity:1;border:0;background:none;padding:0;border-radius:0}
+.vbig{width:min(360px,70%);margin:8px auto 0}.vbig .dial{height:clamp(100px,19vw,170px)}.vbig .ndl{width:8px;margin-left:-4px}.vbig .line{height:8px;margin:8px 0 0}
+.vch{display:flex;justify-content:center;gap:8px;margin:10px 0 0}.vch i{font-style:normal;font-weight:900;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);opacity:.5;font-size:clamp(14px,2.4vw,20px)}.vch i.act{opacity:1;border-color:#8fd3ff}.vch i.ok{opacity:1;background:#3ddc84;color:#04351a;border-color:#fff}
+.vb{min-width:clamp(120px,24vw,200px)}
+.fops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px auto 0;max-width:760px}
+.fops button{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-height:66px;padding:8px;border-radius:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2)}
+.fops button b{font-size:clamp(18px,3vw,26px);color:#ffd86b;margin-right:4px}.fops span{width:clamp(26px,4.6vw,40px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(15px,2.6vw,22px);background:linear-gradient(#ffe08a,#f2a93b);color:#3b2100}
+.fops button.ok{background:#3ddc84;border-color:#fff}.fops button.no{opacity:.35}
+.lt{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .3em;border-radius:.5em;background:#ffd86b;color:#2a1702;font-weight:900;flex:none}
+.pin .lt{font-size:1.05em}
+@media (max-width:520px){.fops{grid-template-columns:1fr}.fops button{min-height:54px}}
+/* 2 trompeta */
+.tpt{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,26px);margin:16px 0 4px}
+.valve{width:clamp(78px,19vw,140px);border-radius:26px 26px 18px 18px;padding:14px 0 12px;background:linear-gradient(#ffe08a,#f2a93b 70%,#b86f14);color:#3b2100;font-weight:900;font-size:clamp(24px,5vw,40px);box-shadow:0 12px 0 #7a4708,0 18px 30px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
+.valve small{display:block;font-size:.45em;opacity:.8}
+.valve.dn{transform:translateY(10px);box-shadow:0 2px 0 #7a4708,0 6px 14px rgba(0,0,0,.4);filter:brightness(1.25)}
+.dots{display:flex;justify-content:center;gap:8px;margin:10px 0 0}
+.dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dots i.f{background:#ffd86b;box-shadow:0 0 12px #ffd86b}
+/* 3 ritmo */
+.beat{position:relative;height:clamp(150px,30vw,230px);margin:8px 0}
+.ring{position:absolute;left:50%;top:50%;width:clamp(120px,24vw,190px);aspect-ratio:1;margin:calc(clamp(120px,24vw,190px)/-2) 0 0 calc(clamp(120px,24vw,190px)/-2);border-radius:50%;border:6px solid #8fd3ff;opacity:.9;pointer-events:none}
+.drum{display:grid;place-items:center;position:absolute;left:50%;top:50%;width:clamp(120px,24vw,190px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff7de,#f1d9a2 55%,#c98e3c);border:8px solid #9b2f22;font-size:clamp(46px,10vw,78px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.drum.hit{animation:hit .18s}
+@keyframes hit{50%{transform:translate(-50%,-50%) scale(.9)}}
+.years{display:flex;justify-content:center;gap:clamp(5px,1.4vw,10px)}
+.years i{font-style:normal;width:clamp(36px,8.5vw,58px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(17px,3.4vw,26px);background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2)}
+.years i.f{background:linear-gradient(135deg,#ffd86b,#ffb648);color:#2a1702;border-color:#fff;animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.35)}}
+/* 4 mapa */
+.map{position:relative;width:min(100%,820px,calc((100vh - 435px)*1.92));min-width:260px;margin:8px auto 0;aspect-ratio:1000/520;border-radius:22px;overflow:hidden;background:#17306b;border:2px solid rgba(255,255,255,.18)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);padding:6px 10px;border-radius:14px;background:#fff;color:#16204f;font-weight:900;font-size:clamp(11px,2.1vw,17px);box-shadow:0 6px 16px rgba(0,0,0,.4);white-space:nowrap;line-height:1.1}
+.pin span{font-size:1.5em;display:block}
+.pin.done{background:#3ddc84;color:#04351a}
+.pin.no{animation:shake .35s}
+@keyframes shake{25%{transform:translate(calc(-50% - 8px),-50%)}75%{transform:translate(calc(-50% + 8px),-50%)}}
+.bus{position:absolute;left:0;top:0;font-size:clamp(28px,5.5vw,46px);transform:translate(-50%,-135%);transition:left 1.1s cubic-bezier(.5,0,.3,1),top 1.1s cubic-bezier(.5,0,.3,1);filter:drop-shadow(0 6px 6px rgba(0,0,0,.5));pointer-events:none;z-index:3}
+.clue{font-size:clamp(16px,2.7vw,23px);font-weight:800;background:rgba(255,216,107,.14);border:1px solid rgba(255,216,107,.4);border-radius:16px;padding:10px 14px;margin:8px auto 0;max-width:780px}
+/* 5 ofrenda */
+.match{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(8px,2vw,16px);margin-top:10px;text-align:left}
+.match button{display:flex;align-items:center;gap:10px;width:100%;min-height:clamp(58px,10vw,78px);margin-bottom:8px;padding:8px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);font-weight:800;font-size:clamp(14px,2.4vw,20px);line-height:1.15;text-align:left}
+.match button i{font-style:normal;font-size:1.7em;flex:none}
+.match button small{display:block;font-weight:600;font-size:.82em;color:#c9d2f5}
+.match button.sel{border-color:#ffd86b;background:rgba(255,216,107,.2);transform:scale(1.02)}
+.match button.ok{border-color:#3ddc84;background:rgba(61,220,132,.2);pointer-events:none}
+.match button.no{animation:shake2 .35s}
+@keyframes shake2{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* lección 13 */
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
+.slot{min-height:clamp(70px,12vw,112px);border-radius:16px;border:2px dashed rgba(255,255,255,.3);display:grid;place-items:center;align-content:center;padding:4px;font-size:clamp(11px,1.8vw,16px);font-weight:800;line-height:1.1}
+.slot b{font-size:1.8em;opacity:.4}.slot.f{border:2px solid #ffd86b;background:rgba(255,216,107,.18);animation:pop .4s}.slot i,.cards i{font-style:normal;font-size:2.2em;display:block}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cards button{position:relative;min-height:clamp(84px,14vw,130px);border-radius:16px;background:#fff;color:#2a1030;font-weight:800;font-size:clamp(11px,1.8vw,16px);line-height:1.1;padding:6px 4px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.cards button .lt{position:absolute;left:6px;top:6px}.cards button.no{animation:shake2 .35s}
+.scn{display:flex;align-items:center;justify-content:center;gap:18px;text-align:left;margin:6px 0}.scn .big{font-size:clamp(60px,12vw,120px);flex:none}.scn p small{color:#ffd86b;font-weight:800}
+.pops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.pops.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;margin:10px auto 0}
+.pops button{position:relative;min-height:clamp(96px,15vw,150px);border-radius:20px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.22);font-weight:800;font-size:clamp(14px,2.3vw,21px);line-height:1.15;padding:10px 8px}
+.pops button i{font-style:normal;font-size:2.4em;display:block;margin-bottom:4px}.pops button .lt{position:absolute;left:8px;top:8px}
+.pops button.ok{background:#3ddc84;color:#04351a;border-color:#fff}.pops button.no{opacity:.35}
+.mir{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,30px);margin:8px 0;min-height:clamp(130px,24vw,210px)}
+.glass{position:relative;width:clamp(110px,20vw,180px);aspect-ratio:.8;border-radius:50% 50% 46% 46%;background:linear-gradient(160deg,#dff4ff,#8fd3ff 60%,#5aa9e6);border:8px solid #ffd86b;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.4);flex:none}
+.face{font-size:clamp(54px,10vw,92px)}.stars{position:absolute;top:-22px;left:0;right:0;display:flex;justify-content:center;gap:2px;font-size:clamp(20px,3.6vw,32px)}.stars i{font-style:normal;animation:pop .4s}
+.bub{max-width:min(420px,52%);padding:14px 18px;border-radius:24px 24px 24px 6px;background:#fff;color:#2a1030;font-weight:900;font-size:clamp(18px,3.4vw,30px);line-height:1.15;opacity:0}
+.bub.in{opacity:1;animation:pin .35s}.bub.gone{animation:gone .9s forwards}.bub.keep{background:#ffd86b}
+@keyframes gone{30%{transform:rotate(-4deg)}100%{opacity:0;transform:translateY(40px) rotate(12deg) scale(.6);filter:grayscale(1)}}
+.g2{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.blank{display:inline-block;padding:0 .4em;border-bottom:4px dashed #ffd86b;color:#ffd86b}
+.nave{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0 6px}
+.earth{position:relative;font-size:clamp(60px,11vw,104px);line-height:1;animation:flo 2.4s ease-in-out infinite alternate}.earth.ouch{animation:shake2 .4s}
+.gr i{position:absolute;left:50%;top:50%;font-style:normal;font-size:.36em;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-1.75em) rotate(calc(var(--a)*-1));animation:pop .4s}
+.spd{text-align:left;font-weight:800;font-size:clamp(14px,2.2vw,20px)}.spd b{font-size:1.7em;color:#ffd86b}.spd small{display:block;color:#e7c9e0;font-weight:600}
+.heart{position:relative;width:clamp(150px,26vw,230px);aspect-ratio:1;margin:10px auto;display:grid;grid-template-columns:1fr 1fr;place-items:center;font-size:clamp(34px,6vw,54px);animation:beat .5s infinite alternate}
+.heart:before{content:"❤️";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(150px,26vw,230px);line-height:1;z-index:-1;opacity:.95}
+.heart span{filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+@keyframes beat{to{transform:scale(1.08)}}
+@media (max-width:560px){.tl,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.pops{grid-template-columns:1fr}.pops button{min-height:64px;display:flex;align-items:center;gap:10px;text-align:left;padding-left:44px}.pops button i{font-size:1.8em;margin:0}.pops.two{grid-template-columns:1fr 1fr}.pops.two button{display:block;text-align:center;padding:10px 8px;min-height:110px}.mir{flex-direction:column}.bub{max-width:100%}.scn{flex-direction:column;text-align:center;gap:4px}}
+/* pregunta */
+.ops{display:grid;gap:10px;margin:14px auto 0;max-width:620px}
+.ops button{min-height:62px;border-radius:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);font-weight:900;font-size:clamp(18px,3vw,25px);padding:8px 14px}
+.ops button.ok{background:#3ddc84;color:#04351a;border-color:#fff}
+.ops button.no{background:rgba(255,120,90,.25);border-color:#ff8f6b;opacity:.6}
+/* final */
+.eq[hidden]{display:none}.eq{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:clamp(60px,12vw,110px);margin:10px 0}
+.eq i{width:clamp(8px,1.8vw,16px);border-radius:8px 8px 3px 3px;background:linear-gradient(#ffd86b,#ff6b9d);height:10%}
+.verse{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,4.4vw,40px);font-weight:700;line-height:1.2;margin:10px auto;max-width:20em}
+#conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (max-height:780px) and (min-width:700px){#orq div{width:62px;font-size:30px}#orq{margin:4px 0}.match button{min-height:56px;margin-bottom:6px}.big{font-size:70px}.panel{padding:16px 22px}.slot{min-height:84px}.cards button{min-height:98px}.pops button{min-height:112px}.mir{min-height:150px}.glass{width:130px}.face{font-size:66px}.earth{font-size:74px}.heart{width:160px;margin:4px auto}.heart:before{font-size:160px}.beat{height:160px;margin:4px 0}.ring,.drum{width:130px}.ring{margin:-65px 0 0 -65px}.drum{font-size:54px}.vbig .dial{height:120px}}
+@media (max-height:560px) and (orientation:landscape){
+ #app{padding:6px 10px}header{flex-wrap:nowrap;gap:8px}.ib{width:38px;height:38px;font-size:17px}header .sp{display:none}
+ #orq{flex-basis:auto;order:2;margin:0 auto;gap:6px}#orq div{width:38px;font-size:19px;border-width:2px}#orq div.on{box-shadow:0 0 14px rgba(255,190,80,.8)}
+ #teams{flex-basis:auto;order:3;min-height:0;flex-wrap:nowrap;gap:4px}#teams span{padding:4px 8px;font-size:12px;white-space:nowrap}
+ #mute{order:4}main{margin-top:6px}
+ .panel{padding:10px 16px;border-radius:20px}.big{font-size:40px;animation:none}h1{font-size:30px;margin:2px 0}h2{font-size:21px;margin:2px 0 4px}p{font-size:14.5px;margin:3px auto}.kick{font-size:11px}
+ .hint{display:none}.btn{min-height:44px;font-size:17px;padding:8px 22px;margin-top:6px}.msg{font-size:15px;margin-top:3px;min-height:1.3em}.cr{margin-top:5px;font-size:10.5px}
+ .tl{margin:4px 0;gap:6px}.slot{min-height:54px;font-size:10.5px}.slot i,.cards i{font-size:1.7em}.cards{gap:6px}.cards button{min-height:66px;font-size:10.5px}.scn{margin:0}.scn .big{font-size:52px}.pops{margin-top:5px}.pops button{min-height:78px;font-size:14px;padding:6px}.pops button i{font-size:1.9em;margin:0}.mir{min-height:118px;margin:2px 0}.glass{width:92px;border-width:6px}.face{font-size:46px}.bub{font-size:19px;padding:8px 14px}.earth{font-size:54px}.nave{margin:0}.spd{font-size:13px}.heart{width:110px;font-size:26px;margin:2px auto}.heart:before{font-size:110px}
+ .vbig{width:230px;margin-top:2px}.vbig .dial{height:84px}.vch{margin-top:5px}.vch i{padding:3px 10px;font-size:13px}.fops{margin-top:6px}.fops button{min-height:48px}
+ .tpt{margin:8px 0 2px}.valve{width:104px;font-size:26px;padding:9px 0 8px}.dots{margin-top:6px}
+ .beat{height:128px;margin:2px 0}.ring,.drum{width:104px}.ring{margin:-52px 0 0 -52px}.drum{font-size:42px;border-width:6px}.years i{width:34px;font-size:16px}
+ .map{width:min(100%,calc((100vh - 196px)*1.92))}.clue{font-size:14px;padding:6px 10px;margin-top:3px}.pin{font-size:10.5px;padding:3px 7px}.bus{font-size:26px}
+ .match{margin-top:5px}.match button{min-height:46px;margin-bottom:5px;font-size:13px;padding:4px 10px;border-radius:14px}.match button small{font-size:.8em}
+ .ops{grid-template-columns:repeat(3,1fr);max-width:none;margin-top:10px}.ops button{min-height:64px;font-size:17px}
+ .eq{height:54px;margin:4px 0}.verse{font-size:21px;margin:4px auto}
+}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<svg id="city" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#050719"><rect x="0" y="150" width="1200" height="70"/><rect x="40" y="110" width="70" height="60"/><rect x="130" y="80" width="46" height="90"/><rect x="200" y="120" width="90" height="50"/><rect x="330" y="30" width="34" height="140"/><polygon points="330,30 347,0 364,30"/><rect x="322" y="60" width="50" height="14"/><rect x="420" y="100" width="80" height="70"/><rect x="530" y="70" width="40" height="100"/><rect x="545" y="40" width="10" height="30"/><rect x="600" y="120" width="120" height="50"/><rect x="760" y="60" width="44" height="110"/><polygon points="760,60 782,30 804,60"/><rect x="880" y="60" width="44" height="110"/><polygon points="880,60 902,30 924,60"/><rect x="800" y="110" width="84" height="12"/><path d="M804 122 Q842 160 880 122 v8 Q842 170 804 130z"/><rect x="960" y="90" width="60" height="80"/><rect x="1050" y="120" width="110" height="50"/></g><g fill="#ffd86b" opacity=".85"><circle cx="347" cy="50" r="9"/><rect x="60" y="125" width="8" height="10"/><rect x="85" y="140" width="8" height="10"/><rect x="145" y="95" width="8" height="10"/><rect x="440" y="115" width="8" height="10"/><rect x="470" y="135" width="8" height="10"/><rect x="545" y="90" width="8" height="10"/><rect x="640" y="132" width="8" height="10"/><rect x="775" y="85" width="8" height="10"/><rect x="895" y="100" width="8" height="10"/><rect x="980" y="105" width="8" height="10"/><rect x="1090" y="132" width="8" height="10"/></g></svg>
+<div id="app">
+  <header><a class="ib" href="../t4-l13/" aria-label="Volver al repaso">←</a><div class="es">Escuela Sabática<b>Menores A</b></div><div class="sp"></div><button class="ib" id="mute" aria-label="Sonido">🔊</button><div id="orq"></div><div id="teams"></div></header>
+  <main id="main"></main>
+</div>
+<div id="conf"></div>
+<audio id="unlock" loop playsinline src="data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="></audio>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),main=$("#main");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* ---------- cielo ---------- */
+{let h="";for(let i=0;i<70;i++)h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*62}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`;$("#sky").innerHTML=h;}
+/* ---------- datos ---------- */
+const SEC=[{e:"🙏🏼",n:"Amar a Dios"},{e:"🤝",n:"Amar al prójimo"},{e:"🪞",n:"Amarte a ti"},{e:"🌍",n:"Amar el planeta"}];
+const TEAMS0=[{e:"🦜",n:"Tucanes"},{e:"🐨",n:"Koalas"},{e:"🐟",n:"Peces espada"}];
+const MOV=[
+ {t:"La historia del amor de Dios",s:"Dios nos amó primero. Mirad los dibujos y decid en voz alta qué hizo antes y qué después.",go:historia,
+  q:"¿Se puede amar por obligación?",o:["No: se ama a quien conoces y en quien confías","Sí, si te lo mandan","Solo si te dan un premio"]},
+ {t:"¿Qué haría Jesús?",s:"Jesús amó a todos: extranjeros, pobres, enfermos, niños y ancianos. Mirad cada escena y elegid entre todos.",go:projimo,
+  q:"¿En qué se nota quién es discípulo de Jesús?",o:["En que se aman unos a otros","En la ropa que llevan","En que saben muchas cosas"]},
+ {t:"El espejo",s:"«Amarás a tu prójimo como a ti mismo». A veces pensamos cosas feas de nosotros. ¿Son verdad? Pulgar arriba o pulgar abajo.",go:espejo,
+  q:"¿Por qué sabes que eres valioso?",o:["Porque Dios me ama y dio a su Hijo por mí","Porque gano siempre","Porque tengo muchas cosas"]},
+ {t:"La nave Tierra",s:"El primer encargo de Dios fue cuidar este planeta, nuestra casa. Decid en voz alta qué opción lo cuida.",go:planeta,
+  q:"Si maltratamos el planeta, ¿quién sale perjudicado primero?",o:["Nosotros mismos","Nadie","Solo los animales"]}
+];
+const G={mov:0,teams:[],turn:0,lit:[],muted:false};
+/* ---------- sonido ---------- */
+let AC=null,MG=null;
+function audio(){
+  if(AC)return AC;
+  try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+  const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  AC=new C();MG=AC.createGain();MG.gain.value=G.muted?0:.9;
+  const cmp=AC.createDynamicsCompressor();MG.connect(cmp);cmp.connect(AC.destination);
+  try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0);}catch(e){}
+  try{$("#unlock").play().catch(()=>{});}catch(e){}
+  return AC;
+}
+function wake(){const a=audio();if(a&&a.state==="suspended")a.resume();}
+addEventListener("pointerdown",wake,true);
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function tone(f,t,d,o={}){
+  const a=audio();if(!a)return;t=Math.max(t||a.currentTime,a.currentTime);
+  const os=a.createOscillator(),g=a.createGain();os.type=o.type||"sine";os.frequency.setValueAtTime(f,t);
+  if(o.slide)os.frequency.exponentialRampToValueAtTime(o.slide,t+d);
+  const v=o.vol==null?.2:o.vol,at=o.at||.012;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+at);
+  if(o.sus)g.gain.setValueAtTime(v,t+Math.max(at,d-.08));
+  g.gain.exponentialRampToValueAtTime(.0008,t+d);
+  let n=os;if(o.lp){const fl=a.createBiquadFilter();fl.type="lowpass";fl.frequency.value=o.lp;os.connect(fl);n=fl;}
+  if(o.vib){const l=a.createOscillator(),lg=a.createGain();l.frequency.value=5.5;lg.gain.value=f*.006;l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+d+.05);}
+  n.connect(g);g.connect(MG);os.start(t);os.stop(t+d+.05);
+}
+function noise(t,d,o={}){
+  const a=audio();if(!a)return;t=Math.max(t||a.currentTime,a.currentTime);
+  const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+  const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();s.buffer=b;f.type=o.hp?"highpass":"lowpass";f.frequency.value=o.f||2000;g.gain.value=o.vol||.2;
+  s.connect(f);f.connect(g);g.connect(MG);s.start(t);
+}
+const sfx={
+  ok(){const t=audio()?AC.currentTime:0;[72,76,79,84].forEach((m,i)=>tone(mtof(m),t+i*.08,.3,{type:"triangle",vol:.2}));},
+  no(){const t=audio()?AC.currentTime:0;tone(196,t,.22,{type:"sawtooth",vol:.12,lp:900,slide:140});},
+  tap(){tone(660,0,.07,{type:"triangle",vol:.12});},
+  violin(m,cents){tone(mtof(m)*Math.pow(2,(cents||0)/1200),0,.9,{type:"sawtooth",vol:.16,lp:2400,vib:1,at:.06,sus:1});},
+  tpt(m,t,d){tone(mtof(m),t||0,d||.34,{type:"square",vol:.11,lp:1900,at:.03,sus:1});tone(mtof(m),t||0,d||.34,{type:"sawtooth",vol:.07,lp:2600,at:.03,sus:1});},
+  kick(t){tone(120,t||0,.22,{type:"sine",vol:.5,slide:45});},
+  snare(t){noise(t||0,.16,{f:1800,hp:1,vol:.22});},
+  drum(){tone(150,0,.25,{type:"sine",vol:.55,slide:60});noise(0,.08,{f:900,vol:.2});},
+  bus(){const t=audio()?AC.currentTime:0;tone(392,t,.12,{type:"square",vol:.1,lp:1500});tone(494,t+.14,.2,{type:"square",vol:.1,lp:1500});}
+};
+/* pieza original: Sol · Re · Mim · Do */
+const CH=[[55,59,62],[50,57,62],[52,55,59],[48,55,60]];
+const MEL=[[74,71,74,79],[69,66,69,74],[71,67,71,76],[72,76,79,76]];
+const Q=.5;
+function bar(i,t,L){
+  const c=CH[i%4],m=MEL[i%4];
+  if(L[0])c.forEach(n=>tone(mtof(n+12),t,Q*4,{type:"sawtooth",vol:.045,lp:1400,at:.25,sus:1,vib:1}));
+  if(L[1])m.forEach((n,k)=>sfx.tpt(n,t+k*Q,Q*.9));
+  if(L[2]){[0,2].forEach(k=>sfx.kick(t+k*Q));[1,3].forEach(k=>sfx.snare(t+k*Q));for(let k=0;k<8;k++)noise(t+k*Q/2,.04,{f:6000,hp:1,vol:.05});}
+  if(L[3])[0,1,2,1,0,1,2,1].forEach((x,k)=>tone(mtof(c[x]+12),t+k*Q/2,.4,{type:"triangle",vol:.12}));
+  if(L[4])c.forEach(n=>tone(mtof(n+24),t,Q*4,{type:"sine",vol:.05,at:.3,sus:1,vib:1}));
+  tone(mtof(c[0]-12),t,Q*3.6,{type:"triangle",vol:.14});
+}
+let playing=0;
+function pieza(bars,L){
+  const a=audio();if(!a)return Promise.resolve();
+  const id=++playing,t0=a.currentTime+.12;
+  for(let i=0;i<bars;i++)bar(i,t0+i*Q*4,L);
+  document.querySelectorAll("#orq div.on").forEach(d=>d.classList.add("play"));
+  return wait(bars*Q*4*1000+250).then(()=>{if(id===playing)document.querySelectorAll("#orq div").forEach(d=>d.classList.remove("play"));});
+}
+$("#mute").onclick=()=>{G.muted=!G.muted;$("#mute").textContent=G.muted?"🔇":"🔊";if(MG)MG.gain.value=G.muted?0:.9;};
+/* ---------- marcador ---------- */
+function orq(){$("#orq").innerHTML=SEC.map((s,i)=>`<div class="${G.lit[i]?"on":""}${i===G.mov&&!G.lit[i]&&G.started?" now":""}" title="${s.n}">${s.e}</div>`).join("");}
+function teams(){$("#teams").innerHTML=G.teams.length?G.teams.map((t,i)=>`<span class="${i===G.turn?"t":""}">${t.e} ${esc(t.n)}<b>${t.p}♪</b></span>`).join(""):"";}
+const turno=()=>G.teams.length?G.teams[G.turn]:null;
+const turnTxt=()=>turno()?`Turno de ${turno().e} ${esc(turno().n)}`:"Todos juntos";
+function punto(n,todos){if(!G.teams.length)return;if(todos)G.teams.forEach(t=>t.p+=n);else turno().p+=n;teams();}
+function pasa(){if(G.teams.length){G.turn=(G.turn+1)%G.teams.length;teams();}}
+function confeti(n){const c=$("#conf"),col=["#ffd86b","#ff6b9d","#8fd3ff","#3ddc84","#fff","#b9a6ff"];for(let i=0;i<(n||60);i++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=col[i%6];e.style.animationDuration=(1.6+Math.random()*1.8)+"s";e.style.animationDelay=Math.random()*.5+"s";c.appendChild(e);setTimeout(()=>e.remove(),4200);}}
+const panel=h=>{main.innerHTML=`<div class="panel">${h}</div>`;return main.firstChild;};
+/* ---------- pantallas ---------- */
+function inicio(){
+  G.started=false;G.lit=[];G.mov=0;G.teams=[];orq();teams();
+  const p=panel(`<div class="big">❤️</div><div class="kick">Lección 13 · Y mientras esperamos… amor</div><h1>Cuatro amores, un corazón</h1>
+   <p>Jesús vino a enseñarnos una forma de vivir. Superad cuatro retos para encender los cuatro amores… ¡y completad el corazón!</p><p style="font-size:.85em;color:#ffd86b"><b>Vosotros miráis, escucháis y respondéis en voz alta. El maestro toca la pantalla.</b></p>
+   <div class="row"><button class="btn" id="eq">▶ Jugar por equipos</button><button class="btn g" id="jt">Jugar todos juntos</button></div>
+   <p class="cr">Basado en la lección 13 de «Mi Biblia, mi tesoro» (Aula7activa). Recurso personal, no oficial.</p>`);
+  const go=eq=>{wake();G.teams=eq?TEAMS0.map(t=>({...t,p:0})):[];G.turn=0;G.started=true;sfx.ok();intro();};
+  p.querySelector("#eq").onclick=()=>go(true);p.querySelector("#jt").onclick=()=>go(false);
+}
+function intro(){
+  const m=MOV[G.mov];orq();teams();
+  const p=panel(`<div class="big">${SEC[G.mov].e}</div><div class="kick">Reto ${G.mov+1} de 4 · ${SEC[G.mov].n}</div><h2>${m.t}</h2><p>${m.s}</p><button class="btn" id="go">▶ ¡Vamos!</button>`);
+  p.querySelector("#go").onclick=()=>{sfx.tap();m.go();};
+}
+function pregunta(){
+  const m=MOV[G.mov],ops=m.o.map((t,i)=>({t,ok:i===0})).sort(()=>Math.random()-.5);
+  const p=panel(`<div class="kick">Nota dorada · ${turnTxt()}</div><h2>${m.q}</h2><div class="ops">${ops.map((o,i)=>`<button data-i="${i}">${esc(o.t)}</button>`).join("")}</div><div class="msg" id="m"></div>`);
+  let fallos=0;
+  p.querySelectorAll(".ops button").forEach(b=>b.onclick=()=>{const o=ops[+b.dataset.i];
+    if(o.ok){b.classList.add("ok");sfx.ok();punto(fallos?5:10);p.querySelectorAll(".ops button").forEach(x=>x.disabled=true);p.querySelector("#m").textContent="¡Correcto! 🎵";setTimeout(encender,1100);}
+    else{b.classList.add("no");b.disabled=true;sfx.no();fallos++;pasa();p.querySelector(".kick").innerHTML="Nota dorada · "+turnTxt();const e=p.querySelector("#m");e.className="msg w";e.textContent="Casi… probad otra vez.";}});
+}
+async function encender(){
+  G.lit[G.mov]=true;orq();confeti(40);
+  const ult=G.mov===MOV.length-1;
+  const p=panel(`<div class="big">${SEC[G.mov].e}</div><div class="kick">¡Amor encendido!</div><h2>${SEC[G.mov].n}</h2><p>El corazón se va completando…</p><button class="btn" id="sg" style="visibility:hidden">${ult?"❤️ ¡Completar el corazón!":"Siguiente reto →"}</button>`);
+  const b=p.querySelector("#sg");b.onclick=()=>{playing++;pasa();if(ult)final();else{G.mov++;intro();}};
+  setTimeout(()=>b.style.visibility="visible",1500);
+  await pieza(2,[G.lit[0],G.lit[1],G.lit[2],G.lit[3],G.lit[3]]);
+}
+/* ---------- 1 · Amar a Dios: la historia en orden ---------- */
+function historia(){
+  const D=[{e:"💭",t:"Nos amó antes de crearnos"},{e:"🌍",t:"Creó el mundo para nosotros"},{e:"🌊",t:"Rescató a su pueblo de Egipto"},{e:"📜",t:"Envió jueces y profetas"},{e:"👶🏽",t:"Se hizo humano: nació Jesús"}];
+  const B=D.map((d,i)=>({...d,i})).sort(()=>Math.random()-.5);let k=0;
+  const p=panel(`<div class="kick" id="tk"></div><h2>¿Qué pasó primero? Decid la letra</h2>
+   <div class="tl">${D.map((_,i)=>`<div class="slot" data-s="${i}"><b>${i+1}</b></div>`).join("")}</div>
+   <div class="cards">${B.map((d,j)=>`<button data-i="${d.i}"><b class="lt">${"ABCDE"[j]}</b><i>${d.e}</i><span>${d.t}</span></button>`).join("")}</div><div class="msg" id="m"></div>`);
+  const tk=()=>p.querySelector("#tk").innerHTML=k<5?`Paso ${k+1} de 5 · ${turnTxt()}`:"Él nos amó primero (1 Juan 4:19)";tk();
+  G.dbg={tipo:"historia",get k(){return k;}};
+  p.querySelectorAll(".cards button").forEach(b=>b.onclick=()=>{const m=p.querySelector("#m");
+    if(+b.dataset.i===k){const s=p.querySelector(`.slot[data-s="${k}"]`);s.innerHTML=`<i>${D[k].e}</i><span>${D[k].t}</span>`;s.classList.add("f");b.style.visibility="hidden";tone(mtof(72+[0,2,4,7,12][k]),0,.4,{type:"triangle",vol:.2});punto(5);m.className="msg";m.textContent="¡Eso es!";k++;pasa();tk();
+      if(k===5){sfx.ok();m.textContent="Todo lo hizo por amor. 💛";setTimeout(pregunta,2000);}}
+    else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");sfx.no();m.className="msg w";m.textContent="Eso pasó después… pensad otra vez.";pasa();tk();}});
+}
+/* ---------- 2 · Amar al prójimo: ¿qué haría Jesús? ---------- */
+function projimo(){
+  const E=[{e:"🧳",s:"Llega a clase un niño de otro país.",r:"Levítico 19:34",o:[["🤗","Tratarle como a uno de los nuestros"],["😆","Reírme de cómo habla"],["🙈","No hacerle caso"]]},
+   {e:"🦯",s:"Una persona ciega viene por la acera.",r:"Levítico 19:14",o:[["🧹","Quitar lo que estorba en su camino"],["🎒","Dejar mi mochila en medio"],["👀","Mirar y seguir"]]},
+   {e:"👵🏽",s:"Entra una persona mayor y no quedan asientos.",r:"Levítico 19:32",o:[["🪑","Levantarme y darle mi sitio"],["🙄","Hacer como que no la veo"],["😤","Quedarme: yo llegué primero"]]},
+   {e:"🍞",s:"Alguien no tiene qué comer.",r:"Salmo 112:9",o:[["🤲🏼","Compartir lo que tengo"],["🔒","Guardarlo todo para mí"],["🤷🏼","Decir que no es asunto mío"]]}];
+  let k=0;const p=panel(`<div id="pj"></div>`),box=p.querySelector("#pj");
+  G.dbg={tipo:"projimo",get k(){return k;}};
+  function esc1(){const e=E[k],ops=e.o.map((o,i)=>({o,ok:i===0})).sort(()=>Math.random()-.5);
+    box.innerHTML=`<div class="kick">Escena ${k+1} de 4 · ${turnTxt()}</div><div class="scn"><div class="big">${e.e}</div><div><h2>${e.s}</h2><p>¿Qué haría Jesús? <small>(${e.r})</small></p></div></div>
+     <div class="pops">${ops.map((x,i)=>`<button data-ok="${x.ok?1:0}"><b class="lt">${"ABC"[i]}</b><i>${x.o[0]}</i><span>${x.o[1]}</span></button>`).join("")}</div><div class="msg" id="m"></div>`;
+    box.querySelectorAll(".pops button").forEach(b=>b.onclick=()=>{const m=box.querySelector("#m");
+      if(b.dataset.ok==="1"){b.classList.add("ok");box.querySelectorAll(".pops button").forEach(x=>x.disabled=true);sfx.ok();punto(10);m.className="msg";m.textContent="¡Así amaba Jesús! 🤝";k++;pasa();setTimeout(()=>k===4?pregunta():esc1(),1500);}
+      else{b.classList.add("no");b.disabled=true;sfx.no();m.className="msg w";m.textContent="Así no… ¿qué haría Jesús?";pasa();box.querySelector(".kick").innerHTML=`Escena ${k+1} de 4 · ${turnTxt()}`;}});}
+  esc1();
+}
+/* ---------- 3 · Amarte a ti mismo: el espejo ---------- */
+function espejo(){
+  const T=[["No valgo nada",0],["Soy un tesoro especial para Jesús",1],["Soy torpe, todo lo hago mal",0],["Dios dio a su Hijo por mí",1],["Nadie me quiere",0],["Le importo mucho a Dios",1]].sort(()=>Math.random()-.5);
+  let k=0,lock=false;
+  const p=panel(`<div class="kick" id="tk"></div><h2>¿Qué opina Dios de ti?</h2>
+   <div class="mir"><div class="glass"><span class="face">🙂</span><div class="stars" id="sx"></div></div><div class="bub" id="bb"></div></div>
+   <div class="row"><button class="btn vb" data-v="1">👍🏼 Verdad</button><button class="btn vb g2" data-v="0">👎🏼 Mentira</button></div><div class="msg" id="m">Pulgar arriba o pulgar abajo, todos a la vez.</div>`);
+  const bb=p.querySelector("#bb"),m=p.querySelector("#m");
+  const pinta=()=>{p.querySelector("#tk").innerHTML=k<T.length?`Pensamiento ${k+1} de ${T.length} · ${turnTxt()}`:"Juan 3:16";if(k<T.length){bb.className="bub";void bb.offsetWidth;bb.className="bub in";bb.textContent="«"+T[k][0]+"»";}};
+  G.dbg={tipo:"espejo",T,get k(){return k;},get lock(){return lock;}};
+  p.querySelectorAll(".vb").forEach(b=>b.onclick=()=>{if(lock||k>=T.length)return;
+    if(+b.dataset.v===T[k][1]){lock=true;punto(5);sfx.ok();if(T[k][1]){p.querySelector("#sx").innerHTML+="<i>⭐</i>";bb.className="bub in keep";m.className="msg";m.textContent="¡Verdad! Eso dice Dios de ti.";}else{bb.className="bub in gone";m.className="msg";m.textContent="¡Mentira! Dios no piensa eso de ti.";}
+      const n=p.querySelectorAll("#sx i").length;p.querySelector(".face").textContent=["🙂","😊","😄","🥰"][Math.min(3,n)];
+      setTimeout(()=>{k++;pasa();lock=false;if(k===T.length)juan();else{m.textContent="Pulgar arriba o pulgar abajo, todos a la vez.";pinta();}},1400);}
+    else{sfx.no();m.className="msg w";m.textContent="Pensadlo otra vez: ¿qué opina Dios?";pasa();p.querySelector("#tk").innerHTML=`Pensamiento ${k+1} de ${T.length} · ${turnTxt()}`;}});
+  function juan(){const quien=G.teams.length?`${turno().e} ${esc(turno().n)}`:"un voluntario";
+    const q=panel(`<div class="kick">Juan 3:16 con tu nombre</div><h2 class="verse">«Porque de tal manera amó Dios a <span class="blank">tu nombre</span>, que ha dado a su Hijo unigénito…»</h2><p>Decidlo en voz alta poniendo vuestro nombre. Empieza <b>${quien}</b>; después, quien quiera.</p><button class="btn" id="ok">✅ ¡Dicho!</button>`);
+    q.querySelector("#ok").onclick=()=>{punto(10,true);sfx.ok();pregunta();};G.dbg={tipo:"juan"};}
+  pinta();
+}
+/* ---------- 4 · Amar el planeta: la nave Tierra ---------- */
+function planeta(){
+  const E=[{l:"En el campo",e:"🏕️",a:["🎒","Llevarme mi basura"],b:["🥤","Dejar los envoltorios"]},{l:"En casa",e:"🏠",a:["💡","Apagar la luz al salir"],b:["🚰","Dejar el grifo abierto"]},{l:"En la ciudad",e:"🏙️",a:["🚲","Ir andando o en bici"],b:["🚮","Tirar cosas al suelo"]},{l:"Cuando compro",e:"🛒",a:["🛍️","Llevar mi propia bolsa"],b:["🧴","Pedir más plástico"]},{l:"Cuando como",e:"🍽️",a:["🥗","Servirme lo que voy a comer"],b:["🗑️","Tirar la comida"]}];
+  let k=0;const p=panel(`<div class="kick" id="tk"></div><div class="nave"><div class="earth" id="ea">🌍<div class="gr" id="gr"></div></div><div class="spd"><b>107.000</b> km/h<small>nuestra nave: la Tierra</small></div></div><div id="pl"></div><div class="msg" id="m"></div>`);
+  const box=p.querySelector("#pl"),m=p.querySelector("#m");
+  G.dbg={tipo:"planeta",get k(){return k;}};
+  function uno(){const e=E[k],ops=[{o:e.a,ok:1},{o:e.b,ok:0}].sort(()=>Math.random()-.5);p.querySelector("#tk").innerHTML=`Lugar ${k+1} de 5 · ${turnTxt()}`;
+    box.innerHTML=`<h2>${e.e} ${e.l}: ¿qué cuida el planeta?</h2><div class="pops two">${ops.map((x,i)=>`<button data-ok="${x.ok}"><b class="lt">${"AB"[i]}</b><i>${x.o[0]}</i><span>${x.o[1]}</span></button>`).join("")}</div>`;
+    box.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      if(b.dataset.ok==="1"){b.classList.add("ok");box.querySelectorAll("button").forEach(x=>x.disabled=true);sfx.ok();punto(5);p.querySelector("#gr").innerHTML+=`<i style="--a:${k*72}deg">${["🌳","🌻","🐦","🌲","🦋"][k]}</i>`;m.className="msg";m.textContent="¡La Tierra respira mejor! 🌱";k++;pasa();setTimeout(()=>{m.textContent="";k===5?pregunta():uno();},1400);}
+      else{b.classList.add("no");b.disabled=true;sfx.no();const ea=p.querySelector("#ea");ea.classList.remove("ouch");void ea.offsetWidth;ea.classList.add("ouch");m.className="msg w";m.textContent="Eso la estropea… y el primer perjudicado eres tú.";pasa();p.querySelector("#tk").innerHTML=`Lugar ${k+1} de 5 · ${turnTxt()}`;}});}
+  uno();
+}
+/* ---------- final ---------- */
+async function final(){
+  G.mov=4;orq();teams();
+  const p=panel(`<div class="kick">Los cuatro amores, juntos</div><h2>Y mientras esperamos… ¡amor!</h2><div class="heart"><span>🙏🏼</span><span>🤝</span><span>🪞</span><span>🌍</span></div><div class="eq" id="eq" hidden>${"<i></i>".repeat(22)}</div><p id="tx">Dad palmas al ritmo 👏🏼</p><div id="fin" hidden></div>`);
+  const bars=[...p.querySelectorAll("#eq i")];let on=true;
+  (function an(){if(!on||!document.body.contains(bars[0]))return;const t=performance.now()/1000;bars.forEach((b,i)=>b.style.height=(18+70*Math.abs(Math.sin(t*4+i*.7))*(.5+.5*Math.sin(t*1.3+i)))+"%");requestAnimationFrame(an);})();
+  const iv=setInterval(()=>confeti(14),900);
+  await pieza(8,[1,1,1,1,1]);
+  clearInterval(iv);on=false;p.querySelector("#eq").hidden=true;const hh=p.querySelector(".heart");if(hh)hh.style.display="none";confeti(90);sfx.ok();
+  const gan=G.teams.length?[...G.teams].sort((a,b)=>b.p-a.p):null;
+  p.querySelector("#tx").hidden=true;p.querySelector("h2").textContent="¡Corazón completo!";
+  const f=p.querySelector("#fin");f.hidden=false;
+  f.innerHTML=`<div class="verse">«Dios es amor; y el que permanece en amor, permanece en Dios, y Dios en él»</div><div class="kick">1 Juan 4:16</div>
+   ${gan?`<p>${gan.map(t=>`${t.e} ${esc(t.n)}: <b>${t.p}♪</b>`).join(" · ")}</p>`:""}
+   <p><b>Para hablar:</b> ¿qué vas a hacer en el año que comienza para que sea mejor para ti y para los que te rodean?</p>
+   <div class="row"><button class="btn" id="otra">🎼 Escuchar otra vez</button><button class="btn g" id="re">Jugar de nuevo</button><a class="btn g" href="../t4-l13/">Volver al repaso</a></div>`;
+  f.querySelector("#otra").onclick=()=>{confeti(40);pieza(8,[1,1,1,1,1]);};
+  f.querySelector("#re").onclick=inicio;
+}
+inicio();
+</script>
+</body>
+</html>

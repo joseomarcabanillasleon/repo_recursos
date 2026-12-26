@@ -245,7 +245,7 @@ window.SEMANAS = [
       "titulo": "Y mientras esperamos… amor",
       "juego": "t4-l13",
       "juegoTitulo": "Y mientras esperamos… amor",
-      "juegoDesc": "Repaso animado y, después, el juego: el mensaje sin vocales y la ruleta del amor"
+      "juegoDesc": "Repaso animado y, después, el juego: Cuatro amores, un corazón (cuatro retos con dibujos para responder en grupo)"
     },
     "mision": {
       "pais": "13.er sábado",

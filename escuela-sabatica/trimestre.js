@@ -252,7 +252,7 @@ window.SEMANAS = [
       "titulo": "Tocar música para Jesús",
       "juego": "t4-m13",
       "juegoTitulo": "Tocar música para Jesús",
-      "juegoDesc": "Repaso animado de la historia de Yeron y, después, el juego: La partitura perdida"
+      "juegoDesc": "Repaso animado de la historia de Yeron y, después, el juego: Concierto para Jesús (cinco retos para encender la orquesta)"
     }
   }
 ];

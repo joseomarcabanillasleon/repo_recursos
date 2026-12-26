@@ -63,7 +63,17 @@ p{font-size:clamp(16px,2.6vw,23px);line-height:1.35;margin:6px auto;max-width:34
 .pegs{display:flex;gap:6px;justify-content:center;margin-top:6px}
 .pegs button{flex:1;min-height:52px;border-radius:14px;background:#1c2a78;border:1px solid rgba(255,255,255,.25);font-size:22px;font-weight:900}
 .str:not(.act) .pegs button{visibility:hidden}
-@media (max-width:520px){.vio{grid-template-columns:repeat(2,minmax(0,1fr));max-width:330px}.dial{height:62px}}
+.vbig .str{opacity:1;border:0;background:none;padding:0;border-radius:0}
+.vbig{width:min(360px,70%);margin:8px auto 0}.vbig .dial{height:clamp(100px,19vw,170px)}.vbig .ndl{width:8px;margin-left:-4px}.vbig .line{height:8px;margin:8px 0 0}
+.vch{display:flex;justify-content:center;gap:8px;margin:10px 0 0}.vch i{font-style:normal;font-weight:900;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);opacity:.5;font-size:clamp(14px,2.4vw,20px)}.vch i.act{opacity:1;border-color:#8fd3ff}.vch i.ok{opacity:1;background:#3ddc84;color:#04351a;border-color:#fff}
+.vb{min-width:clamp(120px,24vw,200px)}
+.fops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px auto 0;max-width:760px}
+.fops button{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;min-height:66px;padding:8px;border-radius:18px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2)}
+.fops button b{font-size:clamp(18px,3vw,26px);color:#ffd86b;margin-right:4px}.fops span{width:clamp(26px,4.6vw,40px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:clamp(15px,2.6vw,22px);background:linear-gradient(#ffe08a,#f2a93b);color:#3b2100}
+.fops button.ok{background:#3ddc84;border-color:#fff}.fops button.no{opacity:.35}
+.lt{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .3em;border-radius:.5em;background:#ffd86b;color:#2a1702;font-weight:900;flex:none}
+.pin .lt{font-size:1.05em}
+@media (max-width:520px){.fops{grid-template-columns:1fr}.fops button{min-height:54px}}
 /* 2 trompeta */
 .tpt{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,26px);margin:16px 0 4px}
 .valve{width:clamp(78px,19vw,140px);border-radius:26px 26px 18px 18px;padding:14px 0 12px;background:linear-gradient(#ffe08a,#f2a93b 70%,#b86f14);color:#3b2100;font-weight:900;font-size:clamp(24px,5vw,40px);box-shadow:0 12px 0 #7a4708,0 18px 30px rgba(0,0,0,.4);transition:transform .08s,box-shadow .08s}
@@ -75,7 +85,7 @@ p{font-size:clamp(16px,2.6vw,23px);line-height:1.35;margin:6px auto;max-width:34
 /* 3 ritmo */
 .beat{position:relative;height:clamp(150px,30vw,230px);margin:8px 0}
 .ring{position:absolute;left:50%;top:50%;width:clamp(120px,24vw,190px);aspect-ratio:1;margin:calc(clamp(120px,24vw,190px)/-2) 0 0 calc(clamp(120px,24vw,190px)/-2);border-radius:50%;border:6px solid #8fd3ff;opacity:.9;pointer-events:none}
-.drum{position:absolute;left:50%;top:50%;width:clamp(120px,24vw,190px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff7de,#f1d9a2 55%,#c98e3c);border:8px solid #9b2f22;font-size:clamp(46px,10vw,78px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.drum{display:grid;place-items:center;position:absolute;left:50%;top:50%;width:clamp(120px,24vw,190px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff7de,#f1d9a2 55%,#c98e3c);border:8px solid #9b2f22;font-size:clamp(46px,10vw,78px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .drum.hit{animation:hit .18s}
 @keyframes hit{50%{transform:translate(-50%,-50%) scale(.9)}}
 .years{display:flex;justify-content:center;gap:clamp(5px,1.4vw,10px)}
@@ -113,7 +123,7 @@ p{font-size:clamp(16px,2.6vw,23px);line-height:1.35;margin:6px auto;max-width:34
 #conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
 #conf i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media (max-height:780px) and (min-width:700px){#orq div{width:62px;font-size:30px}#orq{margin:4px 0}.match button{min-height:56px;margin-bottom:6px}.big{font-size:70px}.panel{padding:16px 22px}}
+@media (max-height:780px) and (min-width:700px){#orq div{width:62px;font-size:30px}#orq{margin:4px 0}.match button{min-height:56px;margin-bottom:6px}.big{font-size:70px}.panel{padding:16px 22px}.beat{height:160px;margin:4px 0}.ring,.drum{width:130px}.ring{margin:-65px 0 0 -65px}.drum{font-size:54px}.vbig .dial{height:120px}}
 @media (max-height:560px) and (orientation:landscape){
  #app{padding:6px 10px}header{flex-wrap:nowrap;gap:8px}.ib{width:38px;height:38px;font-size:17px}header .sp{display:none}
  #orq{flex-basis:auto;order:2;margin:0 auto;gap:6px}#orq div{width:38px;font-size:19px;border-width:2px}#orq div.on{box-shadow:0 0 14px rgba(255,190,80,.8)}
@@ -121,7 +131,7 @@ p{font-size:clamp(16px,2.6vw,23px);line-height:1.35;margin:6px auto;max-width:34
  #mute{order:4}main{margin-top:6px}
  .panel{padding:10px 16px;border-radius:20px}.big{font-size:40px;animation:none}h1{font-size:30px;margin:2px 0}h2{font-size:21px;margin:2px 0 4px}p{font-size:14.5px;margin:3px auto}.kick{font-size:11px}
  .hint{display:none}.btn{min-height:44px;font-size:17px;padding:8px 22px;margin-top:6px}.msg{font-size:15px;margin-top:3px;min-height:1.3em}.cr{margin-top:5px;font-size:10.5px}
- .vio{margin-top:6px}.dial{height:46px}.pegs button{min-height:42px;font-size:18px}.str{padding:6px}
+ .vbig{width:230px;margin-top:2px}.vbig .dial{height:84px}.vch{margin-top:5px}.vch i{padding:3px 10px;font-size:13px}.fops{margin-top:6px}.fops button{min-height:48px}
  .tpt{margin:8px 0 2px}.valve{width:104px;font-size:26px;padding:9px 0 8px}.dots{margin-top:6px}
  .beat{height:128px;margin:2px 0}.ring,.drum{width:104px}.ring{margin:-52px 0 0 -52px}.drum{font-size:42px;border-width:6px}.years i{width:34px;font-size:16px}
  .map{width:min(100%,calc((100vh - 196px)*1.92))}.clue{font-size:14px;padding:6px 10px;margin-top:3px}.pin{font-size:10.5px;padding:3px 7px}.bus{font-size:26px}
@@ -151,15 +161,15 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const SEC=[{e:"🎻",n:"Cuerdas"},{e:"🎺",n:"Metales"},{e:"🥁",n:"Percusión"},{e:"🚌",n:"Gira"},{e:"🌍",n:"Coro"}];
 const TEAMS0=[{e:"🦜",n:"Tucanes"},{e:"🐨",n:"Koalas"},{e:"🐟",n:"Peces espada"}];
 const MOV=[
- {t:"Afinad el violín",s:"Yeron vive en Londres. El primer instrumento que aprendió fue el violín. Antes de tocar para Jesús… ¡hay que afinarlo!",go:violin,
+ {t:"Afinad el violín",s:"Yeron vive en Londres. El primer instrumento que aprendió fue el violín. Antes de tocar para Jesús… ¡hay que afinarlo! Mirad la aguja, escuchad y decid en voz alta si la cuerda debe subir o bajar.",go:violin,
   q:"¿Qué instrumento empezó a tocar Yeron el año pasado?",o:["La trompeta","El piano","La flauta"]},
- {t:"La fanfarria de la trompeta",s:"El año pasado Yeron añadió la trompeta. Escuchad la fanfarria y repetidla con los pistones.",go:trompeta,
+ {t:"La fanfarria de la trompeta",s:"El año pasado Yeron añadió la trompeta. Mirad y escuchad la fanfarria con atención: después tendréis que decir cuál sonó.",go:trompeta,
   q:"¿Quién de su familia fue antes que él a la escuela de música ELSOM?",o:["Su primo","Su hermano","Su abuelo"]},
- {t:"Siete años de ensayo",s:"Yeron lleva siete años en ELSOM. Allí no solo tocan: aprenden a leer y entender la música. ¡Un golpe de tambor por cada año, todos a la vez!",go:ritmo,
+ {t:"Siete años de ensayo",s:"Yeron lleva siete años en ELSOM. Allí no solo tocan: aprenden a leer y entender la música. ¡Una palmada por cada año, todos a la vez con el tambor!",go:ritmo,
   q:"«No interpretamos música que no refleje a…»",o:["Dios","La moda","Los famosos"]},
- {t:"La gira por Londres",s:"La orquesta toca en iglesias de Londres. Llevad el autobús a cada parada siguiendo las pistas.",go:gira,
+ {t:"La gira por Londres",s:"La orquesta toca en iglesias de Londres. Leed la pista y decid en voz alta a qué parada va el autobús.",go:gira,
   q:"¿Ante quién tocaron el himno nacional británico?",o:["Ante una duquesa","Ante un futbolista","Ante un astronauta"]},
- {t:"La ofrenda que viaja",s:"Hoy es el 13.er sábado: nuestra ofrenda va a cuatro proyectos de la División Transeuropea. Unid cada proyecto con su país.",go:ofrenda,
+ {t:"La ofrenda que viaja",s:"Hoy es el 13.er sábado: nuestra ofrenda va a cuatro proyectos de la División Transeuropea. Decid en voz alta qué proyecto va con cada país.",go:ofrenda,
   q:"¿Hasta cuándo quiere Yeron estudiar en esa escuela de música?",o:["Hasta que Jesús venga","Hasta ser famoso","Hasta el verano"]}
 ];
 const G={mov:0,teams:[],turn:0,lit:[],muted:false};
@@ -242,7 +252,7 @@ const panel=h=>{main.innerHTML=`<div class="panel">${h}</div>`;return main.first
 function inicio(){
   G.started=false;G.lit=[];G.mov=0;G.teams=[];orq();teams();
   const p=panel(`<div class="big">🎻</div><div class="kick">Misionero · 13.er sábado · Londres</div><h1>Concierto para Jesús</h1>
-   <p>La orquesta de Yeron está a oscuras. Superad cinco retos para encender cada sección… ¡y tocad el concierto final!</p>
+   <p>La orquesta de Yeron está a oscuras. Superad cinco retos para encender cada sección… ¡y escuchad el concierto final!</p><p style="font-size:.85em;color:#ffd86b"><b>Vosotros miráis, escucháis y respondéis en voz alta. El maestro toca la pantalla.</b></p>
    <div class="row"><button class="btn" id="eq">▶ Jugar por equipos</button><button class="btn g" id="jt">Jugar todos juntos</button></div>
    <p class="cr">Basado en la historia del 13.er sábado del informe misionero para niños (4.º trimestre 2026). Recurso personal, no oficial.</p>`);
   const go=eq=>{wake();G.teams=eq?TEAMS0.map(t=>({...t,p:0})):[];G.turn=0;G.started=true;sfx.ok();intro();};
@@ -269,67 +279,74 @@ async function encender(){
   setTimeout(()=>b.style.visibility="visible",1500);
   await pieza(2,G.lit);
 }
-/* ---------- 1 · violín ---------- */
+/* ---------- 1 · violín (se responde en voz alta) ---------- */
 function violin(){
   const S=[{n:"Sol",m:55},{n:"Re",m:62},{n:"La",m:69},{n:"Mi",m:76}].map(s=>({...s,o:(Math.random()<.5?-1:1)*(2+Math.floor(Math.random()*2))}));
-  let k=0;
-  const p=panel(`<div class="kick" id="tk"></div><h2>Afinad las cuatro cuerdas</h2><p class="hint">Tocad ⬆ o ⬇ hasta que la aguja quede en el centro verde.</p>
-   <div class="vio">${S.map((s,i)=>`<div class="str" data-i="${i}"><b>${s.n}</b><div class="dial"><div class="ndl"></div></div><div class="line"></div><div class="pegs"><button data-d="-1" aria-label="Aflojar">⬇</button><button data-d="1" aria-label="Tensar">⬆</button></div></div>`).join("")}</div><div class="msg" id="m"></div>`);
-  const pinta=()=>{p.querySelector("#tk").innerHTML=k<4?turnTxt():"¡Violín afinado!";p.querySelectorAll(".str").forEach((e,i)=>{e.classList.toggle("act",i===k);e.classList.toggle("ok",i<k);e.querySelector(".ndl").style.transform=`rotate(${(i<k?0:S[i].o)*17}deg)`;});};
-  const suena=i=>{const e=p.querySelectorAll(".str")[i];if(!e)return;e.classList.remove("vib");void e.offsetWidth;e.classList.add("vib");sfx.violin(S[i].m,S[i].o*35);};
-  p.querySelectorAll(".pegs button").forEach(b=>b.onclick=()=>{const i=+b.closest(".str").dataset.i;if(i!==k)return;
-    S[i].o=Math.max(-4,Math.min(4,S[i].o+(+b.dataset.d)));pinta();suena(i);
-    if(S[i].o===0){k++;punto(5);sfx.ok();p.querySelector("#m").textContent=`¡${S[i].n} afinada! 🎻`;pasa();pinta();
-      if(k===4){[55,62,69,76].forEach((m,j)=>setTimeout(()=>sfx.violin(m,0),500+j*260));setTimeout(pregunta,2300);}else setTimeout(()=>suena(k),650);}});
-  pinta();setTimeout(()=>suena(0),500);
-  G.dbg={tipo:"violin",S,get k(){return k;}};
+  if(S.every(s=>s.o>0)||S.every(s=>s.o<0))S[1].o=-S[1].o;
+  let k=0,lock=false;
+  const p=panel(`<div class="kick" id="tk"></div><h2 id="vt"></h2>
+   <div class="vbig"><div class="dial"><div class="ndl" id="nd"></div></div><div class="str vib0" id="ln"><div class="line"></div></div></div>
+   <div class="vch">${S.map(s=>`<i>${s.n}</i>`).join("")}</div>
+   <div class="row"><button class="btn vb" data-d="-1">⬇ BAJA</button><button class="btn g" id="oir">🔊 Oír</button><button class="btn vb" data-d="1">⬆ SUBE</button></div><div class="msg" id="m">Decidlo en voz alta: ¿SUBE o BAJA?</div>`);
+  const nd=p.querySelector("#nd"),ln=p.querySelector("#ln"),msg=p.querySelector("#m");
+  const pinta=()=>{p.querySelector("#tk").innerHTML=k<4?`Cuerda ${k+1} de 4 · ${turnTxt()}`:"¡Violín afinado!";p.querySelector("#vt").textContent=k<4?`Cuerda ${S[k].n}: ¿sube o baja?`:"¡Las cuatro cuerdas, afinadas!";
+    p.querySelectorAll(".vch i").forEach((e,i)=>{e.className=i<k?"ok":i===k?"act":"";});if(k<4)nd.style.transform=`rotate(${S[k].o*17}deg)`;};
+  const vibra=()=>{ln.classList.remove("vib");void ln.offsetWidth;ln.classList.add("vib");};
+  const suena=()=>{if(k>3)return;vibra();sfx.violin(S[k].m,S[k].o*45);setTimeout(()=>tone(mtof(S[k>3?3:k].m),0,.7,{type:"sine",vol:.14}),950);};
+  p.querySelector("#oir").onclick=()=>{if(!lock)suena();};
+  p.querySelectorAll(".vb").forEach(b=>b.onclick=()=>{if(lock||k>3)return;const d=+b.dataset.d,bien=(S[k].o<0&&d>0)||(S[k].o>0&&d<0);
+    if(bien){lock=true;S[k].o=0;nd.style.transform="rotate(0deg)";vibra();sfx.violin(S[k].m,0);punto(10);msg.className="msg";msg.textContent=`¡${S[k].n} afinada! 🎻`;
+      setTimeout(()=>{sfx.ok();k++;pasa();pinta();lock=false;if(k===4){lock=true;[55,62,69,76].forEach((m,j)=>setTimeout(()=>sfx.violin(m,0),300+j*260));setTimeout(pregunta,2200);}else{msg.textContent="Decidlo en voz alta: ¿SUBE o BAJA?";setTimeout(suena,500);}},1000);}
+    else{sfx.no();nd.style.transform=`rotate(${S[k].o*17+(S[k].o>0?10:-10)}deg)`;setTimeout(()=>{if(k<4&&S[k].o)nd.style.transform=`rotate(${S[k].o*17}deg)`;},450);msg.className="msg w";msg.textContent="¡Al revés! Mirad bien la aguja.";pasa();pinta();}});
+  pinta();setTimeout(suena,600);
+  G.dbg={tipo:"violin",S,get k(){return k;},get lock(){return lock;}};
 }
-/* ---------- 2 · trompeta ---------- */
+/* ---------- 2 · trompeta (mirar, escuchar y elegir) ---------- */
 function trompeta(){
-  const N=[72,76,79],LEN=[3,4,5];let r=0,seq=[],pos=0,lock=true;
-  const p=panel(`<div class="kick" id="tk"></div><h2>Repetid la fanfarria</h2><p id="in">Escuchad…</p>
-   <div class="tpt">${["Do","Mi","Sol"].map((n,i)=>`<button class="valve" data-i="${i}">${i+1}<small>${n}</small></button>`).join("")}</div>
-   <div class="dots" id="d"></div><div class="row"><button class="btn g" id="re">🔁 Otra vez</button></div><div class="msg" id="m"></div>`);
-  const V=[...p.querySelectorAll(".valve")];
-  const pulsa=(i,ms)=>{V[i].classList.add("dn");sfx.tpt(N[i],0,(ms||300)/1000);setTimeout(()=>V[i].classList.remove("dn"),ms||300);};
-  const dots=()=>p.querySelector("#d").innerHTML=seq.map((_,i)=>`<i class="${i<pos?"f":""}"></i>`).join("");
-  async function toca(){lock=true;pos=0;dots();p.querySelector("#in").textContent="Escuchad…";p.querySelector("#tk").innerHTML=`Ronda ${r+1} de 3 · ${turnTxt()}`;
-    await wait(600);for(const i of seq){pulsa(i,360);await wait(480);}p.querySelector("#in").textContent="¡Ahora vosotros!";lock=false;}
-  function ronda(){seq=[];for(let i=0;i<LEN[r];i++){let x;do{x=Math.floor(Math.random()*3);}while(i>1&&x===seq[i-1]&&x===seq[i-2]);seq.push(x);}G.dbg={tipo:"tpt",seq,get lock(){return lock;}};toca();}
-  V.forEach(b=>b.onclick=()=>{if(lock)return;const i=+b.dataset.i;pulsa(i,220);
-    if(i===seq[pos]){pos++;dots();if(pos===seq.length){lock=true;punto(10);sfx.ok();p.querySelector("#m").className="msg";p.querySelector("#m").textContent="¡Fanfarria perfecta! 🎺";r++;pasa();
-        if(r===3)setTimeout(pregunta,1200);else setTimeout(ronda,1300);}}
-    else{lock=true;sfx.no();const e=p.querySelector("#m");e.className="msg w";e.textContent="Casi… escuchad otra vez.";pasa();setTimeout(toca,1000);}});
+  const N=[72,76,79],LEN=[3,4,5];let r=0,seq=[],ops=[],lock=true;
+  const p=panel(`<div class="kick" id="tk"></div><h2 id="in">Mirad y escuchad…</h2>
+   <div class="tpt">${["Do","Mi","Sol"].map((n,i)=>`<div class="valve" data-i="${i}">${i+1}<small>${n}</small></div>`).join("")}</div>
+   <div class="fops" id="fo"></div><div class="row"><button class="btn g" id="re">🔁 Otra vez</button></div><div class="msg" id="m"></div>`);
+  const V=[...p.querySelectorAll(".valve")],fo=p.querySelector("#fo"),msg=p.querySelector("#m");
+  const pulsa=(i,ms)=>{V[i].classList.add("dn");sfx.tpt(N[i],0,ms/1000);setTimeout(()=>V[i].classList.remove("dn"),ms);};
+  const nueva=n=>{const a=[];for(let i=0;i<n;i++){let x;do{x=Math.floor(Math.random()*3);}while(i&&x===a[i-1]);a.push(x);}return a;};
+  async function toca(){lock=true;fo.style.visibility="hidden";p.querySelector("#in").textContent="Mirad y escuchad…";p.querySelector("#tk").innerHTML=`Fanfarria ${r+1} de 3 · ${turnTxt()}`;
+    await wait(700);for(const i of seq){pulsa(i,420);await wait(600);}p.querySelector("#in").textContent="¿Qué fanfarria ha sonado?";fo.style.visibility="visible";lock=false;}
+  function ronda(){seq=nueva(LEN[r]);const set=new Set([seq.join("")]);const mal=[];let g=0;
+    while(mal.length<2&&g++<200){const c=seq.slice();const i=Math.floor(Math.random()*c.length);if(Math.random()<.5&&c.length>1){const j=(i+1)%c.length;[c[i],c[j]]=[c[j],c[i]];}else c[i]=(c[i]+1+Math.floor(Math.random()*2))%3;if(!set.has(c.join(""))){set.add(c.join(""));mal.push(c);}}
+    ops=[{s:seq,ok:true},...mal.map(s=>({s,ok:false}))].sort(()=>Math.random()-.5);
+    fo.innerHTML=ops.map((o,i)=>`<button data-i="${i}"><b>${"ABC"[i]}</b>${o.s.map(x=>`<span>${x+1}</span>`).join("")}</button>`).join("");msg.textContent="";
+    fo.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(lock)return;const o=ops[+b.dataset.i];
+      if(o.ok){lock=true;b.classList.add("ok");punto(10);sfx.ok();msg.className="msg";msg.textContent="¡Esa es! 🎺";r++;pasa();
+        setTimeout(()=>{seq.forEach((i,k)=>setTimeout(()=>pulsa(i,200),k*240));},500);setTimeout(r===3?pregunta:ronda,500+seq.length*240+900);}
+      else{b.classList.add("no");b.disabled=true;sfx.no();msg.className="msg w";msg.textContent="Esa no… escuchad otra vez.";pasa();setTimeout(toca,900);}});
+    G.dbg={tipo:"tpt",get seq(){return seq;},get lock(){return lock;},get ok(){return ops.findIndex(o=>o.ok);}};toca();}
   p.querySelector("#re").onclick=()=>{if(!lock)toca();};
   ronda();
 }
-/* ---------- 3 · ritmo ---------- */
+/* ---------- 3 · ritmo (palmas con el tambor) ---------- */
 function ritmo(){
-  const IV=.8;let n=0,t0=0,raf=0,fin=false,sched=0;
-  const p=panel(`<div class="kick">Todos juntos · con palmas 👏🏼</div><h2>Un golpe por cada año</h2><p class="hint">Tocad el tambor justo cuando el aro azul se cierra sobre él.</p>
-   <div class="beat"><div class="ring" id="rg"></div><button class="drum" id="dr" aria-label="Tambor">🥁</button></div>
-   <div class="years">${[1,2,3,4,5,6,7].map(i=>`<i>${i}</i>`).join("")}</div><div class="msg" id="m">Seguid el pulso…</div>`);
-  const a=audio(),now=()=>a?a.currentTime:performance.now()/1000;t0=now()+1;
-  const ring=p.querySelector("#rg"),msg=p.querySelector("#m");
-  function loop(){if(fin||!document.body.contains(ring))return;const t=now();
-    while(a&&sched<t+.5){if(sched>=t0-.001)tone(880,sched,.05,{type:"square",vol:.06});sched+=IV;}
-    const ph=(((t-t0)%IV)+IV)%IV/IV;ring.style.transform=`scale(${2.3-1.3*ph})`;ring.style.opacity=.25+.75*ph;raf=requestAnimationFrame(loop);}
-  sched=t0;loop();
-  G.dbg={tipo:"ritmo",IV,get t0(){return t0;},now,get n(){return n;}};
-  p.querySelector("#dr").onclick=()=>{if(fin)return;const d=p.querySelector("#dr");d.classList.remove("hit");void d.offsetWidth;d.classList.add("hit");sfx.drum();
-    const t=now(),x=(((t-t0)%IV)+IV)%IV,err=Math.min(x,IV-x);
-    if(t>t0-.2&&err<.17){n++;p.querySelectorAll(".years i")[n-1].classList.add("f");msg.className="msg";msg.textContent=n<7?(err<.07?`¡Perfecto! ${n} año${n>1?"s":""}`:`¡Bien! ${n} año${n>1?"s":""}`):"¡Siete años! 🥁";
-      if(n===7){fin=true;cancelAnimationFrame(raf);ring.style.opacity=0;punto(10,true);sfx.ok();confeti(30);setTimeout(pregunta,1500);}}
-    else{msg.className="msg w";msg.textContent="¡Casi! Esperad a que el aro se cierre.";}};
+  const IV=.85;let n=0;
+  const p=panel(`<div class="kick">Todos juntos · con palmas 👏🏼</div><h2 id="rt">Una palmada por cada año</h2><p class="hint">El tambor marca el pulso. Dad una palmada con cada golpe y contad en voz alta.</p>
+   <div class="beat"><div class="ring" id="rg" style="opacity:0"></div><div class="drum" id="dr">🥁</div></div>
+   <div class="years">${[1,2,3,4,5,6,7].map(i=>`<i>${i}</i>`).join("")}</div><div class="row"><button class="btn" id="st">▶ Empezar</button></div><div class="msg" id="m"></div>`);
+  const dr=p.querySelector("#dr"),rg=p.querySelector("#rg"),msg=p.querySelector("#m"),st=p.querySelector("#st");
+  G.dbg={tipo:"ritmo",get n(){return n;}};
+  const golpe=()=>{dr.classList.remove("hit");void dr.offsetWidth;dr.classList.add("hit");rg.style.transition="none";rg.style.transform="scale(1)";rg.style.opacity=.9;void rg.offsetWidth;rg.style.transition=`transform ${IV}s linear,opacity ${IV}s linear`;rg.style.transform="scale(2.2)";rg.style.opacity=0;};
+  st.onclick=async()=>{st.style.visibility="hidden";n=0;p.querySelectorAll(".years i").forEach(e=>e.classList.remove("f"));
+    for(const t of ["Preparados…","Listos…","¡Ya!"]){msg.className="msg";msg.textContent=t;tone(880,0,.06,{type:"square",vol:.08});await wait(IV*1000);if(!document.body.contains(dr))return;}
+    for(let i=1;i<=7;i++){n=i;golpe();sfx.drum();p.querySelectorAll(".years i")[i-1].classList.add("f");msg.textContent=`${i} año${i>1?"s":""}`;await wait(IV*1000);if(!document.body.contains(dr))return;}
+    msg.textContent="¡Siete años aprendiendo música! 🥁";p.querySelector("#rt").textContent="¡Qué buen ritmo!";punto(10,true);sfx.ok();confeti(30);
+    st.textContent="🔁 Otra vez";const sg=document.createElement("button");sg.className="btn";sg.id="rs";sg.textContent="Seguir →";sg.onclick=pregunta;st.parentNode.appendChild(sg);st.className="btn g";st.style.visibility="visible";};
 }
 /* ---------- 4 · gira ---------- */
 function gira(){
-  const P={elsom:{x:80,y:42,e:"🎼",n:"Escuela ELSOM"},tot:{x:60,y:13,e:"⛪",n:"Tottenham"},bri:{x:42,y:86,e:"⛪",n:"Brixton"},hol:{x:36,y:24,e:"⛪",n:"Holloway"},duq:{x:17,y:52,e:"👑",n:"Gran concierto"}};
+  const P={hol:{x:36,y:24,e:"⛪",n:"Holloway",l:"A"},tot:{x:60,y:13,e:"⛪",n:"Tottenham",l:"B"},duq:{x:17,y:52,e:"👑",n:"Gran concierto",l:"C"},elsom:{x:80,y:42,e:"🎼",n:"Escuela ELSOM",l:"D"},bri:{x:42,y:86,e:"⛪",n:"Brixton",l:"E"}};
   const R=[["elsom","🎼 La escuela de música del este de Londres donde Yeron estudia desde hace siete años."],["tot","⛪ La iglesia de Yeron: allí él toca el violín y su hermano, el piano."],["bri","⛪ Otra iglesia donde toca la orquesta. Su nombre empieza por B."],["hol","⛪ Y otra más. Su nombre empieza por H."],["duq","👑 Aquí tocaron el himno nacional británico ante alguien muy importante."]];
   let k=0,lock=false;
-  const p=panel(`<div class="kick" id="tk"></div><h2>¿A dónde va el autobús?</h2><div class="clue" id="cl"></div>
+  const p=panel(`<div class="kick" id="tk"></div><h2>¿A dónde va el autobús? Decid la letra</h2><div class="clue" id="cl"></div>
    <div class="map"><svg viewBox="0 0 1000 520" preserveAspectRatio="none"><rect width="1000" height="520" fill="#1c3a80"/><g fill="#234a9c"><rect x="40" y="40" width="210" height="130" rx="20"/><rect x="290" y="60" width="180" height="110" rx="20"/><rect x="520" y="30" width="230" height="120" rx="20"/><rect x="790" y="70" width="170" height="150" rx="20"/><rect x="60" y="390" width="230" height="100" rx="20"/><rect x="340" y="380" width="200" height="110" rx="20"/><rect x="600" y="400" width="340" height="90" rx="20"/></g><path d="M-20 300 C150 240 260 360 420 300 S640 230 760 300 920 350 1020 280" fill="none" stroke="#4fb3ff" stroke-width="46" stroke-linecap="round"/><path d="M-20 300 C150 240 260 360 420 300 S640 230 760 300 920 350 1020 280" fill="none" stroke="#8fd3ff" stroke-width="4" stroke-dasharray="14 18" opacity=".6"/><text x="500" y="318" text-anchor="middle" fill="#0b2a66" font-size="24" font-weight="900" font-family="sans-serif">RÍO TÁMESIS</text></svg>
-   ${Object.entries(P).map(([id,o])=>`<button class="pin" data-id="${id}" style="left:${o.x}%;top:${o.y}%"><span>${o.e}</span>${o.n}</button>`).join("")}<div class="bus" id="bus" style="left:50%;top:62%">🚌</div></div><div class="msg" id="m"></div>`);
+   ${Object.entries(P).map(([id,o])=>`<button class="pin" data-id="${id}" style="left:${o.x}%;top:${o.y}%"><span>${o.e}</span><b class="lt">${o.l}</b> ${o.n}</button>`).join("")}<div class="bus" id="bus" style="left:50%;top:62%">🚌</div></div><div class="msg" id="m"></div>`);
   const pinta=()=>{p.querySelector("#tk").innerHTML=k<R.length?`Parada ${k+1} de ${R.length} · ${turnTxt()}`:"¡Gira completa!";p.querySelector("#cl").textContent=k<R.length?R[k][1]:"La música de la orquesta alaba al Señor en cada parada.";};
   G.dbg={tipo:"gira",R,get k(){return k;},get lock(){return lock;}};
   p.querySelectorAll(".pin").forEach(b=>b.onclick=()=>{if(lock||b.classList.contains("done"))return;const id=b.dataset.id,m=p.querySelector("#m");
@@ -342,12 +359,12 @@ function gira(){
 function ofrenda(){
   const D=[{id:"uk",f:"🇬🇧",c:"Reino Unido",e:"🤝",t:"Safe Space2Be",d:"Apoyo para niños que se sienten solos o preocupados"},{id:"fi",f:"🇫🇮",c:"Finlandia",e:"🏠",t:"Casa Oikos, Helsinki",d:"Un centro misionero para familias"},{id:"pl",f:"🇵🇱",c:"Polonia",e:"🏫",t:"Escuela Kompas",d:"Ampliar la primera primaria adventista del país"},{id:"hr",f:"🇭🇷",c:"Croacia",e:"⛪",t:"Iglesia de Prilaz, Zagreb",d:"Reconstruirla tras el terremoto"}];
   const A=[...D].sort(()=>Math.random()-.5),B=[...D].sort(()=>Math.random()-.5);let sel=null,n=0;
-  const p=panel(`<div class="kick" id="tk"></div><h2>Cada proyecto, a su país</h2><p class="hint">Tocad un proyecto y después su país.</p>
-   <div class="match"><div>${A.map(o=>`<button data-p="${o.id}"><i>${o.e}</i><span>${o.t}<small>${o.d}</small></span></button>`).join("")}</div><div>${B.map(o=>`<button data-c="${o.id}"><i>${o.f}</i><span>${o.c}</span></button>`).join("")}</div></div><div class="msg" id="m"></div>`);
+  const p=panel(`<div class="kick" id="tk"></div><h2>Cada proyecto, a su país</h2><p class="hint">Decid un número y una letra: «el 2 con la C».</p>
+   <div class="match"><div>${A.map(o=>`<button data-p="${o.id}"><b class="lt">${A.indexOf(o)+1}</b><i>${o.e}</i><span>${o.t}<small>${o.d}</small></span></button>`).join("")}</div><div>${B.map(o=>`<button data-c="${o.id}"><b class="lt">${"ABCD"[B.indexOf(o)]}</b><i>${o.f}</i><span>${o.c}</span></button>`).join("")}</div></div><div class="msg" id="m"></div>`);
   const tk=()=>p.querySelector("#tk").innerHTML=n<4?turnTxt():"¡Ofrenda entregada!";tk();
   G.dbg={tipo:"ofrenda"};
   p.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{p.querySelectorAll("[data-p]").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b;sfx.tap();});
-  p.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const m=p.querySelector("#m");if(!sel){m.className="msg w";m.textContent="Primero tocad un proyecto.";return;}
+  p.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const m=p.querySelector("#m");if(!sel){m.className="msg w";m.textContent="Primero, el número del proyecto.";return;}
     if(sel.dataset.p===b.dataset.c){sel.classList.remove("sel");sel.classList.add("ok");b.classList.add("ok");CH[n%4].forEach(x=>tone(mtof(x+24),0,1.2,{type:"sine",vol:.09,at:.1,sus:1,vib:1}));punto(5);m.className="msg";m.textContent="¡Ahí llega nuestra ofrenda! 💛";sel=null;n++;pasa();tk();if(n===4)setTimeout(pregunta,1500);}
     else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");sfx.no();m.className="msg w";m.textContent="Ese no es su país… probad otro.";pasa();tk();}});
 }

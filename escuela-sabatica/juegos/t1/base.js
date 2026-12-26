@@ -8,27 +8,28 @@
   const snd = { ok: () => [660, 880, 1100].forEach((f, i) => setTimeout(() => tone(f, .16), i * 80)), no: () => tone(180, .25, 'sawtooth', .07), tick: () => tone(520, .07), fin: () => [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone(f, .25), i * 110)) };
   function confeti(n = 110) { const c = $('#conf'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight; const P = [...Array(n)].map(() => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .4, v: 3 + Math.random() * 5, s: 6 + Math.random() * 8, a: Math.random() * 6, c: ['#ffd45e', '#ff9f1c', '#7c8cff', '#3ddc84', '#ff6b9d', '#8fd3ff', '#fff'][Math.floor(Math.random() * 7)] })); let f = 0; (function d() { x.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.y += p.v; p.x += Math.sin((f + p.a * 20) / 14) * 2; x.save(); x.translate(p.x, p.y); x.rotate(p.a + f / 12); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .6); x.restore(); }); if (++f < 170) requestAnimationFrame(d); else x.clearRect(0, 0, c.width, c.height); })(); }
   const palabras = (t, d0 = .15) => t.split(' ').map((w, i) => `<span class="w" style="animation-delay:${(d0 + i * .07).toFixed(2)}s">${w}</span>`).join(' ');
+  const E = Object.assign({ corto: 'Repaso', plan: 'Repaso animado', empezar: 'Empezar el repaso', volver: 'Volver al repaso', otra: 'Ver el repaso otra vez', preg: '¿Lo recuerdas?' }, S.etq || {});
   $('#app').innerHTML = `
   <header class="bar"><div class="crumb"><a href="../../">Escuela Sabática</a><i>/</i>Menores A</div>
     <div class="t">${esc(S.tipo)} · ${esc(S.titulo)}</div>
-    <div class="pasos"><button data-go="repaso">1 · Repaso</button><button data-go="act">2 · Actividad</button></div>
+    <div class="pasos"><button data-go="repaso">1 · ${E.corto}</button><button data-go="act">2 · Actividad</button></div>
     <button class="ib" id="fs" title="Pantalla completa" aria-label="Pantalla completa">⛶</button></header>
   <main>
     <section class="scr port" id="port"><div class="ico">${S.icono}</div><div class="kick">${esc(S.tipo)} · ${esc(S.fecha)}</div><h1>${esc(S.titulo)}</h1><p>${esc(S.sub)}</p>
-      <div class="plan"><span>1 · Repaso animado</span><span>2 · ${esc(S.actividad.nombre)}</span></div>
-      <div class="row"><button class="btn" data-go="repaso">▶ Empezar el repaso</button><button class="btn sec" data-go="act">Ir a la actividad</button></div>
+      <div class="plan"><span>1 · ${E.plan}</span><span>2 · ${esc(S.actividad.nombre)}</span></div>
+      <div class="row"><button class="btn" data-go="repaso">▶ ${E.empezar}</button><button class="btn sec" data-go="act">Ir a la actividad</button></div>
       <div class="credito">${esc(S.credito || '')}</div></section>
     <section class="scr" id="repaso"><div id="slides"></div><div class="nav"><button class="btn sec" id="prev">←</button><div class="dots" id="dots"></div><button class="btn" id="next">Siguiente →</button></div></section>
-    <section class="scr" id="act"><div class="acth"><h2>${esc(S.actividad.nombre)}</h2><div class="sc" id="sc"></div><button class="btn sec" id="rein" title="Empezar la actividad de nuevo" style="font-size:clamp(13px,1.5vw,18px)">↻</button></div><div class="actnav"><button class="btn sec" data-go="repaso">← Volver al repaso</button><button class="btn sec" data-go="fin">Terminar e ir al cierre →</button></div><div class="actb" id="actb"></div></section>
+    <section class="scr" id="act"><div class="acth"><h2>${esc(S.actividad.nombre)}</h2><div class="sc" id="sc"></div><button class="btn sec" id="rein" title="Empezar la actividad de nuevo" style="font-size:clamp(13px,1.5vw,18px)">↻</button></div><div class="actnav"><button class="btn sec" data-go="repaso">← ${E.volver}</button><button class="btn sec" data-go="fin">Terminar e ir al cierre →</button></div><div class="actb" id="actb"></div></section>
     <section class="scr fin" id="fin"><div class="kick">Para llevar a casa</div><div class="v">«${esc(S.cierre.texto)}»</div><div class="r">${esc(S.cierre.ref)}</div><div class="q">💬 ${esc(S.cierre.pregunta)}</div>
-      <div class="row" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="btn sec" data-go="repaso">↻ Ver el repaso otra vez</button><a class="btn" href="../../">Volver a Escuela Sabática</a></div></section>
+      <div class="row" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><button class="btn sec" data-go="repaso">↻ ${E.otra}</button><a class="btn" href="../../">Volver a Escuela Sabática</a></div></section>
   </main><canvas id="conf"></canvas>`;
   let i = 0; const V = window.VERSOS || {};
   function pinta() {
     const s = S.repaso[i];
     $('#slides').innerHTML = `<div class="slide on ${s.img ? '' : 'plain'}">${s.img ? `<div class="bg ${i % 2 ? 'k2' : ''}" style="background-image:url(${s.img})"></div>` : ''}<div class="sh"></div>
       <div class="tx"><div class="kick">${esc(s.kick || '')}</div><h2>${palabras(s.titulo)}</h2>${s.antes || ''}<p>${palabras(s.texto, .5)}</p>${s.ref ? (V[s.ref] ? `<button class="ref tap" id="ref">📖 ${esc(s.ref)}</button>` : `<span class="ref">${esc(s.ref)}</span>`) : ''}${s.extra || ''}
-      ${s.pregunta ? `<br><button class="ask" id="ask"><span class="q">🙋🏽 <b>¿Lo recuerdas?</b> ${esc(s.pregunta)}</span><span class="ans"> → ${esc(s.respuesta)}</span></button>` : ''}</div></div>`;
+      ${s.pregunta ? `<br><button class="ask" id="ask"><span class="q">🙋🏽 <b>${E.preg}</b> ${esc(s.pregunta)}</span><span class="ans"> → ${esc(s.respuesta)}</span></button>` : ''}</div></div>`;
     $('#dots').innerHTML = S.repaso.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
     $('#next').textContent = i === S.repaso.length - 1 ? 'A la actividad →' : 'Siguiente →'; $('#prev').style.visibility = i ? 'visible' : 'hidden';
     const a = $('#ask'); if (a) a.onclick = () => { a.classList.add('open'); snd.ok(); };

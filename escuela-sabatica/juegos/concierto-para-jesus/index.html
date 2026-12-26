@@ -145,7 +145,7 @@ p{font-size:clamp(16px,2.6vw,23px);line-height:1.35;margin:6px auto;max-width:34
 <div id="sky"></div>
 <svg id="city" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#050719"><rect x="0" y="150" width="1200" height="70"/><rect x="40" y="110" width="70" height="60"/><rect x="130" y="80" width="46" height="90"/><rect x="200" y="120" width="90" height="50"/><rect x="330" y="30" width="34" height="140"/><polygon points="330,30 347,0 364,30"/><rect x="322" y="60" width="50" height="14"/><rect x="420" y="100" width="80" height="70"/><rect x="530" y="70" width="40" height="100"/><rect x="545" y="40" width="10" height="30"/><rect x="600" y="120" width="120" height="50"/><rect x="760" y="60" width="44" height="110"/><polygon points="760,60 782,30 804,60"/><rect x="880" y="60" width="44" height="110"/><polygon points="880,60 902,30 924,60"/><rect x="800" y="110" width="84" height="12"/><path d="M804 122 Q842 160 880 122 v8 Q842 170 804 130z"/><rect x="960" y="90" width="60" height="80"/><rect x="1050" y="120" width="110" height="50"/></g><g fill="#ffd86b" opacity=".85"><circle cx="347" cy="50" r="9"/><rect x="60" y="125" width="8" height="10"/><rect x="85" y="140" width="8" height="10"/><rect x="145" y="95" width="8" height="10"/><rect x="440" y="115" width="8" height="10"/><rect x="470" y="135" width="8" height="10"/><rect x="545" y="90" width="8" height="10"/><rect x="640" y="132" width="8" height="10"/><rect x="775" y="85" width="8" height="10"/><rect x="895" y="100" width="8" height="10"/><rect x="980" y="105" width="8" height="10"/><rect x="1090" y="132" width="8" height="10"/></g></svg>
 <div id="app">
-  <header><a class="ib" href="../t4-m13/" aria-label="Volver al repaso">←</a><div class="es">Escuela Sabática<b>Menores A</b></div><div class="sp"></div><button class="ib" id="mute" aria-label="Sonido">🔊</button><div id="orq"></div><div id="teams"></div></header>
+  <header><a class="ib" href="../t4-m13/" aria-label="Volver a la historia">←</a><div class="es">Escuela Sabática<b>Menores A</b></div><div class="sp"></div><button class="ib" id="mute" aria-label="Sonido">🔊</button><div id="orq"></div><div id="teams"></div></header>
   <main id="main"></main>
 </div>
 <div id="conf"></div>
@@ -383,7 +383,7 @@ async function final(){
   f.innerHTML=`<div class="verse">«Cantad alegres a Dios, habitantes de toda la tierra»</div><div class="kick">Salmo 100:1</div>
    ${gan?`<p>${gan.map(t=>`${t.e} ${esc(t.n)}: <b>${t.p}♪</b>`).join(" · ")}</p>`:""}
    <p><b>Para hablar:</b> ¿con qué talento vas a alabar a Jesús esta semana?</p>
-   <div class="row"><button class="btn" id="otra">🎼 Escuchar otra vez</button><button class="btn g" id="re">Jugar de nuevo</button><a class="btn g" href="../t4-m13/">Volver al repaso</a></div>`;
+   <div class="row"><button class="btn" id="otra">🎼 Escuchar otra vez</button><button class="btn g" id="re">Jugar de nuevo</button><a class="btn g" href="../t4-m13/">Volver a la historia</a></div>`;
   f.querySelector("#otra").onclick=()=>{confeti(40);pieza(8,[1,1,1,1,1]);};
   f.querySelector("#re").onclick=inicio;
 }

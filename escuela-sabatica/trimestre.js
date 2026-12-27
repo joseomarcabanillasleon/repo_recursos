@@ -286,7 +286,12 @@ window.LECCIONES_PENDIENTES = [];
       "juego": "t1-l01",
       "juegoTitulo": "La estantería y los escritores",
       "juegoDesc": "Repaso animado y, después, ordena los libros de la Biblia y completa los nombres de sus escritores",
-      "imprimible": "imprimibles/2027-01-02-leccion-1-actividades.pdf"
+      "imprimibles": {"base": "imprimibles/2027-01-02/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-1-todo.pdf", "acts": [
+        {"t": "Ficha", "n": "La biblioteca de 66 libros", "f": "1-la-biblioteca-de-66-libros.pdf"},
+        {"t": "Ficha", "n": "Mensaje en clave", "f": "2-mensaje-en-clave.pdf"},
+        {"t": "Manualidad", "n": "Mi mini Biblia de bolsillo", "f": "3-mi-mini-biblia-de-bolsillo.pdf"},
+        {"t": "Dinámica de grupo", "n": "Carrera a la estantería", "f": "4-carrera-a-la-estanteria.pdf"},
+        {"t": "Para casa", "n": "7 días con mi Biblia", "f": "5-siete-dias-con-mi-biblia.pdf"}]}
     },
     "mision": {
       "pais": "Guinea Ecuatorial",

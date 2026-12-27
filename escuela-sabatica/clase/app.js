@@ -111,6 +111,7 @@ ${g}`}var I=class extends Error{constructor({message:e,code:r,cause:s,name:n}){v
     <div class="bar" id="matM" hidden></div><div class="bar">${l.mision?i(l.mision.archivo,"\u{1F4C4} Folleto misionero (PDF oficial)","ofM"):""}${c.juego?i(n+"juegos/"+c.juego+"/",u(c,1),"gold"):""}</div>${d(c,"ofM")}</div>`:""}
   ${o?`<div class="card rec"><span class="rtag">\u{1F4D6} Lecci\xF3n ${k(o.numero)}</span><h3>${k(o.titulo)}</h3>
     <div class="bar" id="matL" hidden></div><div class="bar">${l.lecciones?i(l.lecciones.archivo,"\u{1F4C4} Folleto de la lecci\xF3n (PDF oficial)","ofL"):""}${o.juego?i(n+"juegos/"+o.juego+"/",u(o),"gold"):""}${i(n+"libi/","\u{1F989} Estudiarla con LIBI","ghost")}</div>
+    ${o.imprimible?`<div class="bar">${i(n+o.imprimible,"\u{1F5A8}\uFE0F 5 actividades para imprimir (PDF)")}</div><p class="pgs">Elige una: ficha, mensaje en clave, manualidad, din\xE1mica de grupo o reto para casa. La primera p\xE1gina te ayuda a decidir.</p>`:""}
     ${d(o,"ofL")}${o.extra?`<div class="bar">${i(n+"juegos/"+o.extra.juego+"/","\u{1F3AE} Juego extra: "+k(o.extra.juegoTitulo),"ghost")}</div>`:""}</div>`:""}
   <div class="card rec"><span class="rtag gris">\u{1F9F0} M\xE1s recursos</span><h3>Para cualquier s\xE1bado</h3>
     <div class="bar">${i(n+"rapidez-biblica/","\u26A1 Rapidez b\xEDblica","ghost")}${i(n+"prosigo-a-la-meta/","\u26F0\uFE0F Prosigo a la meta","ghost")}${i(n+"piano-memoria/","\u{1F3B9} Piano Memoria Sol","ghost")}${i(n+"libi/","\u{1F989} LIBI","ghost")}${i(n,"\u{1F3E0} P\xE1gina de Escuela Sab\xE1tica","ghost")}</div>

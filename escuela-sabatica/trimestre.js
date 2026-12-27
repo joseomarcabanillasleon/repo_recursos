@@ -285,7 +285,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "¿Qué es la Biblia?",
       "juego": "t1-l01",
       "juegoTitulo": "La estantería y los escritores",
-      "juegoDesc": "Repaso animado y, después, ordena los libros de la Biblia y completa los nombres de sus escritores"
+      "juegoDesc": "Repaso animado y, después, ordena los libros de la Biblia y completa los nombres de sus escritores",
+      "imprimible": "imprimibles/2027-01-02-leccion-1-actividades.pdf"
     },
     "mision": {
       "pais": "Guinea Ecuatorial",

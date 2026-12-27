@@ -309,7 +309,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "¿Cómo es Dios?",
       "juego": "t1-l02",
       "juegoTitulo": "La constelación",
-      "juegoDesc": "Repaso animado y, después, enciende una estrella por cada cualidad de Dios"
+      "juegoDesc": "Repaso animado y, después, enciende una estrella por cada cualidad de Dios",
+      "imprimibles": {"base": "imprimibles/2027-01-09/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-2-todo.pdf", "acts": [{"t": "Ficha", "n": "Busca y une: ¿cómo es Dios?", "f": "1-busca-y-une-como-es-dios.pdf"}, {"t": "Ficha", "n": "Mensaje en clave: el poder de Dios", "f": "2-mensaje-en-clave-el-poder-de-dios.pdf"}, {"t": "Manualidad", "n": "El dado «Dios es…»", "f": "3-el-dado-dios-es.pdf"}, {"t": "Dinámica de grupo", "n": "Parejas: ¿cómo es Dios?", "f": "4-parejas-como-es-dios.pdf"}, {"t": "Para casa", "n": "7 días para conocer a Dios", "f": "5-7-dias-para-conocer-a-dios.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",
@@ -327,7 +328,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "Dios crea un nuevo mundo",
       "juego": "t1-l03",
       "juegoTitulo": "Construye el planeta",
-      "juegoDesc": "Repaso animado y, después, coloca cada cosa en su día de la creación"
+      "juegoDesc": "Repaso animado y, después, coloca cada cosa en su día de la creación",
+      "imprimibles": {"base": "imprimibles/2027-01-16/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-3-todo.pdf", "acts": [{"t": "Ficha", "n": "Ordena la creación", "f": "1-ordena-la-creacion.pdf"}, {"t": "Ficha", "n": "¿Verdad o no?", "f": "2-verdad-o-no.pdf"}, {"t": "Manualidad", "n": "La guirnalda de la creación", "f": "3-la-guirnalda-de-la-creacion.pdf"}, {"t": "Dinámica de grupo", "n": "Bingo de la creación", "f": "4-bingo-de-la-creacion.pdf"}, {"t": "Para casa", "n": "Explorador de la creación", "f": "5-explorador-de-la-creacion.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",

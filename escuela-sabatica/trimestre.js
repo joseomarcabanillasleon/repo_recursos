@@ -347,7 +347,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "Los primeros seres humanos",
       "juego": "t1-l04",
       "juegoTitulo": "En el Edén",
-      "juegoDesc": "Repaso animado y, después, memoria del sexto día y ponle nombre a los animales"
+      "juegoDesc": "Repaso animado y, después, memoria del sexto día y ponle nombre a los animales",
+      "imprimibles": {"base": "imprimibles/2027-01-23/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-4-todo.pdf", "acts": [{"t": "Ficha", "n": "A imagen de Dios", "f": "1-a-imagen-de-dios.pdf"}, {"t": "Ficha", "n": "¿Verdad o no? El sexto día", "f": "2-verdad-o-no-el-sexto-dia.pdf"}, {"t": "Manualidad", "n": "Mi librito «Así me hizo Dios»", "f": "3-mi-librito-asi-me-hizo-dios.pdf"}, {"t": "Dinámica de grupo", "n": "Adán pone nombres", "f": "4-adan-pone-nombres.pdf"}, {"t": "Para casa", "n": "7 días cuidando lo que Dios creó", "f": "5-7-dias-cuidando-lo-que-dios-creo.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",
@@ -365,7 +366,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "El regalo especial de Dios",
       "juego": "t1-l05",
       "juegoTitulo": "La rueda de la semana",
-      "juegoDesc": "Repaso animado y, después, gira la rueda de los siete días"
+      "juegoDesc": "Repaso animado y, después, gira la rueda de los siete días",
+      "imprimibles": {"base": "imprimibles/2027-01-30/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-5-todo.pdf", "acts": [{"t": "Ficha", "n": "Busca y une: el sábado en la Biblia", "f": "1-busca-y-une-el-sabado-en-la-biblia.pdf"}, {"t": "Ficha", "n": "De puesta de sol a puesta de sol", "f": "2-de-puesta-de-sol-a-puesta-de-sol.pdf"}, {"t": "Manualidad", "n": "Colgador «¡Bienvenido, sábado!»", "f": "3-colgador-bienvenido-sabado.pdf"}, {"t": "Dinámica de grupo", "n": "¿Seis días o sábado?", "f": "4-seis-dias-o-sabado.pdf"}, {"t": "Para casa", "n": "Mi semana hacia el sábado", "f": "5-mi-semana-hacia-el-sabado.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",

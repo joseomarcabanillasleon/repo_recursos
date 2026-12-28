@@ -385,7 +385,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "El primer engaño",
       "juego": null,
       "juegoTitulo": "",
-      "juegoDesc": ""
+      "juegoDesc": "",
+      "imprimibles": {"base": "imprimibles/2027-02-06/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-6-todo.pdf", "acts": [{"t": "Ficha", "n": "Ordena la historia", "f": "1-ordena-la-historia.pdf"}, {"t": "Ficha", "n": "¿Quién lo dijo?", "f": "2-quien-lo-dijo.pdf"}, {"t": "Manualidad", "n": "El árbol de las buenas decisiones", "f": "3-el-arbol-de-las-buenas-decisiones.pdf"}, {"t": "Dinámica de grupo", "n": "¿Dónde está la trampa?", "f": "4-donde-esta-la-trampa.pdf"}, {"t": "Para casa", "n": "7 días de buenas decisiones", "f": "5-7-dias-de-buenas-decisiones.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",
@@ -403,7 +404,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "Dos hermanos muy distintos",
       "juego": null,
       "juegoTitulo": "",
-      "juegoDesc": ""
+      "juegoDesc": "",
+      "imprimibles": {"base": "imprimibles/2027-02-13/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-7-todo.pdf", "acts": [{"t": "Ficha", "n": "Busca y une: Caín y Abel", "f": "1-busca-y-une-cain-y-abel.pdf"}, {"t": "Ficha", "n": "Dos hermanos, dos decisiones", "f": "2-dos-hermanos-dos-decisiones.pdf"}, {"t": "Manualidad", "n": "Mi cordero de algodón", "f": "3-mi-cordero-de-algodon.pdf"}, {"t": "Dinámica de grupo", "n": "Otro final", "f": "4-otro-final.pdf"}, {"t": "Para casa", "n": "7 días con el corazón en calma", "f": "5-7-dias-con-el-corazon-en-calma.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",
@@ -421,7 +423,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "Noé construye un barco",
       "juego": null,
       "juegoTitulo": "",
-      "juegoDesc": ""
+      "juegoDesc": "",
+      "imprimibles": {"base": "imprimibles/2027-02-20/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-8-todo.pdf", "acts": [{"t": "Ficha", "n": "El arca en números", "f": "1-el-arca-en-numeros.pdf"}, {"t": "Ficha", "n": "Busca y une: caminar con Dios", "f": "2-busca-y-une-caminar-con-dios.pdf"}, {"t": "Manualidad", "n": "El diario de Noé", "f": "3-el-diario-de-noe.pdf"}, {"t": "Dinámica de grupo", "n": "Tal como se le dijo", "f": "4-tal-como-se-le-dijo.pdf"}, {"t": "Para casa", "n": "7 días caminando con Dios", "f": "5-7-dias-caminando-con-dios.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",
@@ -439,7 +442,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "Una promesa de colores",
       "juego": null,
       "juegoTitulo": "",
-      "juegoDesc": ""
+      "juegoDesc": "",
+      "imprimibles": {"base": "imprimibles/2027-02-27/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-9-todo.pdf", "acts": [{"t": "Ficha", "n": "Ordena la historia", "f": "1-ordena-la-historia.pdf"}, {"t": "Ficha", "n": "Mensaje en clave: la promesa", "f": "2-mensaje-en-clave-la-promesa.pdf"}, {"t": "Manualidad", "n": "Arco iris de promesas", "f": "3-arco-iris-de-promesas.pdf"}, {"t": "Dinámica de grupo", "n": "Pinta el arco", "f": "4-pinta-el-arco.pdf"}, {"t": "Para casa", "n": "7 días de paciencia y gracias", "f": "5-7-dias-de-paciencia-y-gracias.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",

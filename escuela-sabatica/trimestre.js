@@ -461,7 +461,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "Constructores egoístas",
       "juego": null,
       "juegoTitulo": "",
-      "juegoDesc": ""
+      "juegoDesc": "",
+      "imprimibles": {"base": "imprimibles/2027-03-06/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-10-todo.pdf", "acts": [{"t": "Ficha", "n": "¿Verdad o no? La torre", "f": "1-verdad-o-no-la-torre.pdf"}, {"t": "Ficha", "n": "Un mensaje, muchos idiomas", "f": "2-un-mensaje-muchos-idiomas.pdf"}, {"t": "Manualidad", "n": "Ladrillos que sí construyen", "f": "3-ladrillos-que-si-construyen.pdf"}, {"t": "Dinámica de grupo", "n": "La torre sin palabras", "f": "4-la-torre-sin-palabras.pdf"}, {"t": "Para casa", "n": "7 días preguntando a Dios primero", "f": "5-7-dias-preguntando-a-dios-primero.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",
@@ -479,7 +480,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "Un viaje muy largo",
       "juego": null,
       "juegoTitulo": "",
-      "juegoDesc": ""
+      "juegoDesc": "",
+      "imprimibles": {"base": "imprimibles/2027-03-13/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-11-todo.pdf", "acts": [{"t": "Ficha", "n": "Ordena el viaje", "f": "1-ordena-el-viaje.pdf"}, {"t": "Ficha", "n": "Mensaje en clave: la promesa a Abram", "f": "2-mensaje-en-clave-la-promesa-a-abram.pdf"}, {"t": "Manualidad", "n": "El dado del viajero", "f": "3-el-dado-del-viajero.pdf"}, {"t": "Dinámica de grupo", "n": "Viaje a ciegas", "f": "4-viaje-a-ciegas.pdf"}, {"t": "Para casa", "n": "7 días siguiendo la voz de Dios", "f": "5-7-dias-siguiendo-la-voz-de-dios.pdf"}]}
     },
     "mision": {
       "pais": "Costa de Marfil",
@@ -497,7 +499,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "De vuelta en Canaán",
       "juego": null,
       "juegoTitulo": "",
-      "juegoDesc": ""
+      "juegoDesc": "",
+      "imprimibles": {"base": "imprimibles/2027-03-20/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-12-todo.pdf", "acts": [{"t": "Ficha", "n": "Busca y une: Abram y Lot", "f": "1-busca-y-une-abram-y-lot.pdf"}, {"t": "Ficha", "n": "Estrellas y diezmo", "f": "2-estrellas-y-diezmo.pdf"}, {"t": "Manualidad", "n": "Mi sobre «Lo primero, para Dios»", "f": "3-mi-sobre-lo-primero-para-dios.pdf"}, {"t": "Dinámica de grupo", "n": "Bingo de Canaán", "f": "4-bingo-de-canaan.pdf"}, {"t": "Para casa", "n": "7 días eligiendo como Abram", "f": "5-7-dias-eligiendo-como-abram.pdf"}]}
     },
     "mision": {
       "pais": "Cabo Verde",
@@ -515,7 +518,8 @@ window.LECCIONES_PENDIENTES = [];
       "titulo": "Ángeles al rescate",
       "juego": null,
       "juegoTitulo": "",
-      "juegoDesc": ""
+      "juegoDesc": "",
+      "imprimibles": {"base": "imprimibles/2027-03-27/", "guia": "0-guia-y-soluciones.pdf", "todo": "leccion-13-todo.pdf", "acts": [{"t": "Ficha", "n": "¿Quién fue?", "f": "1-quien-fue.pdf"}, {"t": "Ficha", "n": "Mensaje en clave: la pregunta de Dios", "f": "2-mensaje-en-clave-la-pregunta-de-dios.pdf"}, {"t": "Manualidad", "n": "Tarjeta «¡Bienvenido a casa!»", "f": "3-tarjeta-bienvenido-a-casa.pdf"}, {"t": "Dinámica de grupo", "n": "Misión: hospitalidad", "f": "4-mision-hospitalidad.pdf"}, {"t": "Para casa", "n": "7 días con la puerta abierta", "f": "5-7-dias-con-la-puerta-abierta.pdf"}]}
     },
     "mision": {
       "pais": "13.er sábado",

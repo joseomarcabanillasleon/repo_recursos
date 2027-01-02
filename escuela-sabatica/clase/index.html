@@ -251,6 +251,9 @@ body.km #bFicha{display:none!important}
 .mrow .who{flex:1;min-width:0}.mrow .who small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
 /* familias */
 body.fam{min-height:100vh}
+#volver{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:6px;height:48px;padding:0 16px;border-radius:99px;background:rgba(20,26,52,.82);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:800;font-size:17px;text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+body.tv #volver{opacity:.8}@media (orientation:landscape){body.tv #tv .foot{padding-right:78px}}body.tv:has(#volver) #tv .foot{padding-left:132px}
+@media (orientation:portrait){body.tv:has(#volver) #tv .foot{padding-left:0;padding-bottom:62px}body.tv #tv .foot{padding-bottom:62px}}
 #fam{max-width:540px;margin:0 auto;padding:22px 16px 40px}
 #fam .fh{text-align:center;padding:10px 0 18px}
 #fam .trophy{font-size:72px;line-height:1;animation:flo 3s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(255,200,61,.35))}
@@ -367,6 +370,6 @@ body.fam{min-height:100vh}
 <section id="fam" class="hide"></section>
 <canvas id="fx"></canvas>
 <script src="../trimestre.js?v=20"></script>
-<script type="module" src="./app.js?v=33"></script>
+<script type="module" src="./app.js?v=34"></script>
 </body>
 </html>
